@@ -874,6 +874,244 @@
       margin-top: 6px;
     }
 
+    /* Watchlist Manual Add & Autocomplete */
+    .wl-add-wrap {
+      position: relative;
+      margin-bottom: 10px;
+      z-index: 25;
+    }
+    .wl-add-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .wl-add-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-input);
+      color: var(--text-primary);
+      font-family: var(--font-fa);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      box-shadow: var(--glass-shadow-sm);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .wl-add-input::placeholder { color: var(--text-muted); }
+    .wl-add-input:focus { border-color: rgba(10, 132, 255, 0.45); }
+    .wl-add-btn {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #2563EB, #0A84FF);
+      color: #fff;
+      font-family: var(--font-fa);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(10, 132, 255, 0.24);
+    }
+    .wl-add-btn:active { transform: scale(0.96); }
+    [data-theme="dark"] .wl-add-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #F5F5F7;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .wl-suggest-menu {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      right: 0;
+      max-height: 260px;
+      overflow-y: auto;
+      background: var(--sheet-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.20);
+      backdrop-filter: blur(28px) saturate(175%);
+      -webkit-backdrop-filter: blur(28px) saturate(175%);
+      padding: 5px;
+      display: none;
+      z-index: 60;
+    }
+    .wl-suggest-menu.open { display: block; }
+    .wl-suggest-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-fa);
+      padding: 9px 11px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: right;
+    }
+    .wl-suggest-item:hover {
+      background: rgba(10, 132, 255, 0.12);
+    }
+    .wl-sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .wl-sort-chip {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text-secondary);
+      font-family: var(--font-fa);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .wl-sort-chip.active {
+      background: var(--chip-active-bg);
+      border-color: transparent;
+      color: var(--chip-active-text);
+    }
+
+    /* Technical Scanner Card & Signal Badges */
+    .tech-scanner-card {
+      padding: 12px 13px;
+      border-radius: 20px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      margin-bottom: 10px;
+    }
+    .tech-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tech-select {
+      flex: 1;
+      min-width: 130px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-input);
+      color: var(--text-primary);
+      font-family: var(--font-fa);
+      font-size: 11.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .tech-scan-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #2563EB, #0A84FF);
+      color: #fff;
+      font-family: var(--font-fa);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 5px 14px rgba(10, 132, 255, 0.24);
+    }
+    .tech-scan-btn.stop {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      box-shadow: none;
+    }
+    [data-theme="dark"] .tech-scan-btn:not(.stop) {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #F5F5F7;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .tech-progress-wrap {
+      margin-top: 9px;
+      display: none;
+    }
+    .tech-progress-wrap.show { display: block; }
+    .tech-progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--divider);
+      overflow: hidden;
+    }
+    .tech-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0A84FF, #34D399);
+      transition: width 0.2s ease;
+    }
+    .tech-meta-line {
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sig-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--divider);
+    }
+    .sig-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .sig-bull { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .sig-bear { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .sig-info { background: rgba(10, 132, 255, 0.12); color: var(--blue); border-color: rgba(10, 132, 255, 0.26); }
+    [data-theme="dark"] .sig-info { color: #93CEFF; }
+    .sr-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sr-dot-sup {
+      background: #16A34A;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.55);
+    }
+    .sr-dot-res {
+      background: #DC2626;
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.55);
+    }
+    [data-theme="dark"] .sr-dot-sup { background: #22C55E; }
+    [data-theme="dark"] .sr-dot-res { background: #EF4444; }
+    .sig-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sig-warn { background: var(--amber-soft); color: var(--amber); border-color: rgba(217, 119, 6, 0.30); }
+
     /* Empty State */
     .empty-state {
       padding: 36px 20px;
@@ -913,7 +1151,7 @@
     .bottom-nav {
       pointer-events: auto;
       width: 100%;
-      max-width: 390px;
+      max-width: 440px;
       height: 60px;
       padding: 5px;
       border-radius: var(--radius-pill);
@@ -923,7 +1161,7 @@
       backdrop-filter: blur(30px) saturate(160%);
       -webkit-backdrop-filter: blur(30px) saturate(160%);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       position: relative;
     }
     .tab-active-pill {
@@ -931,7 +1169,7 @@
       top: 5px;
       bottom: 5px;
       right: 5px;
-      width: calc((100% - 10px) / 3);
+      width: calc((100% - 10px) / 4);
       border-radius: var(--radius-pill);
       background: var(--tab-pill-bg);
       border: 1px solid var(--glass-border);
@@ -1485,18 +1723,6 @@
     <!-- Indices Strip -->
     <section class="indices-strip" id="indicesStrip" aria-label="شاخص‌های بازار"></section>
 
-    <!-- Data Source & Status Bar -->
-    <div class="status-bar" id="statusBar">
-      <div class="status-left">
-        <span class="status-dot dot-demo" id="statusDot"></span>
-        <span id="statusText">حالت دیتای نمونه واقعی • آماده تست</span>
-      </div>
-      <div class="status-actions">
-        <span class="num" id="lastUpdatedLabel" style="color:var(--text-muted); font-size:10.5px;">--:--</span>
-        <button class="mini-pill-btn primary" id="toggleDemoBtn" type="button">ورود کلید API</button>
-      </div>
-    </div>
-
     <!-- Error Banner -->
     <div class="error-banner" id="errorBanner" role="alert">
       <span id="errorText"></span>
@@ -1535,11 +1761,57 @@
       <div class="cards-grid" id="screenerGrid"></div>
     </main>
 
-    <!-- TAB 2: WATCHLIST -->
-    <section id="tab-watchlist" class="tab-view" aria-label="واچ‌لیست">
+    <!-- TAB 2: TECHNICAL -->
+    <section id="tab-technical" class="tab-view" aria-label="تکنیکال">
+      <div class="tech-scanner-card">
+        <div class="tech-controls-row">
+          <select id="techScopeSelect" class="tech-select" aria-label="محدوده اسکن تکنیکال">
+            <option value="watchlist">دیده‌بان من</option>
+            <option value="top30" selected>۳۰ سهم پرتراکنش</option>
+            <option value="top60">۶۰ سهم پرتراکنش</option>
+            <option value="sector">یک صنعت خاص</option>
+          </select>
+          <select id="techSectorSelect" class="tech-select" aria-label="انتخاب صنعت" style="display:none;"></select>
+          <button id="techScanBtn" class="tech-scan-btn" type="button">شروع اسکن</button>
+        </div>
+        <div class="tech-progress-wrap" id="techProgressWrap">
+          <div class="tech-progress-track"><div class="tech-progress-fill" id="techProgressFill"></div></div>
+        </div>
+        <div class="tech-meta-line">
+          <span id="techProgressLabel">آماده اسکن تاریخچه</span>
+          <span id="techLastScanLabel">آخرین اسکن: --</span>
+        </div>
+      </div>
+
+      <div class="chips-scroll" id="techFilterChips" role="tablist" aria-label="فیلترهای تکنیکال"></div>
+
       <div class="meta-toolbar">
+        <div class="count-badge" id="techResultCount">0 نماد منطبق</div>
+        <div class="count-badge" style="font-size:10.5px;">کش روزانه • فاصله امن 350ms</div>
+      </div>
+      <div class="cards-grid" id="techGrid"></div>
+    </section>
+
+    <!-- TAB 2: WATCHLIST -->
+    <section id="tab-watchlist" class="tab-view" aria-label="دیده‌بان">
+      <div class="wl-add-wrap" id="wlAddWrap">
+        <div class="wl-add-row">
+          <input id="wlAddInput" class="wl-add-input" type="search" placeholder="+ افزودن نماد (مثلاً فولاد، خودرو، اهرم...)" autocomplete="off" />
+          <button id="wlAddBtn" class="wl-add-btn" type="button">افزودن</button>
+        </div>
+        <div class="wl-suggest-menu" id="wlSuggestMenu" role="listbox"></div>
+      </div>
+
+      <div class="meta-toolbar" style="flex-wrap:wrap;">
         <div class="count-badge" id="watchlistCount">0 نماد نشان‌شده</div>
-        <button class="pop-trigger" id="clearWatchlistBtn" type="button">پاک‌سازی همه</button>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <div class="wl-sort-bar" id="wlSortBar">
+            <button class="wl-sort-chip active" data-wl-sort="default" type="button">پیش‌فرض</button>
+            <button class="wl-sort-chip" data-wl-sort="plp_desc" type="button">بیشترین رشد</button>
+            <button class="wl-sort-chip" data-wl-sort="net_real" type="button">ورود پول</button>
+          </div>
+          <button class="pop-trigger" id="clearWatchlistBtn" type="button">پاک‌سازی همه</button>
+        </div>
       </div>
       <div class="cards-grid" id="watchlistGrid"></div>
     </section>
@@ -1562,18 +1834,15 @@
       <div class="tab-active-pill" id="tabActivePill"></div>
 
       <button class="nav-tab active" data-tab="screener" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 6h16M7 12h10M10 18h4"></path>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path>
+          <path d="M4 6h.01"></path>
+          <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"></path>
+          <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"></path>
+          <circle cx="12" cy="12" r="2"></circle>
+          <path d="m13.41 10.59 5.66-5.66"></path>
         </svg>
-        <span>اسکرینر</span>
-      </button>
-
-      <button class="nav-tab" data-tab="watchlist" type="button">
-        <span class="tab-badge" id="watchlistBadge">0</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-        </svg>
-        <span>واچ‌لیست</span>
+        <span>رادار</span>
       </button>
 
       <button class="nav-tab" data-tab="sectors" type="button">
@@ -1584,6 +1853,22 @@
           <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
         </svg>
         <span>صنایع</span>
+      </button>
+
+      <button class="nav-tab" data-tab="technical" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+          <polyline points="16 7 22 7 22 13"></polyline>
+        </svg>
+        <span>تکنیکال</span>
+      </button>
+
+      <button class="nav-tab" data-tab="watchlist" type="button">
+        <span class="tab-badge" id="watchlistBadge">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>دیده‌بان</span>
       </button>
     </div>
   </nav>
@@ -1604,7 +1889,7 @@
         <span id="detailSector" class="sector-tag" style="max-width:none;"></span>
       </div>
       <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
-        <button class="star-btn" id="detailStarBtn" type="button" aria-label="افزودن به واچ‌لیست" style="width:34px; height:34px;"></button>
+        <button class="star-btn" id="detailStarBtn" type="button" aria-label="افزودن به دیده‌بان" style="width:34px; height:34px;"></button>
         <button class="glass-btn icon-btn" id="detailCloseBtn" type="button" aria-label="بستن" style="width:34px; height:34px; font-size:18px;">×</button>
       </div>
     </div>
@@ -1622,6 +1907,17 @@
       <button class="glass-btn icon-btn" id="settingsCloseBtn" type="button" aria-label="بستن" style="width:34px; height:34px; font-size:18px;">×</button>
     </div>
     <div class="sheet-body">
+      <div class="status-bar" id="statusBar" style="margin-bottom:12px;">
+        <div class="status-left">
+          <span class="status-dot dot-demo" id="statusDot"></span>
+          <span id="statusText">حالت دیتای نمونه واقعی • آماده تست</span>
+        </div>
+        <div class="status-actions">
+          <span class="num" id="lastUpdatedLabel" style="color:var(--text-muted); font-size:10.5px;">--:--</span>
+          <button class="mini-pill-btn primary" id="toggleDemoBtn" type="button">ورود کلید API</button>
+        </div>
+      </div>
+
       <div class="field-group">
         <div class="field-label">
           <span>کلید API سایت BrsApi.ir</span>
@@ -1696,10 +1992,26 @@
         autoRefresh: 'sb_autorefresh_sec_v1',
         cacheTtl: 'sb_cache_ttl_sec_v1',
         mode: 'sb_mode_v1',
-        cacheData: 'sb_market_cache_v1'
+        cacheData: 'sb_market_cache_v1',
+        techCache: 'sb_tech_cache_v1'
       };
 
       const RATE_LIMIT_MS = 320; // >= 300ms safety gap (server rule 50ms)
+      const TECH_RATE_LIMIT_MS = 350; // >= 350ms safety gap for History scans
+
+      const TECH_FILTER_DEFS = [
+        { id: 'all', label: 'همه' },
+        { id: 'rsi_low', label: 'RSI < 30' },
+        { id: 'rsi_high', label: 'RSI > 70' },
+        { id: 'cross_50_200', label: '50/200 Cross', html: '<span style="display:inline-flex;align-items:center;gap:4px;"><span class="sr-dot sr-dot-sup"></span><span class="sr-dot sr-dot-res"></span><span>50/200 Cross</span></span>' },
+        { id: 'tk_cross', label: 'T/K Cross', html: '<span style="display:inline-flex;align-items:center;gap:4px;"><span class="sr-dot sr-dot-sup"></span><span class="sr-dot sr-dot-res"></span><span>T/K Cross</span></span>' },
+        { id: 'above_cloud', label: 'بالای ابر' },
+        { id: 'macd_cross', label: 'MACD', html: '<span style="display:inline-flex;align-items:center;gap:4px;"><span class="sr-dot sr-dot-sup"></span><span class="sr-dot sr-dot-res"></span><span>MACD</span></span>' },
+        { id: 'vol_2x', label: 'حجم > 2×' },
+        { id: 'sr', label: 'S/R', html: '<span style="display:inline-flex;align-items:center;gap:4px;"><span class="sr-dot sr-dot-sup"></span><span class="sr-dot sr-dot-res"></span><span>S/R</span></span>' },
+        { id: 'trendline', label: 'خط روند' },
+        { id: 'pattern', label: 'کانال / الگو' }
+      ];
 
       const FILTER_DEFS = [
         { id: 'all', label: 'همه' },
@@ -1796,6 +2108,13 @@
         activeFilter: 'all',
         activeSector: 'all',
         activeSort: 'tval',
+        watchlistSort: 'default',
+        activeTechFilter: 'all',
+        techResults: {},
+        techScanning: false,
+        techAbort: false,
+        techLastScan: null,
+        techLastRequestAt: 0,
         searchQuery: '',
         symbols: [],
         indices: [],
@@ -2447,7 +2766,7 @@
               <div class="price-col">
                 <div class="price-main-row">
                   <span class="price-last num">${fmtPrice(s.pl)}</span>
-                  <button class="star-btn ${starred ? 'starred' : ''}" data-star="${escapeHtml(s.l18)}" type="button" aria-label="واچ‌لیست">
+                  <button class="star-btn ${starred ? 'starred' : ''}" data-star="${escapeHtml(s.l18)}" type="button" aria-label="دیده‌بان">
                     ${starSvg(starred)}
                   </button>
                 </div>
@@ -2511,21 +2830,99 @@
         const count = state.watchlist.size;
         badge.textContent = fmtInt(count);
         badge.classList.toggle('show', count > 0);
-        $('watchlistCount').textContent = `${fmtInt(count)} نماد نشان‌شده`;
+        $('watchlistCount').textContent = `${fmtInt(count)} نماد در دیده‌بان`;
 
-        const list = state.symbols.filter(s => state.watchlist.has(s.l18));
+        const wlOrder = Array.from(state.watchlist);
+        let list = state.symbols.filter(s => state.watchlist.has(s.l18));
+        if (state.watchlistSort === 'plp_desc') {
+          list.sort((a, b) => b.plp - a.plp);
+        } else if (state.watchlistSort === 'net_real') {
+          list.sort((a, b) => b.netRealFlowRial - a.netRealFlowRial);
+        } else {
+          list.sort((a, b) => wlOrder.indexOf(a.l18) - wlOrder.indexOf(b.l18));
+        }
+
         const grid = $('watchlistGrid');
         if (!list.length) {
           grid.innerHTML = `
             <div class="empty-state" style="grid-column:1/-1;">
               <div style="font-size:28px;">⭐</div>
-              <div class="empty-title">واچ‌لیست شما خالی است</div>
-              <div class="empty-sub">از تب «اسکرینر» یا شیت جزئیات هر سهم، آیکون ستاره را لمس کنید تا نمادهای مورد نظرتان اینجا ذخیره شوند.</div>
+              <div class="empty-title">دیده‌بان شما خالی است</div>
+              <div class="empty-sub">نام نماد مورد نظرتان را در کادر بالا تایپ و روی «افزودن» بزنید، یا از تب «رادار» ستاره کنار نماد را لمس کنید تا همیشه اینجا ذخیره بماند.</div>
             </div>
           `;
           return;
         }
         grid.innerHTML = list.map(buildStockCardHtml).join('');
+      }
+
+      function addSymbolToWatchlist(symbolId) {
+        if (!symbolId) return;
+        if (state.watchlist.has(symbolId)) {
+          showToast(`${symbolId} از قبل در دیده‌بان هست`);
+          return;
+        }
+        state.watchlist.add(symbolId);
+        store.setJson(STORAGE_KEYS.watchlist, Array.from(state.watchlist));
+        renderScreener();
+        renderWatchlist();
+        showToast(`${symbolId} به دیده‌بان اضافه شد`);
+      }
+
+      function renderWlSuggestions(query) {
+        const menu = $('wlSuggestMenu');
+        const q = (query || '').trim().toLowerCase();
+        if (!q) {
+          menu.classList.remove('open');
+          menu.innerHTML = '';
+          return;
+        }
+        const matches = state.symbols
+          .filter(s => s.l18.toLowerCase().includes(q) || s.l30.toLowerCase().includes(q))
+          .sort((a, b) => {
+            const ae = a.l18.toLowerCase() === q ? 0 : (a.l18.toLowerCase().startsWith(q) ? 1 : 2);
+            const be = b.l18.toLowerCase() === q ? 0 : (b.l18.toLowerCase().startsWith(q) ? 1 : 2);
+            return ae - be || b.tval - a.tval;
+          })
+          .slice(0, 8);
+
+        if (!matches.length) {
+          menu.innerHTML = `<div style="padding:10px 12px; font-size:12px; color:var(--text-muted); text-align:center;">نمادی با این نام پیدا نشد</div>`;
+          menu.classList.add('open');
+          return;
+        }
+        menu.innerHTML = matches.map(s => {
+          const pctCls = s.plp > 0 ? 'pct-pos' : (s.plp < 0 ? 'pct-neg' : 'pct-neu');
+          const added = state.watchlist.has(s.l18);
+          return `
+            <button class="wl-suggest-item" data-wl-pick="${escapeHtml(s.l18)}" type="button" role="option">
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:800;">${escapeHtml(s.l18)} ${added ? '<span style="font-size:10px; color:var(--green); font-weight:700;">• اضافه شده</span>' : ''}</div>
+                <div style="font-size:10.5px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:220px;">${escapeHtml(s.l30)}</div>
+              </div>
+              <span class="pct-pill ${pctCls} num" style="margin-top:0;">${fmtPct(s.plp)}</span>
+            </button>
+          `;
+        }).join('');
+        menu.classList.add('open');
+      }
+
+      function handleManualWlAdd() {
+        const inp = $('wlAddInput');
+        const q = inp.value.trim().toLowerCase();
+        if (!q) {
+          inp.focus();
+          return;
+        }
+        const exact = state.symbols.find(s => s.l18.toLowerCase() === q);
+        const partial = exact || state.symbols.find(s => s.l18.toLowerCase().startsWith(q)) || state.symbols.find(s => s.l18.toLowerCase().includes(q) || s.l30.toLowerCase().includes(q));
+        if (!partial) {
+          showToast('نماد پیدا نشد');
+          return;
+        }
+        addSymbolToWatchlist(partial.l18);
+        inp.value = '';
+        renderWlSuggestions('');
       }
 
       function renderSectors() {
@@ -2626,6 +3023,7 @@
         renderScreener();
         renderWatchlist();
         renderSectors();
+        renderTechnicalTab();
         if (state.selectedSymbolId) {
           const found = state.symbols.find(s => s.l18 === state.selectedSymbolId);
           if (found) renderDetailSheet(found);
@@ -2639,7 +3037,7 @@
         document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
         $('tab-' + tabId).classList.add('active');
 
-        const tabs = ['screener', 'watchlist', 'sectors'];
+        const tabs = ['screener', 'sectors', 'technical', 'watchlist'];
         const idx = tabs.indexOf(tabId);
         // RTL: right:5px is index 0; negative translateX moves left
         $('tabActivePill').style.transform = `translate3d(${-idx * 100}%, 0, 0)`;
@@ -2653,10 +3051,10 @@
       function toggleWatchlist(symbolId) {
         if (state.watchlist.has(symbolId)) {
           state.watchlist.delete(symbolId);
-          showToast(`${symbolId} از واچ‌لیست حذف شد`);
+          showToast(`${symbolId} از دیده‌بان حذف شد`);
         } else {
           state.watchlist.add(symbolId);
-          showToast(`${symbolId} به واچ‌لیست اضافه شد`);
+          showToast(`${symbolId} به دیده‌بان اضافه شد`);
         }
         store.setJson(STORAGE_KEYS.watchlist, Array.from(state.watchlist));
         renderScreener();
@@ -2914,6 +3312,550 @@
         });
       }
 
+      // --- Technical Analysis Engine (History / Candlestick) ---
+      function todayKey() {
+        try {
+          return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        } catch (_) {
+          return new Date().toISOString().slice(0, 10);
+        }
+      }
+
+      async function techRateLimitedFetch(url, timeoutMs = 15000) {
+        const now = Date.now();
+        const wait = Math.max(0, TECH_RATE_LIMIT_MS - (now - state.techLastRequestAt));
+        if (wait > 0) await new Promise(res => setTimeout(res, wait));
+        state.techLastRequestAt = Date.now();
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { method: 'GET', signal: controller.signal, cache: 'no-store' });
+          clearTimeout(timer);
+          return res;
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
+
+      function loadTechCache() {
+        const cached = store.getJson(STORAGE_KEYS.techCache, null);
+        if (cached && cached.date === todayKey() && cached.results && typeof cached.results === 'object') {
+          state.techResults = cached.results;
+          state.techLastScan = cached.ts ? new Date(cached.ts) : null;
+        }
+      }
+
+      function saveTechCache() {
+        store.setJson(STORAGE_KEYS.techCache, {
+          date: todayKey(),
+          ts: Date.now(),
+          results: state.techResults
+        });
+      }
+
+      // Deterministic PRNG for realistic Demo OHLCV histories
+      function hashStr(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function generateDemoCandles(sym) {
+        const n = 220;
+        const seed0 = hashStr(sym.l18);
+        let rng = seed0 || 12345;
+        const rand = () => {
+          rng = (Math.imul(1664525, rng) + 1013904223) >>> 0;
+          return rng / 4294967296;
+        };
+        const archetype = seed0 % 7;
+        const baseClose = sym.pc > 0 ? sym.pc : 5000;
+        const baseVol = Math.max(100000, sym.tvol > 0 ? sym.tvol * 0.65 : 1500000);
+        const closes = new Array(n);
+
+        for (let i = 0; i < n; i++) {
+          const t = i / (n - 1);
+          let wave = 0;
+          if (archetype === 0) {
+            // Golden Cross + Uptrend above cloud
+            wave = -0.26 * Math.exp(-Math.pow((t - 0.35) / 0.25, 2)) + 0.36 * t;
+          } else if (archetype === 1) {
+            // RSI < 30 Oversold near support
+            wave = 0.16 * Math.sin(t * 5) - 0.24 * Math.pow(Math.max(0, t - 0.65) / 0.35, 1.4);
+          } else if (archetype === 2) {
+            // RSI > 70 Overbought rally
+            wave = 0.08 * Math.sin(t * 4) + 0.34 * Math.pow(Math.max(0, t - 0.7) / 0.3, 1.3);
+          } else if (archetype === 3) {
+            // Double Bottom + T/K Cross + MACD Cross
+            wave = -0.18 * Math.exp(-Math.pow((t - 0.68) / 0.07, 2)) - 0.18 * Math.exp(-Math.pow((t - 0.88) / 0.06, 2)) + 0.12 * Math.max(0, (t - 0.9) / 0.1);
+          } else if (archetype === 4) {
+            // Ascending channel + volume breakout
+            wave = 0.22 * t + 0.055 * Math.sin(t * 18);
+          } else if (archetype === 5) {
+            // Falling trendline breakout
+            wave = -0.28 * Math.min(t, 0.86) + 0.14 * Math.max(0, (t - 0.86) / 0.14);
+          } else {
+            // Double Top / Resistance near key high
+            wave = 0.18 * Math.exp(-Math.pow((t - 0.62) / 0.07, 2)) + 0.18 * Math.exp(-Math.pow((t - 0.93) / 0.07, 2));
+          }
+          closes[i] = Math.max(100, (1 + wave) + (rand() - 0.5) * 0.018);
+        }
+
+        const scale = baseClose / closes[n - 1];
+        const candles = [];
+        for (let i = 0; i < n; i++) {
+          const c = Math.round(closes[i] * scale);
+          const spread = 0.012 + rand() * 0.018;
+          const h = Math.round(c * (1 + spread));
+          const l = Math.round(c * (1 - spread));
+          const o = Math.round(l + rand() * (h - l));
+          let v = Math.round(baseVol * (0.65 + rand() * 0.7));
+          if (i === n - 1 && (archetype === 0 || archetype === 3 || archetype === 4 || archetype === 5)) {
+            v = Math.round(baseVol * (2.15 + rand() * 0.9));
+          }
+          candles.push({ open: o, high: h, low: l, close: c, volume: v });
+        }
+        return candles;
+      }
+
+      function normalizeCandles(raw) {
+        const arr = extractApiList(raw);
+        const out = arr.map(r => ({
+          open: toNum(r.open ?? r.pf ?? r.o ?? r.first),
+          high: toNum(r.high ?? r.pmax ?? r.h ?? r.max),
+          low: toNum(r.low ?? r.pmin ?? r.l ?? r.min),
+          close: toNum(r.close ?? r.pc ?? r.pl ?? r.c ?? r.adj_close),
+          volume: toNum(r.volume ?? r.tvol ?? r.qtit ?? r.v)
+        })).filter(c => c.close > 0);
+        return out;
+      }
+
+      function calcSMA(arr, period, endIdx = arr.length - 1) {
+        if (endIdx < period - 1) return null;
+        let sum = 0;
+        for (let i = endIdx - period + 1; i <= endIdx; i++) sum += arr[i];
+        return sum / period;
+      }
+
+      function calcEMASeries(arr, period) {
+        if (arr.length < period) return [];
+        const k = 2 / (period + 1);
+        const res = new Array(arr.length).fill(null);
+        let sum = 0;
+        for (let i = 0; i < period; i++) sum += arr[i];
+        res[period - 1] = sum / period;
+        for (let i = period; i < arr.length; i++) {
+          res[i] = arr[i] * k + res[i - 1] * (1 - k);
+        }
+        return res;
+      }
+
+      function calcRSI(closes, period = 14) {
+        if (closes.length <= period) return null;
+        let gains = 0, losses = 0;
+        for (let i = 1; i <= period; i++) {
+          const d = closes[i] - closes[i - 1];
+          if (d >= 0) gains += d; else losses -= d;
+        }
+        let avgGain = gains / period;
+        let avgLoss = losses / period;
+        for (let i = period + 1; i < closes.length; i++) {
+          const d = closes[i] - closes[i - 1];
+          avgGain = (avgGain * (period - 1) + (d > 0 ? d : 0)) / period;
+          avgLoss = (avgLoss * (period - 1) + (d < 0 ? -d : 0)) / period;
+        }
+        if (avgLoss === 0) return 100;
+        const rs = avgGain / avgLoss;
+        return 100 - (100 / (1 + rs));
+      }
+
+      function midpointHL(candles, period, endIdx) {
+        if (endIdx < period - 1) return null;
+        let hi = -Infinity, lo = Infinity;
+        for (let i = endIdx - period + 1; i <= endIdx; i++) {
+          if (candles[i].high > hi) hi = candles[i].high;
+          if (candles[i].low < lo) lo = candles[i].low;
+        }
+        return (hi + lo) / 2;
+      }
+
+      function findPivots(candles, lookback = 60, win = 3) {
+        const start = Math.max(win, candles.length - lookback);
+        const end = candles.length - win - 1;
+        const highs = [], lows = [];
+        for (let i = start; i <= end; i++) {
+          let isH = true, isL = true;
+          for (let j = i - win; j <= i + win; j++) {
+            if (j === i) continue;
+            if (candles[j].high >= candles[i].high) isH = false;
+            if (candles[j].low <= candles[i].low) isL = false;
+          }
+          if (isH) highs.push({ idx: i, val: candles[i].high });
+          if (isL) lows.push({ idx: i, val: candles[i].low });
+        }
+        return { highs, lows };
+      }
+
+      function analyzeCandles(candles) {
+        if (!Array.isArray(candles) || candles.length < 30) return null;
+        const n = candles.length;
+        const last = candles[n - 1];
+        const closes = candles.map(c => c.close);
+        const vols = candles.map(c => c.volume);
+        const tags = [];
+        const flags = {};
+
+        // RSI 14
+        const rsi = calcRSI(closes, 14);
+        if (rsi !== null) {
+          if (rsi < 30) {
+            flags.rsi_low = true;
+            tags.push({ text: `RSI ${Math.round(rsi)}`, cls: 'sig-bull' });
+          } else if (rsi > 70) {
+            flags.rsi_high = true;
+            tags.push({ text: `RSI ${Math.round(rsi)}`, cls: 'sig-bear' });
+          }
+        }
+
+        // 50/200 Cross (both bullish Golden Cross & bearish Death Cross)
+        if (n >= 205) {
+          const s50Now = calcSMA(closes, 50, n - 1);
+          const s200Now = calcSMA(closes, 200, n - 1);
+          const s50Prev = calcSMA(closes, 50, n - 6);
+          const s200Prev = calcSMA(closes, 200, n - 6);
+          const goldenRecent = s50Prev <= s200Prev && s50Now > s200Now;
+          const deathRecent = s50Prev >= s200Prev && s50Now < s200Now;
+          const bullishRising = s50Now > s200Now && s50Now > s50Prev && last.close >= s50Now && ((s50Now - s200Now) / s200Now) < 0.08;
+          const bearishFalling = s50Now < s200Now && s50Now < s50Prev && last.close <= s50Now && ((s200Now - s50Now) / s200Now) < 0.08;
+          if (goldenRecent || bullishRising) {
+            flags.cross_50_200 = true;
+            tags.push({ text: '50/200 Cross', html: '<span class="sr-dot sr-dot-sup"></span><span>50/200 Cross</span>', cls: 'sig-bull' });
+          } else if (deathRecent || bearishFalling) {
+            flags.cross_50_200 = true;
+            tags.push({ text: '50/200 Cross', html: '<span class="sr-dot sr-dot-res"></span><span>50/200 Cross</span>', cls: 'sig-bear' });
+          }
+        }
+
+        // Ichimoku: T/K Cross (both bullish & bearish) & Above Cloud
+        const tenkanNow = midpointHL(candles, 9, n - 1);
+        const kijunNow = midpointHL(candles, 26, n - 1);
+        let tkDir = '';
+        if (n >= 32) {
+          for (let back = 1; back <= 5; back++) {
+            const tP = midpointHL(candles, 9, n - 1 - back);
+            const kP = midpointHL(candles, 26, n - 1 - back);
+            if (tP !== null && kP !== null) {
+              if (tP <= kP && tenkanNow > kijunNow) { tkDir = 'bull'; break; }
+              if (tP >= kP && tenkanNow < kijunNow) { tkDir = 'bear'; break; }
+            }
+          }
+        }
+        if (tkDir === 'bull') {
+          flags.tk_cross = true;
+          tags.push({ text: 'T/K Cross', html: '<span class="sr-dot sr-dot-sup"></span><span>T/K Cross</span>', cls: 'sig-bull' });
+        } else if (tkDir === 'bear') {
+          flags.tk_cross = true;
+          tags.push({ text: 'T/K Cross', html: '<span class="sr-dot sr-dot-res"></span><span>T/K Cross</span>', cls: 'sig-bear' });
+        }
+
+        if (n >= 78) {
+          const idxCloud = n - 27;
+          const spanA = (midpointHL(candles, 9, idxCloud) + midpointHL(candles, 26, idxCloud)) / 2;
+          const spanB = midpointHL(candles, 52, idxCloud);
+          const cloudTop = Math.max(spanA, spanB);
+          if (last.close > cloudTop) {
+            flags.above_cloud = true;
+            tags.push({ text: 'بالای ابر', cls: 'sig-info' });
+          }
+        }
+
+        // MACD (12, 26, 9) bullish & bearish crossover
+        const ema12 = calcEMASeries(closes, 12);
+        const ema26 = calcEMASeries(closes, 26);
+        const macdLine = [];
+        for (let i = 0; i < n; i++) {
+          if (ema12[i] !== null && ema26[i] !== null) macdLine.push(ema12[i] - ema26[i]);
+        }
+        if (macdLine.length >= 15) {
+          const sigLine = calcEMASeries(macdLine, 9);
+          const mLen = macdLine.length;
+          const mNow = macdLine[mLen - 1];
+          const sNow = sigLine[mLen - 1];
+          let macdDir = '';
+          for (let back = 1; back <= 5; back++) {
+            if (mLen - 1 - back >= 0 && sigLine[mLen - 1 - back] !== null) {
+              if (macdLine[mLen - 1 - back] <= sigLine[mLen - 1 - back] && mNow > sNow) {
+                macdDir = 'bull';
+                break;
+              }
+              if (macdLine[mLen - 1 - back] >= sigLine[mLen - 1 - back] && mNow < sNow) {
+                macdDir = 'bear';
+                break;
+              }
+            }
+          }
+          if (macdDir === 'bull') {
+            flags.macd_cross = true;
+            tags.push({ text: 'MACD', html: '<span class="sr-dot sr-dot-sup"></span><span>MACD</span>', cls: 'sig-bull' });
+          } else if (macdDir === 'bear') {
+            flags.macd_cross = true;
+            tags.push({ text: 'MACD', html: '<span class="sr-dot sr-dot-res"></span><span>MACD</span>', cls: 'sig-bear' });
+          }
+        }
+
+        // Volume > 2x 20-day avg
+        const volAvg20 = calcSMA(vols, 20, n - 2);
+        const volRatio = volAvg20 && volAvg20 > 0 ? (last.volume / volAvg20) : 0;
+        if (volRatio >= 2) {
+          flags.vol_2x = true;
+          tags.push({ text: `حجم ${volRatio.toFixed(1)}×`, cls: 'sig-warn' });
+        }
+
+        // Support / Resistance (within ~2.5% of 60-day key pivot levels)
+        const { highs, lows } = findPivots(candles, 60, 3);
+        const nearSup = lows.find(p => Math.abs(last.close - p.val) / p.val <= 0.025);
+        const nearRes = highs.find(p => Math.abs(last.close - p.val) / p.val <= 0.025);
+        if (nearSup) {
+          flags.sr = true;
+          tags.push({ text: 'S/R', html: '<span class="sr-dot sr-dot-sup"></span><span>S/R</span>', cls: 'sig-bull' });
+        } else if (nearRes) {
+          flags.sr = true;
+          tags.push({ text: 'S/R', html: '<span class="sr-dot sr-dot-res"></span><span>S/R</span>', cls: 'sig-bear' });
+        }
+
+        // Trendline (touching rising support or breaking above falling resistance)
+        if (lows.length >= 2) {
+          const l1 = lows[lows.length - 2], l2 = lows[lows.length - 1];
+          const slope = (l2.val - l1.val) / Math.max(1, l2.idx - l1.idx);
+          const proj = l2.val + slope * ((n - 1) - l2.idx);
+          if (slope > 0 && proj > 0 && Math.abs(last.close - proj) / proj <= 0.03) {
+            flags.trendline = true;
+            tags.push({ text: 'برخورد خط روند ↑', cls: 'sig-bull' });
+          }
+        }
+        if (!flags.trendline && highs.length >= 2) {
+          const h1 = highs[highs.length - 2], h2 = highs[highs.length - 1];
+          const slope = (h2.val - h1.val) / Math.max(1, h2.idx - h1.idx);
+          const proj = h2.val + slope * ((n - 1) - h2.idx);
+          if (slope < 0 && proj > 0 && last.close > proj && candles[n - 2].close <= proj * 1.01) {
+            flags.trendline = true;
+            tags.push({ text: 'شکست روند ↓', cls: 'sig-bull' });
+          }
+        }
+
+        // Channel / Classic Patterns (Double Bottom, Double Top, Squeeze Triangle, Ascending/Descending Channel)
+        let patternLabel = '';
+        let patternCls = 'sig-info';
+        if (lows.length >= 2) {
+          const l1 = lows[lows.length - 2], l2 = lows[lows.length - 1];
+          if (l2.idx - l1.idx >= 8 && Math.abs(l2.val - l1.val) / l1.val <= 0.03 && last.close > l2.val * 1.02) {
+            patternLabel = 'کف دوقلو';
+            patternCls = 'sig-bull';
+          }
+        }
+        if (!patternLabel && highs.length >= 2) {
+          const h1 = highs[highs.length - 2], h2 = highs[highs.length - 1];
+          if (h2.idx - h1.idx >= 8 && Math.abs(h2.val - h1.val) / h1.val <= 0.03 && last.close <= h2.val * 1.01) {
+            patternLabel = 'سقف دوقلو';
+            patternCls = 'sig-bear';
+          }
+        }
+        if (!patternLabel && highs.length >= 2 && lows.length >= 2) {
+          const sH = (highs[highs.length - 1].val - highs[highs.length - 2].val) / Math.max(1, highs[highs.length - 1].idx - highs[highs.length - 2].idx);
+          const sL = (lows[lows.length - 1].val - lows[lows.length - 2].val) / Math.max(1, lows[lows.length - 1].idx - lows[lows.length - 2].idx);
+          if (sH < 0 && sL > 0) {
+            patternLabel = 'مثلث فشرده';
+            patternCls = 'sig-warn';
+          } else if (sH > 0 && sL > 0) {
+            patternLabel = 'کانال صعودی';
+            patternCls = 'sig-bull';
+          } else if (sH < 0 && sL < 0) {
+            patternLabel = 'کانال نزولی';
+            patternCls = 'sig-bear';
+          }
+        }
+        if (patternLabel) {
+          flags.pattern = true;
+          tags.push({ text: patternLabel, cls: patternCls });
+        }
+
+        return { rsi, volRatio, flags, tags };
+      }
+
+      function populateTechSectorSelect() {
+        const sel = $('techSectorSelect');
+        const sectors = Array.from(new Set(state.symbols.map(s => s.cs))).sort((a, b) => a.localeCompare(b, 'fa'));
+        const cur = sel.value;
+        sel.innerHTML = sectors.map(sec => `<option value="${escapeHtml(sec)}">${escapeHtml(sec)}</option>`).join('');
+        if (cur && sectors.includes(cur)) sel.value = cur;
+      }
+
+      function getTechTargetSymbols() {
+        const scope = $('techScopeSelect').value;
+        if (scope === 'watchlist') {
+          return state.symbols.filter(s => state.watchlist.has(s.l18));
+        }
+        if (scope === 'sector') {
+          const sec = $('techSectorSelect').value;
+          return state.symbols.filter(s => s.cs === sec).slice(0, 40);
+        }
+        const sorted = [...state.symbols].sort((a, b) => b.tval - a.tval);
+        return scope === 'top60' ? sorted.slice(0, 60) : sorted.slice(0, 30);
+      }
+
+      async function runTechnicalScan() {
+        if (state.techScanning) {
+          state.techAbort = true;
+          return;
+        }
+        const targets = getTechTargetSymbols();
+        if (!targets.length) {
+          showToast('نمادی برای اسکن وجود ندارد');
+          return;
+        }
+        state.techScanning = true;
+        state.techAbort = false;
+        const btn = $('techScanBtn');
+        btn.textContent = 'توقف';
+        btn.classList.add('stop');
+        $('techProgressWrap').classList.add('show');
+        $('techProgressFill').style.width = '0%';
+
+        const useLive = state.mode === 'live' && Boolean(state.apiKey);
+        let done = 0;
+
+        for (const sym of targets) {
+          if (state.techAbort) break;
+          $('techProgressLabel').textContent = `در حال اسکن ${done + 1} از ${targets.length}: ${sym.l18}`;
+          try {
+            let candles = null;
+            if (useLive) {
+              const url = `https://Api.BrsApi.ir/Tsetmc/History.php?key=${encodeURIComponent(state.apiKey)}&l18=${encodeURIComponent(sym.l18)}&type=1`;
+              const res = await techRateLimitedFetch(url, 12000);
+              if (res.ok) {
+                const raw = await res.json();
+                const parsed = normalizeCandles(raw);
+                if (parsed.length >= 30) candles = parsed;
+              }
+            }
+            if (!candles) {
+              candles = generateDemoCandles(sym);
+            }
+            const analysis = analyzeCandles(candles);
+            if (analysis) {
+              state.techResults[sym.l18] = analysis;
+            }
+          } catch (_) {
+            // Skip failed symbol cleanly
+          }
+          done++;
+          const pct = Math.round((done / targets.length) * 100);
+          $('techProgressFill').style.width = `${pct}%`;
+          if (!useLive && done % 4 === 0) {
+            await new Promise(r => setTimeout(r, 12));
+          }
+          if (done % 5 === 0 || done === targets.length) {
+            renderTechnicalTab();
+          }
+        }
+
+        state.techScanning = false;
+        state.techLastScan = new Date();
+        btn.textContent = 'شروع اسکن';
+        btn.classList.remove('stop');
+        $('techProgressLabel').textContent = state.techAbort
+          ? `اسکن متوقف شد (${done} از ${targets.length})`
+          : `اسکن کامل شد (${done} نماد)`;
+        saveTechCache();
+        renderTechnicalTab();
+        showToast(state.techAbort ? 'اسکن تکنیکال متوقف شد' : `${fmtInt(done)} نماد اسکن شد`);
+      }
+
+      function renderTechFilterChips() {
+        $('techFilterChips').innerHTML = TECH_FILTER_DEFS.map(f => `
+          <button class="chip ${state.activeTechFilter === f.id ? 'active' : ''}" data-tech-filter="${f.id}" type="button" role="tab" aria-selected="${state.activeTechFilter === f.id}">
+            ${f.html || f.label}
+          </button>
+        `).join('');
+      }
+
+      function buildTechCardHtml(sym, res) {
+        const starred = state.watchlist.has(sym.l18);
+        const pctCls = sym.plp > 0 ? 'pct-pos' : (sym.plp < 0 ? 'pct-neg' : 'pct-neu');
+        const tagsHtml = (res.tags || []).slice(0, 6).map(t => `<span class="sig-tag ${t.cls}">${t.html || escapeHtml(t.text)}</span>`).join('');
+        return `
+          <article class="stock-card" data-symbol="${escapeHtml(sym.l18)}">
+            <div class="card-top">
+              <div style="min-width:0; flex:1;">
+                <div class="ticker-row">
+                  <span class="ticker">${escapeHtml(sym.l18)}</span>
+                </div>
+                <div class="company-name">${escapeHtml(sym.l30)}</div>
+                <span class="sector-tag">${escapeHtml(sym.cs)}</span>
+              </div>
+              <div class="price-col">
+                <div class="price-main-row">
+                  <span class="price-last num">${fmtPrice(sym.pl)}</span>
+                  <button class="star-btn ${starred ? 'starred' : ''}" data-star="${escapeHtml(sym.l18)}" type="button" aria-label="دیده‌بان">
+                    ${starSvg(starred)}
+                  </button>
+                </div>
+                <div>
+                  <span class="pct-pill ${pctCls} num">${fmtPct(sym.plp)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="sig-row">
+              ${tagsHtml || '<span class="sig-tag sig-info">بدون سیگنال خاص</span>'}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderTechnicalTab() {
+        renderTechFilterChips();
+        populateTechSectorSelect();
+        $('techLastScanLabel').textContent = state.techLastScan
+          ? `آخرین اسکن: ${state.techLastScan.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`
+          : 'آخرین اسکن: --';
+
+        const scanned = state.symbols
+          .filter(s => state.techResults[s.l18])
+          .map(s => ({ sym: s, res: state.techResults[s.l18] }));
+
+        const filtered = state.activeTechFilter === 'all'
+          ? scanned
+          : scanned.filter(item => Boolean(item.res.flags && item.res.flags[state.activeTechFilter]));
+
+        $('techResultCount').textContent = `${fmtInt(filtered.length)} نماد منطبق`;
+        const grid = $('techGrid');
+        if (!scanned.length) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <div style="font-size:28px;">📈</div>
+              <div class="empty-title">هنوز اسکنی انجام نشده</div>
+              <div class="empty-sub">محدوده اسکن را در کارت بالا انتخاب کرده و روی «شروع اسکن» بزنید تا سیگنال‌های تکنیکال بررسی و تا پایان روز کش شوند.</div>
+            </div>
+          `;
+          return;
+        }
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <div style="font-size:28px;">🔎</div>
+              <div class="empty-title">نمادی با این سیگنال پیدا نشد</div>
+              <div class="empty-sub">فیلتر تکنیکال دیگری را انتخاب کنید یا محدوده اسکن را گسترده‌تر کنید.</div>
+            </div>
+          `;
+          return;
+        }
+        grid.innerHTML = filtered.slice(0, 120).map(item => buildTechCardHtml(item.sym, item.res)).join('');
+      }
+
       // Wire Event Listeners
       function bindEvents() {
         $('themeToggleBtn').addEventListener('click', () => {
@@ -3009,7 +3951,7 @@
         });
 
         // Delegated clicks on stock cards & stars
-        ['screenerGrid', 'watchlistGrid'].forEach(gid => {
+        ['screenerGrid', 'watchlistGrid', 'techGrid'].forEach(gid => {
           $(gid).addEventListener('click', e => {
             const star = e.target.closest('[data-star]');
             if (star) {
@@ -3034,6 +3976,45 @@
           switchTab('screener');
         });
 
+        // Watchlist manual add, autocomplete & sort
+        $('wlAddInput').addEventListener('input', e => renderWlSuggestions(e.target.value));
+        $('wlAddInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleManualWlAdd();
+          }
+        });
+        $('wlAddBtn').addEventListener('click', handleManualWlAdd);
+        $('wlSuggestMenu').addEventListener('click', e => {
+          const item = e.target.closest('[data-wl-pick]');
+          if (!item) return;
+          addSymbolToWatchlist(item.dataset.wlPick);
+          $('wlAddInput').value = '';
+          renderWlSuggestions('');
+        });
+        $('wlSortBar').addEventListener('click', e => {
+          const chip = e.target.closest('[data-wl-sort]');
+          if (!chip) return;
+          state.watchlistSort = chip.dataset.wlSort;
+          document.querySelectorAll('.wl-sort-chip').forEach(c => c.classList.toggle('active', c.dataset.wlSort === state.watchlistSort));
+          renderWatchlist();
+        });
+        document.addEventListener('click', e => {
+          if (!e.target.closest('#wlAddWrap')) renderWlSuggestions('');
+        });
+
+        // Technical tab controls
+        $('techScopeSelect').addEventListener('change', e => {
+          $('techSectorSelect').style.display = e.target.value === 'sector' ? 'block' : 'none';
+        });
+        $('techScanBtn').addEventListener('click', runTechnicalScan);
+        $('techFilterChips').addEventListener('click', e => {
+          const btn = e.target.closest('[data-tech-filter]');
+          if (!btn) return;
+          state.activeTechFilter = btn.dataset.techFilter;
+          renderTechnicalTab();
+        });
+
         // Clear watchlist
         $('clearWatchlistBtn').addEventListener('click', () => {
           if (!state.watchlist.size) return;
@@ -3041,7 +4022,7 @@
           store.setJson(STORAGE_KEYS.watchlist, []);
           renderScreener();
           renderWatchlist();
-          showToast('واچ‌لیست پاک‌سازی شد');
+          showToast('دیده‌بان پاک‌سازی شد');
         });
 
         // Bottom Nav
@@ -3130,6 +4111,7 @@
       // Initialize App
       function init() {
         applyTheme(state.theme);
+        loadTechCache();
         bindEvents();
         setupAutoRefresh();
         if (state.mode === 'live' && state.apiKey) {
