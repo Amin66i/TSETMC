@@ -1250,15 +1250,22 @@
       box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.26);
       backdrop-filter: blur(32px) saturate(185%);
       -webkit-backdrop-filter: blur(32px) saturate(185%);
-      transform: translate3d(0, 104%, 0);
-      transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 110%, 0);
+      transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0s linear 0.30s;
+      will-change: transform, opacity;
       display: flex;
       flex-direction: column;
       padding-bottom: calc(14px + var(--safe-bottom));
     }
     .bottom-sheet.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translate3d(0, 0, 0);
+      transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0s linear 0s;
     }
     .bottom-sheet.dragging {
       transition: none;
@@ -1864,7 +1871,6 @@
       </button>
 
       <button class="nav-tab" data-tab="watchlist" type="button">
-        <span class="tab-badge" id="watchlistBadge">0</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
         </svg>
@@ -1988,7 +1994,7 @@
         apiKey: 'sb_brsapi_key_v1',
         theme: 'sb_theme_v1',
         watchlist: 'sb_watchlist_v1',
-        unit: 'sb_unit_v1',
+        unit: 'nabz_unit_v2',
         autoRefresh: 'sb_autorefresh_sec_v1',
         cacheTtl: 'sb_cache_ttl_sec_v1',
         mode: 'sb_mode_v1',
@@ -2826,10 +2832,7 @@
       }
 
       function renderWatchlist() {
-        const badge = $('watchlistBadge');
         const count = state.watchlist.size;
-        badge.textContent = fmtInt(count);
-        badge.classList.toggle('show', count > 0);
         $('watchlistCount').textContent = `${fmtInt(count)} نماد در دیده‌بان`;
 
         const wlOrder = Array.from(state.watchlist);
