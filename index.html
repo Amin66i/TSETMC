@@ -2126,30 +2126,52 @@
         }
       }
 
+      function renderTestDiagnostic(box, ok, title, detail, maskedUrl) {
+        box.className = ok ? 'test-result ok' : 'test-result err';
+        const detailHtml = detail
+          ? `<div class="num" style="display:block; margin-top:4px; font-size:10.5px; opacity:0.92; word-break:break-word; text-align:left;">${escapeHtml(detail)}</div>`
+          : '';
+        const urlHtml = maskedUrl
+          ? `<div class="num" style="display:block; margin-top:5px; font-size:10px; color:var(--text-muted); word-break:break-all; text-align:left;">${escapeHtml(maskedUrl)}</div>`
+          : '';
+        box.innerHTML = `<div>${escapeHtml(title)}</div>${detailHtml}${urlHtml}`;
+      }
+
       async function testApiKeyConnection() {
         const key = $('apiKeyInput').value.trim();
         const box = $('testResult');
+        const maskedUrl = 'https://Api.BrsApi.ir/Tsetmc/Index.php?key=***';
         if (!key) {
-          box.className = 'test-result err';
-          box.textContent = 'لطفاً ابتدا کلید API را وارد کنید.';
+          renderTestDiagnostic(box, false, 'لطفاً ابتدا کلید API را وارد کنید.', '', '');
           return;
         }
-        box.className = 'test-result ok';
-        box.textContent = 'در حال تست اتصال به BrsApi.ir...';
+        renderTestDiagnostic(box, true, 'در حال تست اتصال به BrsApi.ir...', '', maskedUrl);
         try {
           const res = await rateLimitedFetch(`https://Api.BrsApi.ir/Tsetmc/Index.php?key=${encodeURIComponent(key)}`, 12000);
-          if (!res.ok) throw { status: res.status };
+          if (!res.ok) {
+            let bodySnippet = '';
+            try {
+              const rawText = await res.text();
+              bodySnippet = rawText.replace(/\s+/g, ' ').trim().slice(0, 120);
+            } catch (_) {}
+            const httpDetail = `HTTP ${res.status}${res.statusText ? ' ' + res.statusText : ''}${bodySnippet ? ' — ' + bodySnippet : ''}`;
+            renderTestDiagnostic(box, false, mapFriendlyFetchError(null, res.status), httpDetail, maskedUrl);
+            return;
+          }
           const data = await res.json();
           if (data && (Array.isArray(data) || data.data || data.status !== 'error')) {
-            box.className = 'test-result ok';
-            box.textContent = 'اتصال موفق بود! پاسخ زنده از BrsApi دریافت شد.';
+            renderTestDiagnostic(box, true, 'اتصال موفق بود! پاسخ زنده از BrsApi دریافت شد.', `HTTP ${res.status} OK`, maskedUrl);
           } else {
-            box.className = 'test-result err';
-            box.textContent = 'پاسخ نامعتبر دریافت شد؛ لطفاً کلید خود را بررسی کنید.';
+            const snippet = JSON.stringify(data).slice(0, 120);
+            renderTestDiagnostic(box, false, 'پاسخ نامعتبر دریافت شد؛ لطفاً کلید خود را بررسی کنید.', snippet, maskedUrl);
           }
         } catch (err) {
-          box.className = 'test-result err';
-          box.textContent = mapFriendlyFetchError(err, err?.status);
+          const errMsg = `${err?.name || 'Error'}: ${err?.message || String(err)}`;
+          const isCorsLike = /failed to fetch|load failed|networkerror/i.test(errMsg);
+          const persianHint = isCorsLike
+            ? 'دریافت داده زنده ناموفق بود (اگر Load failed یا Failed to fetch می‌بینید، احتمالاً محدودیت CORS مرورگر است).'
+            : mapFriendlyFetchError(err, err?.status);
+          renderTestDiagnostic(box, false, persianHint, errMsg, maskedUrl);
         }
       }
 
