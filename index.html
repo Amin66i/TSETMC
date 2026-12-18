@@ -2002,25 +2002,42 @@
         }
       }
 
-      function normalizeIndices(raw) {
-        const list = Array.isArray(raw) ? raw : (raw?.data || raw?.items || []);
-        const pick = (keywords, fallbackName) => {
-          const found = list.find(it => {
-            const name = String(it?.name ?? it?.l18 ?? it?.index ?? it?.title ?? '');
+      function extractApiList(raw) {
+        if (Array.isArray(raw)) return raw;
+        if (!raw || typeof raw !== 'object') return [];
+        if (Array.isArray(raw.data)) return raw.data;
+        if (Array.isArray(raw.result)) return raw.result;
+        if (Array.isArray(raw.items)) return raw.items;
+        if (Array.isArray(raw.symbols)) return raw.symbols;
+        if (raw.data && typeof raw.data === 'object') {
+          if (Array.isArray(raw.data.result)) return raw.data.result;
+          if (Array.isArray(raw.data.items)) return raw.data.items;
+          if (Array.isArray(raw.data.data)) return raw.data.data;
+        }
+        return [];
+      }
+
+      function normalizeIndices(rawTse, rawIfb) {
+        const tseList = extractApiList(rawTse);
+        const ifbList = extractApiList(rawIfb);
+        const allList = [...tseList, ...ifbList];
+        const mapItem = (found, fallbackName) => ({
+          name: fallbackName,
+          value: toNum(found.index ?? found.last ?? found.value ?? found.pl ?? found.pc ?? found.close),
+          change: toNum(found.change ?? found.diff ?? found.d ?? found.index_change),
+          percent: toNum(found.percent ?? found.pcp ?? found.plp ?? found.d_p ?? found.change_percent ?? found.index_percent)
+        });
+        const pickFrom = (arr, keywords, fallbackName) => {
+          const found = arr.find(it => {
+            const name = String(it?.name ?? it?.l18 ?? it?.index_name ?? it?.title ?? it?.l30 ?? '');
             return keywords.some(k => name.includes(k));
           });
-          if (!found) return null;
-          return {
-            name: fallbackName,
-            value: toNum(found.index ?? found.last ?? found.value ?? found.pl ?? found.pc),
-            change: toNum(found.change ?? found.diff ?? found.d),
-            percent: toNum(found.percent ?? found.pcp ?? found.plp ?? found.d_p)
-          };
+          return found ? mapItem(found, fallbackName) : null;
         };
         const out = [
-          pick(['شاخص کل', 'کل'], 'شاخص کل'),
-          pick(['هم وزن', 'هم‌وزن'], 'شاخص هم‌وزن'),
-          pick(['فرابورس'], 'شاخص فرابورس')
+          pickFrom(tseList, ['شاخص کل', 'کل'], 'شاخص کل') || pickFrom(allList, ['شاخص کل', 'کل'], 'شاخص کل'),
+          pickFrom(tseList, ['هم وزن', 'هم‌وزن'], 'شاخص هم‌وزن') || pickFrom(allList, ['هم وزن', 'هم‌وزن'], 'شاخص هم‌وزن'),
+          pickFrom(ifbList, ['فرابورس', 'شاخص کل'], 'شاخص فرابورس') || pickFrom(allList, ['فرابورس'], 'شاخص فرابورس')
         ].filter(Boolean);
         return out.length ? out : DEMO_INDICES;
       }
@@ -2081,21 +2098,28 @@
             throw { status: symRes.status };
           }
           const symJson = await symRes.json();
-          const symArr = Array.isArray(symJson) ? symJson : (symJson?.data || symJson?.symbols || symJson?.items || []);
+          const symArr = extractApiList(symJson);
           const normalized = symArr.map(normalizeSymbol).filter(Boolean);
           if (!normalized.length) {
             throw { customMsg: 'پاسخ سرور خالی بود یا کلید API نامعتبر است.' };
           }
 
-          // 2) Indices (sequential with >=300ms gap enforced by rateLimitedFetch)
+          // 2) Indices: TSE (type=1) and Farabourse (type=2), sequential with >=320ms gap
           let indices = DEMO_INDICES;
           try {
-            const idxUrl = `https://Api.BrsApi.ir/Tsetmc/Index.php?key=${encodedKey}`;
-            const idxRes = await rateLimitedFetch(idxUrl);
-            if (idxRes.ok) {
-              const idxJson = await idxRes.json();
-              indices = normalizeIndices(idxJson);
+            let tseJson = null;
+            let ifbJson = null;
+            const idxUrl1 = `https://Api.BrsApi.ir/Tsetmc/Index.php?key=${encodedKey}&type=1`;
+            const idxRes1 = await rateLimitedFetch(idxUrl1);
+            if (idxRes1.ok) {
+              tseJson = await idxRes1.json();
             }
+            const idxUrl2 = `https://Api.BrsApi.ir/Tsetmc/Index.php?key=${encodedKey}&type=2`;
+            const idxRes2 = await rateLimitedFetch(idxUrl2);
+            if (idxRes2.ok) {
+              ifbJson = await idxRes2.json();
+            }
+            indices = normalizeIndices(tseJson, ifbJson);
           } catch (_) {
             // Non-blocking fallback for indices
           }
@@ -2140,14 +2164,14 @@
       async function testApiKeyConnection() {
         const key = $('apiKeyInput').value.trim();
         const box = $('testResult');
-        const maskedUrl = 'https://Api.BrsApi.ir/Tsetmc/Index.php?key=***';
+        const maskedUrl = 'https://Api.BrsApi.ir/Tsetmc/Index.php?key=***&type=1';
         if (!key) {
           renderTestDiagnostic(box, false, 'لطفاً ابتدا کلید API را وارد کنید.', '', '');
           return;
         }
         renderTestDiagnostic(box, true, 'در حال تست اتصال به BrsApi.ir...', '', maskedUrl);
         try {
-          const res = await rateLimitedFetch(`https://Api.BrsApi.ir/Tsetmc/Index.php?key=${encodeURIComponent(key)}`, 12000);
+          const res = await rateLimitedFetch(`https://Api.BrsApi.ir/Tsetmc/Index.php?key=${encodeURIComponent(key)}&type=1`, 12000);
           if (!res.ok) {
             let bodySnippet = '';
             try {
@@ -2159,7 +2183,7 @@
             return;
           }
           const data = await res.json();
-          if (data && (Array.isArray(data) || data.data || data.status !== 'error')) {
+          if (data && data.successful !== false && data.status !== 'error' && data.status !== 'missing_param' && (extractApiList(data).length > 0 || data.successful === true)) {
             renderTestDiagnostic(box, true, 'اتصال موفق بود! پاسخ زنده از BrsApi دریافت شد.', `HTTP ${res.status} OK`, maskedUrl);
           } else {
             const snippet = JSON.stringify(data).slice(0, 120);
