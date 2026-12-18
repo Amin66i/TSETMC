@@ -2017,16 +2017,56 @@
         return [];
       }
 
+      function calcIndexPercent(value, change, rawPct) {
+        if (rawPct !== undefined && rawPct !== null && rawPct !== '') {
+          return toNum(rawPct);
+        }
+        const prev = value - change;
+        return prev !== 0 ? (change / prev) * 100 : 0;
+      }
+
       function normalizeIndices(rawTse, rawIfb) {
+        const isPlainObj = x => x && typeof x === 'object' && !Array.isArray(x);
+        const out = [];
+
+        // TSE (type=1): plain object with index, index_change, index_equalWeight, ...
+        let totalIdx = null;
+        let equalIdx = null;
+        let ifbIdx = null;
+
+        if (isPlainObj(rawTse) && ('index' in rawTse || 'index_equalWeight' in rawTse || 'index_equal' in rawTse)) {
+          if (rawTse.index !== undefined) {
+            const val = toNum(rawTse.index);
+            const chg = toNum(rawTse.index_change ?? rawTse.change);
+            const pct = calcIndexPercent(val, chg, rawTse.index_percent ?? rawTse.index_change_percent ?? rawTse.percent);
+            totalIdx = { name: 'شاخص کل', value: val, change: chg, percent: pct };
+          }
+          if (rawTse.index_equalWeight !== undefined || rawTse.index_equal !== undefined) {
+            const val = toNum(rawTse.index_equalWeight ?? rawTse.index_equal);
+            const chg = toNum(rawTse.index_equalWeight_change ?? rawTse.index_equal_change);
+            const pct = calcIndexPercent(val, chg, rawTse.index_equalWeight_percent ?? rawTse.index_equal_percent);
+            equalIdx = { name: 'شاخص هم‌وزن', value: val, change: chg, percent: pct };
+          }
+        }
+
+        // Farabourse (type=2): plain object with index, index_change, value, change
+        if (isPlainObj(rawIfb) && ('index' in rawIfb || 'value' in rawIfb)) {
+          const val = toNum(rawIfb.index ?? rawIfb.value);
+          const chg = toNum(rawIfb.index_change ?? rawIfb.change);
+          const pct = calcIndexPercent(val, chg, rawIfb.index_percent ?? rawIfb.index_change_percent ?? rawIfb.percent);
+          ifbIdx = { name: 'شاخص فرابورس', value: val, change: chg, percent: pct };
+        }
+
+        // Fallback array / wrapped list parsing if any index wasn't found as plain object
         const tseList = extractApiList(rawTse);
         const ifbList = extractApiList(rawIfb);
         const allList = [...tseList, ...ifbList];
-        const mapItem = (found, fallbackName) => ({
-          name: fallbackName,
-          value: toNum(found.index ?? found.last ?? found.value ?? found.pl ?? found.pc ?? found.close),
-          change: toNum(found.change ?? found.diff ?? found.d ?? found.index_change),
-          percent: toNum(found.percent ?? found.pcp ?? found.plp ?? found.d_p ?? found.change_percent ?? found.index_percent)
-        });
+        const mapItem = (found, fallbackName) => {
+          const val = toNum(found.index ?? found.last ?? found.value ?? found.pl ?? found.pc ?? found.close);
+          const chg = toNum(found.change ?? found.diff ?? found.d ?? found.index_change);
+          const pct = calcIndexPercent(val, chg, found.percent ?? found.pcp ?? found.plp ?? found.d_p ?? found.change_percent ?? found.index_percent);
+          return { name: fallbackName, value: val, change: chg, percent: pct };
+        };
         const pickFrom = (arr, keywords, fallbackName) => {
           const found = arr.find(it => {
             const name = String(it?.name ?? it?.l18 ?? it?.index_name ?? it?.title ?? it?.l30 ?? '');
@@ -2034,11 +2074,14 @@
           });
           return found ? mapItem(found, fallbackName) : null;
         };
-        const out = [
-          pickFrom(tseList, ['شاخص کل', 'کل'], 'شاخص کل') || pickFrom(allList, ['شاخص کل', 'کل'], 'شاخص کل'),
-          pickFrom(tseList, ['هم وزن', 'هم‌وزن'], 'شاخص هم‌وزن') || pickFrom(allList, ['هم وزن', 'هم‌وزن'], 'شاخص هم‌وزن'),
-          pickFrom(ifbList, ['فرابورس', 'شاخص کل'], 'شاخص فرابورس') || pickFrom(allList, ['فرابورس'], 'شاخص فرابورس')
-        ].filter(Boolean);
+
+        if (!totalIdx) totalIdx = pickFrom(tseList, ['شاخص کل', 'کل'], 'شاخص کل') || pickFrom(allList, ['شاخص کل', 'کل'], 'شاخص کل');
+        if (!equalIdx) equalIdx = pickFrom(tseList, ['هم وزن', 'هم‌وزن'], 'شاخص هم‌وزن') || pickFrom(allList, ['هم وزن', 'هم‌وزن'], 'شاخص هم‌وزن');
+        if (!ifbIdx) ifbIdx = pickFrom(ifbList, ['فرابورس', 'شاخص کل'], 'شاخص فرابورس') || pickFrom(allList, ['فرابورس'], 'شاخص فرابورس');
+
+        if (totalIdx) out.push(totalIdx);
+        if (equalIdx) out.push(equalIdx);
+        if (ifbIdx) out.push(ifbIdx);
         return out.length ? out : DEMO_INDICES;
       }
 
@@ -2183,8 +2226,32 @@
             return;
           }
           const data = await res.json();
-          if (data && data.successful !== false && data.status !== 'error' && data.status !== 'missing_param' && (extractApiList(data).length > 0 || data.successful === true)) {
-            renderTestDiagnostic(box, true, 'اتصال موفق بود! پاسخ زنده از BrsApi دریافت شد.', `HTTP ${res.status} OK`, maskedUrl);
+          const isValidArray = Array.isArray(data) && data.length > 0;
+          const isValidObj = Boolean(
+            data &&
+            typeof data === 'object' &&
+            !Array.isArray(data) &&
+            data.successful !== false &&
+            data.status !== 'error' &&
+            data.status !== 'missing_param' &&
+            ('index' in data || 'index_equalWeight' in data || 'state' in data || 'data' in data || 'result' in data || extractApiList(data).length > 0 || data.successful === true)
+          );
+          if (isValidArray || isValidObj) {
+            const mktState = data?.state ? String(data.state) : 'متصل';
+            const mktDate = data?.date ? String(data.date) : '';
+            const mktTime = data?.time ? String(data.time) : '';
+            const stamp = [mktDate, mktTime].filter(Boolean).join(' ');
+            const okTitle = stamp
+              ? `اتصال زنده برقرار شد! وضعیت بازار: ${mktState} • تاریخ: ${stamp}`
+              : `اتصال زنده برقرار شد! وضعیت بازار: ${mktState}`;
+            state.apiKey = key;
+            store.set(STORAGE_KEYS.apiKey, key);
+            state.mode = 'live';
+            store.set(STORAGE_KEYS.mode, 'live');
+            syncSettingsButtons();
+            updateStatusUI();
+            renderTestDiagnostic(box, true, okTitle, `HTTP ${res.status} OK`, maskedUrl);
+            fetchLiveData(true);
           } else {
             const snippet = JSON.stringify(data).slice(0, 120);
             renderTestDiagnostic(box, false, 'پاسخ نامعتبر دریافت شد؛ لطفاً کلید خود را بررسی کنید.', snippet, maskedUrl);
