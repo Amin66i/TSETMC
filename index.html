@@ -5615,7 +5615,7 @@
 
       <div class="field-group">
         <div class="field-label"><span>بروزرسانی خودکار در ساعات بازار</span></div>
-        <div class="field-hint">شنبه تا چهارشنبه، ساعت ۰۹:۰۰ تا ۱۲:۳۰ به وقت تهران (با کش سبک ۳ دقیقه‌ای برای حفظ سهمیه API).</div>
+        <div class="field-hint">شنبه تا چهارشنبه، ساعت ۰۹:۰۰ تا ۱۲:۳۰ به وقت تهران (پیش‌فرض ۱ دقیقه در حالت اشتراکی Worker).</div>
         <div class="seg-control">
           <button class="seg-btn" data-autorefresh="0" type="button">خاموش</button>
           <button class="seg-btn" data-autorefresh="60" type="button">هر ۱ دقیقه</button>
@@ -5913,8 +5913,25 @@
         workerToken: store.get(STORAGE_KEYS.workerToken, ''),
         apiKey: store.get(STORAGE_KEYS.apiKey, ''),
         unit: store.get(STORAGE_KEYS.unit, 'toman'), // 'toman' | 'rial'
-        autoRefreshSec: (() => { const v = store.get(STORAGE_KEYS.autoRefresh, null); return v === null ? 180 : (parseInt(v, 10) || 0); })(),
-        cacheTtlSec: parseInt(store.get(STORAGE_KEYS.cacheTtl, '180'), 10) || 180,
+        autoRefreshSec: (() => {
+          const isW = store.get(STORAGE_KEYS.apiSource, 'worker') !== 'direct';
+          if (isW && !store.get('mytse_cadence_v2_60s', '')) {
+            store.set('mytse_cadence_v2_60s', '1');
+            store.set(STORAGE_KEYS.autoRefresh, '60');
+            return 60;
+          }
+          const v = store.get(STORAGE_KEYS.autoRefresh, null);
+          return v === null ? (isW ? 60 : 180) : (parseInt(v, 10) || 0);
+        })(),
+        cacheTtlSec: (() => {
+          const isW = store.get(STORAGE_KEYS.apiSource, 'worker') !== 'direct';
+          if (isW && !store.get('mytse_cache_v2_60s', '')) {
+            store.set('mytse_cache_v2_60s', '1');
+            store.set(STORAGE_KEYS.cacheTtl, '60');
+            return 60;
+          }
+          return parseInt(store.get(STORAGE_KEYS.cacheTtl, isW ? '60' : '180'), 10) || (isW ? 60 : 180);
+        })(),
         mode: store.get(STORAGE_KEYS.mode, 'live'),
         workerMarketOpen: null,
         watchlist: new Set(store.getJson(STORAGE_KEYS.watchlist, ['فولاد', 'فملی', 'وبملت', 'اهرم'])),
@@ -6944,25 +6961,26 @@
         if (s.isFund && typeof getFundBubbleFromCacheOrSym === 'function') {
           const bub = getFundBubbleFromCacheOrSym(s);
           if (bub !== null && Number.isFinite(bub)) {
-            badges.push({ text: `حباب: ${bub >= 0 ? '+' : ''}${bub.toFixed(1)}٪`, cls: bub <= 0 ? 'pos' : 'neg' });
+            const bubStr = `${bub >= 0 ? '+' : ''}${bub.toFixed(1)}%`;
+            badges.push({ html: `حباب: <bdi dir="ltr" style="unicode-bidi:isolate;">${bubStr}</bdi>`, text: `حباب: ${bubStr}`, cls: bub <= 0 ? 'pos' : 'neg' });
           }
         }
         if (s.isBuyQueue) {
           const qv = (s.bids && s.bids[0] ? (s.bids[0].qd * s.bids[0].pd) : 0) / 1e10;
           badges.push(qv > 0
-            ? { html: `صف خرید: ${formatCardPressureBidi(qv)}`, text: `صف خرید: ${qv.toFixed(1)}`, cls: 'pos' }
+            ? { html: `صف خرید:&nbsp;${formatCardPressureBidi(qv)}`, text: `صف خرید: ${qv.toFixed(1)}`, cls: 'pos' }
             : { text: 'صف خرید', cls: 'pos' });
         } else if (s.isSellQueue) {
           const qv = (s.asks && s.asks[0] ? (s.asks[0].qo * s.asks[0].po) : 0) / 1e10;
           badges.push(qv > 0
-            ? { html: `صف فروش: ${formatCardPressureBidi(qv)}`, text: `صف فروش: ${qv.toFixed(1)}`, cls: 'neg' }
+            ? { html: `صف فروش:&nbsp;${formatCardPressureBidi(qv)}`, text: `صف فروش: ${qv.toFixed(1)}`, cls: 'neg' }
             : { text: 'صف فروش', cls: 'neg' });
         } else {
           const imbB = (Number(s.orderImbalanceRial) || 0) / 1e10;
           if (imbB >= 0.3) {
-            badges.push({ html: `فشار خرید: ${formatCardPressureBidi(imbB)}`, text: `فشار خرید: ${imbB.toFixed(1)}`, cls: 'pos' });
+            badges.push({ html: `فشار خرید:&nbsp;${formatCardPressureBidi(imbB)}`, text: `فشار خرید: ${imbB.toFixed(1)}`, cls: 'pos' });
           } else if (imbB <= -0.3) {
-            badges.push({ html: `فشار فروش: ${formatCardPressureBidi(Math.abs(imbB))}`, text: `فشار فروش: ${Math.abs(imbB).toFixed(1)}`, cls: 'neg' });
+            badges.push({ html: `فشار فروش:&nbsp;${formatCardPressureBidi(Math.abs(imbB))}`, text: `فشار فروش: ${Math.abs(imbB).toFixed(1)}`, cls: 'neg' });
           } else {
             badges.push({ text: 'متعادل', cls: '' });
           }
