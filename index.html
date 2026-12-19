@@ -4221,6 +4221,381 @@
       color: var(--text-muted);
     }
 
+    /* Suspicious Activity Filter Sub-bar & Card Badges */
+    .susp-subbar {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin: -2px 0 10px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: var(--glass-chip);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    .susp-subbar.open {
+      display: flex;
+    }
+    .susp-subchips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 1px;
+    }
+    .susp-subchips::-webkit-scrollbar { display: none; }
+    .susp-subchip {
+      flex: 0 0 auto;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--text);
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+    }
+    .susp-subchip:active { transform: scale(0.96); }
+    .susp-subchip.active {
+      background: linear-gradient(135deg, #D97706, #EA580C);
+      color: #fff;
+      border-color: transparent;
+    }
+    [data-theme="dark"] .susp-subchip {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    [data-theme="dark"] .susp-subchip.active {
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #fff;
+      border-color: transparent;
+    }
+    .susp-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+    .susp-status-text {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      flex: 1;
+      min-width: 0;
+    }
+    .susp-status-text.running {
+      color: #B45309;
+      font-weight: 700;
+    }
+    .susp-status-text.done {
+      color: #047857;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .susp-status-text.running { color: #FCD34D; }
+    [data-theme="dark"] .susp-status-text.done { color: #6EE7B7; }
+    .susp-refresh-btn {
+      flex: 0 0 auto;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text);
+      font-family: var(--font-fa);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .susp-refresh-btn:active { transform: scale(0.95); }
+    .susp-refresh-btn:disabled { opacity: 0.55; cursor: default; }
+    [data-theme="dark"] .susp-refresh-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .susp-detail-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.8px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: rgba(37, 99, 235, 0.10);
+      color: #1D4ED8;
+      white-space: nowrap;
+    }
+    .susp-detail-pill.pos {
+      background: rgba(5, 150, 105, 0.12);
+      color: #047857;
+    }
+    .radar-enrich-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: -2px 0 10px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: var(--glass-chip);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    .radar-enrich-bar.open {
+      display: flex;
+    }
+    .enrich-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--divider);
+    }
+    .susp-detail-pill.neg {
+      background: rgba(225, 29, 72, 0.12);
+      color: #BE123C;
+    }
+    [data-theme="dark"] .susp-detail-pill {
+      background: rgba(96, 165, 250, 0.18);
+      color: #93C5FD;
+    }
+    [data-theme="dark"] .susp-detail-pill.pos {
+      background: rgba(16, 185, 129, 0.20);
+      color: #6EE7B7;
+    }
+    [data-theme="dark"] .susp-detail-pill.neg {
+      background: rgba(244, 63, 94, 0.20);
+      color: #FDA4AF;
+    }
+    .susp-note {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      padding: 0 2px;
+    }
+    .susp-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--divider);
+    }
+    .susp-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: rgba(217, 119, 6, 0.14);
+      color: #B45309;
+    }
+    .susp-score-pill.high {
+      background: rgba(5, 150, 105, 0.14);
+      color: #047857;
+    }
+    .susp-score-pill.sell {
+      background: rgba(225, 29, 72, 0.14);
+      color: #BE123C;
+    }
+    [data-theme="dark"] .susp-score-pill {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+    }
+    [data-theme="dark"] .susp-score-pill.high {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6EE7B7;
+    }
+    [data-theme="dark"] .susp-score-pill.sell {
+      background: rgba(244, 63, 94, 0.22);
+      color: #FDA4AF;
+    }
+    .susp-reason-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(120, 113, 108, 0.10);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .susp-reason-pill {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    /* Live Alert Bell, Sheet, Usage Pill & Glass Toast */
+    .alert-bell-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .alert-bell-badge {
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #E11D48, #F43F5E);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 16px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35);
+      display: none;
+    }
+    .alert-bell-badge.show { display: inline-block; }
+    .api-usage-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: rgba(120, 113, 108, 0.10);
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .api-usage-pill.warn {
+      background: rgba(217, 119, 6, 0.16);
+      color: #B45309;
+    }
+    .api-usage-pill.stop {
+      background: rgba(225, 29, 72, 0.16);
+      color: #BE123C;
+    }
+    [data-theme="dark"] .api-usage-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+    [data-theme="dark"] .api-usage-pill.warn { color: #FCD34D; }
+    [data-theme="dark"] .api-usage-pill.stop { color: #FDA4AF; }
+    .alert-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .alert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alert-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .alert-item:active { transform: scale(0.985); }
+    .alert-item-main { min-width: 0; flex: 1; }
+    .alert-item-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .alert-sym { font-size: 13px; font-weight: 900; color: var(--text); }
+    .alert-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.8px;
+      font-weight: 800;
+      background: rgba(217, 119, 6, 0.14);
+      color: #B45309;
+    }
+    .alert-badge.pos { background: rgba(5, 150, 105, 0.14); color: #047857; }
+    .alert-badge.neg { background: rgba(225, 29, 72, 0.14); color: #BE123C; }
+    [data-theme="dark"] .alert-badge { background: rgba(245, 158, 11, 0.22); color: #FCD34D; }
+    [data-theme="dark"] .alert-badge.pos { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
+    [data-theme="dark"] .alert-badge.neg { background: rgba(244, 63, 94, 0.22); color: #FDA4AF; }
+    .alert-desc { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
+    .alert-time {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .alert-empty {
+      padding: 28px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .live-alert-toast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top, 14px));
+      left: 50%;
+      transform: translate(-50%, -130%);
+      z-index: 260;
+      max-width: min(92vw, 420px);
+      width: calc(100% - 28px);
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 30px rgba(35, 25, 18, 0.14);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .live-alert-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    [data-theme="dark"] .live-alert-toast {
+      background: rgba(34, 28, 25, 0.88);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+    }
+
     /* Fix flickering/vanishing native scroll indicator on iOS WebKit inside glass sheets (mobile only) */
     @media (max-width: 767px) {
       .bottom-sheet,
@@ -4231,6 +4606,8 @@
       #pulseSheet .sheet-body,
       #settingsSheet,
       #settingsSheet .sheet-body,
+      #alertSheet,
+      #alertSheet .sheet-body,
       #heatmapSheet,
       #heatmapSheet .sheet-body,
       .bottom-sheet .ptbl-wrap,
@@ -4246,6 +4623,8 @@
       #pulseSheet .sheet-body::-webkit-scrollbar,
       #settingsSheet::-webkit-scrollbar,
       #settingsSheet .sheet-body::-webkit-scrollbar,
+      #alertSheet::-webkit-scrollbar,
+      #alertSheet .sheet-body::-webkit-scrollbar,
       #heatmapSheet::-webkit-scrollbar,
       #heatmapSheet .sheet-body::-webkit-scrollbar,
       .bottom-sheet .ptbl-wrap::-webkit-scrollbar,
@@ -4303,6 +4682,14 @@
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
           <span>تنظیمات</span>
+        </button>
+
+        <button class="glass-btn icon-btn alert-bell-btn" id="alertBellBtn" type="button" aria-label="هشدارهای زنده بازار">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="alert-bell-badge" id="alertBellBadge">0</span>
         </button>
 
         <button class="glass-btn icon-btn" id="themeToggleBtn" type="button" aria-label="تغییر تم">
@@ -4371,6 +4758,7 @@
 
       <!-- Filter Chips -->
       <div class="chips-scroll" id="filterChips" role="tablist" aria-label="فیلترهای تابلوخوانی"></div>
+      <div class="susp-subbar" id="suspiciousSubBar" aria-label="زیرفیلترهای تحرکات مشکوک"></div>
 
       <!-- Result Count + Sector & Sort Popover -->
       <div class="meta-toolbar">
@@ -4383,6 +4771,7 @@
         <div class="popover-menu" id="sortPopover" role="menu"></div>
       </div>
 
+      <div class="radar-enrich-bar" id="radarEnrichBar" aria-live="polite"></div>
       <div class="cards-grid" id="screenerGrid"></div>
     </main>
 
@@ -4730,6 +5119,33 @@
   <div class="hm-tooltip" id="hmTooltip" role="tooltip"></div>
 
   <!-- Settings Modal Sheet -->
+  <div class="live-alert-toast" id="liveAlertToast" role="status" aria-live="polite">
+    <div style="min-width:0; flex:1;">
+      <div id="liveAlertToastTitle" style="font-size:12px; font-weight:900;"></div>
+      <div id="liveAlertToastBody" style="font-size:10.5px; color:var(--text-muted); margin-top:2px;"></div>
+    </div>
+    <span style="font-size:10px; font-weight:800; color:var(--accent, #2563EB); white-space:nowrap;">مشاهده ←</span>
+  </div>
+
+  <aside class="bottom-sheet" id="alertSheet" role="dialog" aria-modal="true" aria-labelledby="alertSheetTitle">
+    <div class="sheet-grab-zone" id="alertGrabZone"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div>
+        <h2 id="alertSheetTitle" style="font-size:17px; font-weight:800;">هشدارهای زنده بازار</h2>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">ذخیره‌شده روی دستگاه • تا ۱۵۰ هشدار آخر (بدون تکرار ۱۵ دقیقه‌ای)</div>
+      </div>
+      <button class="glass-btn icon-btn" id="alertCloseBtn" type="button" aria-label="بستن" style="width:34px; height:34px; font-size:18px;">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="alert-controls-row">
+        <button class="action-btn" id="alertNotifToggleBtn" type="button" style="font-size:11px; padding:6px 10px;">اعلان مرورگر: خاموش</button>
+        <button class="action-btn" id="alertDemoBtn" type="button" style="font-size:11px; padding:6px 10px;">هشدار نمونه</button>
+        <button class="action-btn" id="alertClearBtn" type="button" style="font-size:11px; padding:6px 10px;">پاک کردن</button>
+      </div>
+      <div class="alert-list" id="alertList"></div>
+    </div>
+  </aside>
+
   <aside class="bottom-sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="sheet-grab-zone" id="settingsGrabZone"><div class="sheet-handle"></div></div>
     <div class="sheet-header">
@@ -4747,6 +5163,15 @@
         </div>
         <div class="status-actions">
           <span class="num" id="lastUpdatedLabel" style="color:var(--text-muted); font-size:10.5px;">--:--</span>
+        </div>
+      </div>
+
+      <div class="status-bar" style="margin-bottom:12px;">
+        <div class="status-left">
+          <span style="font-size:11px; font-weight:700;">مصرف روزانه API (سقف ۵,۰۰۰)</span>
+        </div>
+        <div class="status-actions">
+          <span class="api-usage-pill" id="settingsApiUsageLabel">مصرف امروز: 0 / 5,000</span>
         </div>
       </div>
 
@@ -4834,7 +5259,11 @@
         codalCache: 'mytse_codal_cache_v1',
         commodityCache: 'mytse_commodity_cache_v1',
         pulseIntraday: 'mytse_pulse_intraday_v1',
-        symIntraday: 'mytse_sym_intraday_v1'
+        symIntraday: 'mytse_sym_intraday_v1',
+        suspTxCache: 'mytse_susp_tx_cache_v1',
+        symDepthCache: 'mytse_sym_depth_cache_v1',
+        apiUsage: 'mytse_api_usage_v1',
+        liveAlerts: 'mytse_live_alerts_v1'
       };
 
       const RATE_LIMIT_MS = 320; // >= 300ms safety gap (server rule 50ms)
@@ -4858,6 +5287,7 @@
 
       const FILTER_DEFS = [
         { id: 'all', label: 'همه' },
+        { id: 'suspicious', label: 'تحرکات مشکوک' },
         { id: 'smart_money', label: 'ورود پول هوشمند' },
         { id: 'buy_power', label: 'قدرت خریدار' },
         { id: 'buy_queue', label: 'صف خرید' },
@@ -5081,6 +5511,13 @@
         watchlist: new Set(store.getJson(STORAGE_KEYS.watchlist, ['فولاد', 'فملی', 'وبملت', 'اهرم'])),
         activeTab: 'screener',
         activeFilter: 'all',
+        activeSuspSub: 'all',
+        suspEnrichMap: {},
+        suspEnrich: { status: 'idle', done: 0, total: 0, isDemo: false, updatedAt: null },
+        filterEnrich: { status: 'idle', done: 0, total: 0, isDemo: false, filterId: 'all', updatedAt: null },
+        alerts: [],
+        unreadAlerts: 0,
+        browserNotifEnabled: false,
         activeSector: 'all',
         activeSort: 'tval',
         watchlistSort: 'default',
@@ -5762,6 +6199,854 @@
         }).join('');
       }
 
+      const SUSP_SUB_FILTERS = [
+        { id: 'all', label: 'همه مشکوک' },
+        { id: 'vol_spike', label: 'حجم مشکوک' },
+        { id: 'smart_flow', label: 'پول و قدرت' },
+        { id: 'suspicious_sell_queue', label: 'صف فروش مشکوک' },
+        { id: 'possible_code_to_code', label: 'کدبه‌کد احتمالی' }
+      ];
+
+      function analyzeHistoryForSuspicious(sym, candles) {
+        if (!sym || !Array.isArray(candles) || candles.length < 5) {
+          return { avgMonthVol: null, monthVolRatio: null, distFromYearLow: null };
+        }
+        // 20-30 completed sessions average volume (exclude today if enough candles)
+        const sliceVol = candles.length >= 26 ? candles.slice(-26, -1) : candles.slice(-25);
+        let sumVol = 0, cntVol = 0;
+        for (const c of sliceVol) {
+          const v = Number(c && (c.vol ?? c.tvol ?? c.volume)) || 0;
+          if (v > 0) { sumVol += v; cntVol++; }
+        }
+        const avgMonthVol = cntVol >= 5 ? (sumVol / cntVol) : null;
+        const monthVolRatio = avgMonthVol && avgMonthVol > 0 ? ((Number(sym.tvol) || 0) / avgMonthVol) : null;
+
+        // Exact distance from 1-year low (up to 242 sessions)
+        const sliceYear = candles.length > 242 ? candles.slice(-242) : candles;
+        let lo = Infinity;
+        for (const c of sliceYear) {
+          const lv = Number(c && (c.low || c.close)) || 0;
+          if (lv > 0 && lv < lo) lo = lv;
+        }
+        const cur = Number(sym.pl) || Number(sym.pc) || Number((candles[candles.length - 1] && candles[candles.length - 1].close)) || 0;
+        const distFromYearLow = (Number.isFinite(lo) && lo > 0 && cur > 0) ? ((cur - lo) / lo) * 100 : null;
+        return { avgMonthVol, monthVolRatio, distFromYearLow };
+      }
+
+      function analyzeTransactionsForSuspicious(sym, txs) {
+        if (!Array.isArray(txs) || !txs.length) {
+          return { bigTradeCount: 0, bigTradeValRial: 0, netBigFlowRial: 0 };
+        }
+        // Large trade threshold: >= 100M Toman (1e9 Rial)
+        const thresholdRial = 1e9;
+        // Sort ascending by time/id if available for tick direction
+        const ordered = [...txs];
+        let bigTradeCount = 0;
+        let bigTradeValRial = 0;
+        let netBigFlowRial = 0;
+        const bpBias = sym && Number.isFinite(sym.buyPower) ? (sym.buyPower >= 1.2 ? 1 : (sym.buyPower <= 0.85 ? -1 : 0)) : 0;
+
+        for (let i = 0; i < ordered.length; i++) {
+          const tx = ordered[i];
+          const val = Number(tx && tx.valRial) || 0;
+          if (val < thresholdRial) continue;
+          bigTradeCount++;
+          bigTradeValRial += val;
+
+          let dir = 0;
+          if (i > 0 && tx.price && ordered[i - 1].price) {
+            if (tx.price > ordered[i - 1].price) dir = 1;
+            else if (tx.price < ordered[i - 1].price) dir = -1;
+          }
+          if (dir === 0 && sym) {
+            if (sym.pc > 0 && tx.price > sym.pc) dir = 1;
+            else if (sym.pc > 0 && tx.price < sym.pc) dir = -1;
+            else dir = bpBias;
+          }
+          netBigFlowRial += dir * val;
+        }
+        return { bigTradeCount, bigTradeValRial, netBigFlowRial };
+      }
+
+      function computeSuspiciousSignal(sym, opts) {
+        if (!sym) return { score: 0, isSuspicious: false, reasons: [], reasonIds: [], detailBadges: [] };
+        // Exclude fixed-income ETFs and closed/very low-activity symbols
+        if (sym.fundType === 'fixed') return { score: 0, isSuspicious: false, reasons: [], reasonIds: [], detailBadges: [] };
+        const tvol = Number(sym.tvol) || 0;
+        const tval = Number(sym.tval) || 0;
+        if (tvol <= 0 || tval < 2e8) return { score: 0, isSuspicious: false, reasons: [], reasonIds: [], detailBadges: [] };
+
+        const enrich = (opts && opts.enrich)
+          || (typeof state !== 'undefined' && state.suspEnrichMap && state.suspEnrichMap[sym.l18])
+          || null;
+
+        const volToBase = Number(sym.volToBase) || 0;
+        const avgMonthVol = (enrich && Number(enrich.avgMonthVol) > 0)
+          ? Number(enrich.avgMonthVol)
+          : (Number(sym.avgMonthVol) || 0);
+        const monthVolRatio = avgMonthVol > 0 ? (tvol / avgMonthVol) : null;
+        const volRatio = monthVolRatio !== null ? Math.max(volToBase, monthVolRatio) : volToBase;
+
+        const buyPower = Number(sym.buyPower) || 0;
+        const netRealFlowRial = Number(sym.netRealFlowRial) || 0;
+        const buyPerCapitaToman = (Number(sym.buyPerCapitaRial) || 0) / 10;
+        const sellPerCapitaToman = (Number(sym.sellPerCapitaRial) || 0) / 10;
+        const plp = Number(sym.plp) || 0;
+        const askVal1 = Number(sym.askVal1) || ((sym.asks && sym.asks[0] ? (Number(sym.asks[0].qo) || 0) * (Number(sym.asks[0].po) || 0) : 0));
+        const sellQueueValToman = askVal1 / 10;
+        const buyIVol = Number(sym.buyIVol) || 0;
+        const buyNVol = Number(sym.buyNVol) || 0;
+        const sellIVol = Number(sym.sellIVol) || 0;
+        const sellNVol = Number(sym.sellNVol) || 0;
+        const totalBuyVol = buyIVol + buyNVol;
+        const totalSellVol = sellIVol + sellNVol;
+        const realBuyShare = Number.isFinite(sym.realBuyShare) && totalBuyVol > 0
+          ? sym.realBuyShare
+          : (totalBuyVol > 0 ? (buyIVol / totalBuyVol) * 100 : 0);
+        const legalSellShare = totalSellVol > 0 ? (sellNVol / totalSellVol) * 100 : 0;
+
+        let rawScore = 0;
+        let strongSignal = false;
+        const reasons = [];
+        const detailBadges = [];
+
+        // 1. Volume spike (real 20-30 day average if enriched, else vol/base)
+        if (volRatio >= 5) {
+          rawScore += 32; strongSignal = true;
+          reasons.push({ id: 'vol_spike', label: 'حجم مشکوک', pts: 32 });
+        } else if (volRatio >= 3) {
+          rawScore += 26; strongSignal = true;
+          reasons.push({ id: 'vol_spike', label: 'حجم مشکوک', pts: 26 });
+        } else if (volRatio >= 2) {
+          rawScore += 18;
+          reasons.push({ id: 'vol_spike', label: 'حجم مشکوک', pts: 18 });
+        }
+        if (monthVolRatio !== null && monthVolRatio >= 1.5) {
+          detailBadges.push({ text: `میانگین ماه: ${monthVolRatio.toFixed(1)}×`, cls: '' });
+        }
+
+        // 2. Smart buyer power & real inflow
+        if (buyPower >= 1.8 && netRealFlowRial > 0) {
+          let pts = 22;
+          if (buyPerCapitaToman >= 40e6) pts += 6;
+          rawScore += pts;
+          strongSignal = true;
+          reasons.push({ id: 'smart_flow', label: 'پول و قدرت', pts });
+        }
+
+        // 2b. Real big-trade net flow from Transaction.php (or Demo simulation)
+        if (enrich && Number(enrich.bigTradeCount) >= 2 && Number.isFinite(enrich.netBigFlowRial)) {
+          const bigNetTomanB = enrich.netBigFlowRial / 1e10; // Billion Toman
+          if (Math.abs(bigNetTomanB) >= 0.8) {
+            if (bigNetTomanB > 0) {
+              rawScore += 12;
+              strongSignal = true;
+              if (!reasons.some(r => r.id === 'smart_flow')) {
+                reasons.push({ id: 'smart_flow', label: 'پول درشت واقعی', pts: 12 });
+              }
+            }
+            const sign = bigNetTomanB > 0 ? '+' : '';
+            const lbl = enrich.isDemo ? 'پول درشت (نمونه)' : 'پول درشت واقعی';
+            detailBadges.push({
+              text: `${lbl}: ${sign}${bigNetTomanB.toFixed(1)}B ت`,
+              cls: bigNetTomanB > 0 ? 'pos' : 'neg'
+            });
+          }
+        }
+
+        // 3. Suspicious heavy sell queue
+        if ((sym.isSellQueue || plp <= -2) && sellQueueValToman >= 5e9 && sellPerCapitaToman >= 50e6) {
+          rawScore += 28;
+          strongSignal = true;
+          reasons.push({ id: 'suspicious_sell_queue', label: 'صف فروش مشکوک', pts: 28 });
+        }
+
+        // 4. Possible code-to-code (legal -> real transfer)
+        if (legalSellShare >= 35 && realBuyShare >= 60 && volToBase >= 1.5 && buyPower >= 1.3) {
+          rawScore += 24;
+          strongSignal = true;
+          reasons.push({ id: 'possible_code_to_code', label: 'کدبه‌کد احتمالی', pts: 24 });
+        }
+
+        // 5. Mild accumulation (positive flow/power while price is still calm)
+        const distLow = (opts && Number.isFinite(opts.distFromYearLow))
+          ? opts.distFromYearLow
+          : (enrich && Number.isFinite(enrich.distFromYearLow)
+            ? enrich.distFromYearLow
+            : (typeof getDistFromYearLow === 'function' ? getDistFromYearLow(sym) : null));
+
+        if (netRealFlowRial > 0 && buyPower >= 1.5 && plp <= 1.5) {
+          let pts = 16;
+          if (Number.isFinite(distLow) && distLow <= 12) {
+            pts += 10;
+            strongSignal = true;
+          }
+          rawScore += pts;
+          reasons.push({ id: 'accumulation', label: 'جمع‌آوری ملایم', pts });
+        }
+        if (Number.isFinite(distLow) && distLow >= 0 && distLow <= 12) {
+          detailBadges.push({ text: `نزدیک کف سال: ${distLow.toFixed(0)}٪`, cls: 'pos' });
+        }
+
+        reasons.sort((a, b) => b.pts - a.pts);
+        const score = Math.min(100, rawScore);
+        const isSuspicious = score >= 25 || strongSignal;
+        return {
+          score,
+          isSuspicious,
+          reasons,
+          reasonIds: reasons.map(r => r.id),
+          detailBadges: detailBadges.slice(0, 2),
+          enriched: Boolean(enrich)
+        };
+      }
+
+      let suspEnrichRunId = 0;
+
+      function simulateDemoEnrichment(sym) {
+        const h = seededHash(sym.l18 || 'DEMO');
+        const mult = 1.6 + ((h % 34) / 10); // 1.6x to 4.9x
+        const avgMonthVol = Math.max(1, (Number(sym.tvol) || 1e6) / mult);
+        const distFromYearLow = (h % 3 === 0) ? (3 + (h % 9)) : (18 + (h % 45));
+        const sign = sym.netRealFlowRial >= 0 ? 1 : -1;
+        const bigValTomanB = 1.4 + ((h % 65) / 10);
+        return {
+          avgMonthVol,
+          monthVolRatio: mult,
+          distFromYearLow,
+          bigTradeCount: 4 + (h % 14),
+          bigTradeValRial: bigValTomanB * 1e10 * 1.4,
+          netBigFlowRial: sign * bigValTomanB * 1e10,
+          isDemo: true,
+          ts: Date.now()
+        };
+      }
+
+      const DEPTH_PRIORITY_FILTERS = new Set([
+        'buy_queue', 'sell_queue', 'buy_power', 'smart_money', 'near_queue', 'top_demand', 'suspicious'
+      ]);
+
+      function getEnrichBadgesForSymbol(s) {
+        if (!s) return [];
+        const badges = [];
+        const en = state.suspEnrichMap && state.suspEnrichMap[s.l18];
+        if (en && Number(en.monthVolRatio) >= 1.5) {
+          badges.push({ text: `میانگین ماه: ${Number(en.monthVolRatio).toFixed(1)}×`, cls: '' });
+        }
+        if (en && Number(en.bigTradeCount) >= 2 && Number.isFinite(en.netBigFlowRial)) {
+          const bigB = en.netBigFlowRial / 1e10;
+          if (Math.abs(bigB) >= 0.8) {
+            const sign = bigB > 0 ? '+' : '';
+            const lbl = en.isDemo ? 'پول درشت (نمونه)' : 'پول درشت واقعی';
+            badges.push({ text: `${lbl}: ${sign}${bigB.toFixed(1)}B ت`, cls: bigB > 0 ? 'pos' : 'neg' });
+          }
+        }
+        if (en && Number.isFinite(en.distFromYearLow) && en.distFromYearLow >= 0 && en.distFromYearLow <= 12) {
+          badges.push({ text: `کف سال: ${en.distFromYearLow.toFixed(0)}٪`, cls: 'pos' });
+        }
+        if (s.isFund && typeof getFundBubbleFromCacheOrSym === 'function') {
+          const bub = getFundBubbleFromCacheOrSym(s);
+          if (bub !== null && Number.isFinite(bub)) {
+            badges.push({ text: `حباب: ${bub >= 0 ? '+' : ''}${bub.toFixed(1)}٪`, cls: bub <= 0 ? 'pos' : 'neg' });
+          }
+        }
+        if (en && en.hasDepth5 && !en.isDemo) {
+          badges.push({ text: 'عمق ۵خط', cls: '' });
+        }
+        return badges.slice(0, 3);
+      }
+
+      function renderRadarEnrichBar() {
+        const bar = $('radarEnrichBar');
+        if (!bar) return;
+        if (state.activeFilter === 'suspicious') {
+          bar.classList.remove('open');
+          bar.innerHTML = '';
+          return;
+        }
+        const fe = state.filterEnrich || { status: 'idle', done: 0, total: 0, isDemo: false };
+        bar.classList.add('open');
+        let statusText = 'آماده تحلیل عمیق با API زنده (میانگین ماه، پول درشت، عمق و NAV)';
+        let statusCls = '';
+        if (fe.status === 'running') {
+          statusText = `تحلیل عمیق با API زنده... (${fmtInt(fe.done)}/${fmtInt(fe.total)})`;
+          statusCls = 'running';
+        } else if (fe.status === 'done' && fe.isDemo) {
+          statusText = 'تحلیل عمیق نمونه (Demo) • میانگین ماه، پول درشت و عمق شبیه‌سازی‌شده';
+          statusCls = 'done';
+        } else if (fe.status === 'done' && fe.total > 0) {
+          statusText = 'تأییدشده با API زنده • میانگین ماه، پول درشت، عمق و NAV';
+          statusCls = 'done';
+        }
+        if (fe.status === 'stopped') {
+          statusText = 'توقف ایمن سهمیه (4,500 / 5,000) برای حفظ ارتباط اصلی بازار';
+          statusCls = 'running';
+        }
+        bar.innerHTML = `
+          <span class="susp-status-text ${statusCls}">${statusText}</span>
+          <span class="api-usage-pill ${getApiUsageClass()}">${formatApiUsageText()}</span>
+          <button class="susp-refresh-btn" id="radarDeepRefreshBtn" type="button" ${fe.status === 'running' ? 'disabled' : ''}>بروزرسانی عمیق</button>
+        `;
+      }
+
+      const API_DAILY_LIMIT = 5000;
+      const API_SAFE_STOP = 4500;
+      const ALERT_DEDUP_MS = 15 * 60 * 1000;
+      const alertDedupMap = new Map();
+      let liveAlertToastTimer = null;
+      let liveAlertToastSymbol = null;
+
+      function getApiUsageToday() {
+        const today = todayKey();
+        const raw = store.getJson(STORAGE_KEYS.apiUsage, null);
+        if (raw && raw.date === today && Number.isFinite(raw.count)) {
+          return { date: today, count: Math.max(0, Math.floor(raw.count)) };
+        }
+        return { date: today, count: 0 };
+      }
+
+      function recordApiRequest() {
+        const u = getApiUsageToday();
+        u.count += 1;
+        store.setJson(STORAGE_KEYS.apiUsage, u);
+        updateApiUsageUI();
+        return u.count;
+      }
+
+      function isApiBudgetSafe() {
+        return getApiUsageToday().count < API_SAFE_STOP;
+      }
+
+      function formatApiUsageText() {
+        const c = getApiUsageToday().count;
+        return `مصرف امروز: ${fmtInt(c)} / ${fmtInt(API_DAILY_LIMIT)}`;
+      }
+
+      function getApiUsageClass() {
+        const c = getApiUsageToday().count;
+        if (c >= API_SAFE_STOP) return 'stop';
+        if (c >= 3500) return 'warn';
+        return '';
+      }
+
+      function updateApiUsageUI() {
+        const el = $('settingsApiUsageLabel');
+        if (el) {
+          el.textContent = formatApiUsageText();
+          el.className = 'api-usage-pill ' + getApiUsageClass();
+        }
+      }
+
+      function showAlertToast(title, body, symId) {
+        const toast = $('liveAlertToast');
+        if (!toast) return;
+        liveAlertToastSymbol = symId || null;
+        if ($('liveAlertToastTitle')) $('liveAlertToastTitle').textContent = title;
+        if ($('liveAlertToastBody')) $('liveAlertToastBody').textContent = body;
+        toast.classList.add('show');
+        clearTimeout(liveAlertToastTimer);
+        liveAlertToastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+      }
+
+      function updateAlertBadgeUI() {
+        const badge = $('alertBellBadge');
+        if (!badge) return;
+        const n = state.unreadAlerts || 0;
+        badge.textContent = n > 99 ? '99+' : String(n);
+        badge.classList.toggle('show', n > 0);
+      }
+
+      const MAX_PERSISTED_ALERTS = 150;
+
+      function formatAlertTimestamp(a) {
+        if (!a) return '';
+        const ts = Number(a.ts) || Date.now();
+        const dt = new Date(ts);
+        const hm = dt.toTimeString().slice(0, 5);
+        const dKey = a.dateKey || dt.toISOString().slice(0, 10);
+        if (dKey === todayKey()) {
+          return `امروز ${hm}`;
+        }
+        try {
+          const faDate = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);
+          return `${faDate} • ${hm}`;
+        } catch (_) {
+          return `${dKey.replace(/-/g, '/')} • ${hm}`;
+        }
+      }
+
+      function savePersistedAlerts() {
+        const now = Date.now();
+        const dedupObj = {};
+        for (const [k, v] of alertDedupMap.entries()) {
+          if (now - v < ALERT_DEDUP_MS) dedupObj[k] = v;
+        }
+        store.setJson(STORAGE_KEYS.liveAlerts, {
+          alerts: (state.alerts || []).slice(0, MAX_PERSISTED_ALERTS),
+          unreadAlerts: Math.max(0, Number(state.unreadAlerts) || 0),
+          dedup: dedupObj
+        });
+      }
+
+      function loadPersistedAlerts() {
+        const saved = store.getJson(STORAGE_KEYS.liveAlerts, null);
+        if (!saved || typeof saved !== 'object') return;
+        if (Array.isArray(saved.alerts)) {
+          state.alerts = saved.alerts.slice(0, MAX_PERSISTED_ALERTS);
+        }
+        if (Number.isFinite(saved.unreadAlerts)) {
+          state.unreadAlerts = Math.max(0, Math.floor(saved.unreadAlerts));
+        } else {
+          state.unreadAlerts = state.alerts.filter(a => a && a.read === false).length;
+        }
+        alertDedupMap.clear();
+        const now = Date.now();
+        if (saved.dedup && typeof saved.dedup === 'object') {
+          for (const [k, v] of Object.entries(saved.dedup)) {
+            if (Number.isFinite(v) && (now - v) < ALERT_DEDUP_MS) {
+              alertDedupMap.set(k, v);
+            }
+          }
+        }
+        updateAlertBadgeUI();
+      }
+
+      function renderAlertSheet() {
+        const list = $('alertList');
+        if (!list) return;
+        const btn = $('alertNotifToggleBtn');
+        if (btn) {
+          const perm = (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported';
+          if (perm === 'unsupported') {
+            btn.textContent = 'اعلان مرورگر: پشتیبانی نمی‌شود';
+            btn.disabled = true;
+          } else {
+            btn.textContent = (state.browserNotifEnabled && perm === 'granted') ? 'اعلان مرورگر: روشن' : 'اعلان مرورگر: خاموش';
+          }
+        }
+        if (!state.alerts.length) {
+          list.innerHTML = `<div class="alert-empty">هنوز هشدار جدیدی ثبت نشده است.<br>هشدارها تا ۱۵۰ مورد روی حافظه دستگاه ذخیره می‌شوند و بعداً هم قابل مشاهده‌اند.</div>`;
+          return;
+        }
+        list.innerHTML = state.alerts.map(a => `
+          <div class="alert-item" data-alert-sym="${escapeHtml(a.symbol)}">
+            <div class="alert-item-main">
+              <div class="alert-item-top">
+                <span class="alert-sym">${escapeHtml(a.symbol)}</span>
+                <span class="alert-badge ${a.cls || ''}">${escapeHtml(a.label)}</span>
+              </div>
+              <div class="alert-desc">${escapeHtml(a.desc)}</div>
+            </div>
+            <span class="alert-time">${escapeHtml(formatAlertTimestamp(a))}</span>
+          </div>
+        `).join('');
+      }
+
+      function pushMarketAlert(symbol, type, label, desc, cls, options) {
+        const now = (options && options.now) || Date.now();
+        const key = `${symbol}:${type}`;
+        const prevTs = alertDedupMap.get(key) || 0;
+        if (!options || !options.skipDedup) {
+          if (now - prevTs < ALERT_DEDUP_MS) return false;
+        }
+        alertDedupMap.set(key, now);
+        const dt = new Date(now);
+        const timeStr = dt.toTimeString().slice(0, 8);
+        const isUnread = activeSheetId !== 'alertSheet';
+        const item = {
+          symbol,
+          type,
+          label,
+          desc,
+          cls: cls || '',
+          time: timeStr,
+          dateKey: todayKey(),
+          ts: now,
+          read: !isUnread
+        };
+        state.alerts.unshift(item);
+        if (state.alerts.length > MAX_PERSISTED_ALERTS) state.alerts.length = MAX_PERSISTED_ALERTS;
+        if (isUnread) {
+          state.unreadAlerts = (state.unreadAlerts || 0) + 1;
+        }
+        savePersistedAlerts();
+        updateAlertBadgeUI();
+        if (activeSheetId === 'alertSheet') renderAlertSheet();
+        if (!options || !options.silent) {
+          showAlertToast(`${symbol} • ${label}`, desc, symbol);
+          if (state.browserNotifEnabled && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            try { new Notification(`myTSE • ${symbol}`, { body: `${label}: ${desc}` }); } catch (_) {}
+          }
+        }
+        return true;
+      }
+
+      function checkAndRecordAlertsForSymbol(s, sig, enrich) {
+        if (!s || !sig) return;
+        let fired = 0;
+        if (sig.score >= 55) {
+          if (pushMarketAlert(s.l18, 'strong_susp', 'تحرک مشکوک قوی', `امتیاز ${Math.round(sig.score)} از ۱۰۰`, 'pos')) fired++;
+        }
+        if (enrich && !enrich.isDemo && Number(enrich.bigTradeCount) >= 2 && Number.isFinite(enrich.netBigFlowRial)) {
+          const bigB = enrich.netBigFlowRial / 1e10;
+          if (bigB >= 2.0) {
+            if (pushMarketAlert(s.l18, 'big_money', 'پول درشت واقعی', `خالص خرید درشت +${bigB.toFixed(1)}B تومان`, 'pos')) fired++;
+          }
+        }
+        if (sig.reasonIds && sig.reasonIds.includes('suspicious_sell_queue')) {
+          if (pushMarketAlert(s.l18, 'sell_queue', 'صف فروش مشکوک', 'فشار صف فروش سنگین با سرانه فروش بالا', 'neg')) fired++;
+        }
+        if (enrich && Number.isFinite(enrich.distFromYearLow) && enrich.distFromYearLow >= 0 && enrich.distFromYearLow <= 10 && Number(s.buyPower) >= 1.5) {
+          if (pushMarketAlert(s.l18, 'near_low', 'نزدیک کف سال', `فاصله ${enrich.distFromYearLow.toFixed(1)}٪ از کف سال با قدرت ${Number(s.buyPower).toFixed(2)}x`, '')) fired++;
+        }
+        return fired;
+      }
+
+      let filterEnrichRunId = 0;
+
+      async function enrichActiveFilterSymbols(force = false) {
+        const runId = ++filterEnrichRunId;
+        suspEnrichRunId = runId;
+        const activeFilter = state.activeFilter || 'all';
+        const candidates = getFilteredSymbols().slice(0, 100);
+
+        if (!candidates.length) {
+          state.filterEnrich = { status: 'done', done: 0, total: 0, isDemo: state.mode !== 'live', filterId: activeFilter, updatedAt: Date.now() };
+          state.suspEnrich = { status: 'done', done: 0, total: 0, isDemo: state.mode !== 'live', updatedAt: Date.now() };
+          renderRadarEnrichBar();
+          renderSuspiciousSubBar();
+          return;
+        }
+
+        const isLive = state.mode === 'live' && Boolean(state.apiKey && state.apiKey.trim());
+        if (!isLive) {
+          for (const s of candidates) {
+            state.suspEnrichMap[s.l18] = {
+              ...simulateDemoEnrichment(s),
+              hasDepth5: Boolean(s.hasMultiLevelBook)
+            };
+          }
+          const doneState = {
+            status: 'done',
+            done: candidates.length,
+            total: candidates.length,
+            isDemo: true,
+            filterId: activeFilter,
+            updatedAt: Date.now()
+          };
+          state.filterEnrich = doneState;
+          state.suspEnrich = doneState;
+          renderScreener();
+          return;
+        }
+
+        if (candidates.some(s => s.isFund) && typeof ensureAllFundNavLoaded === 'function') {
+          ensureAllFundNavLoaded().catch(() => {});
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        const histCache = store.getJson(STORAGE_KEYS.detailHistCache, { date: today, items: {} });
+        const validHist = histCache && histCache.date === today && histCache.items ? { ...histCache.items } : {};
+        const txCacheRaw = store.getJson(STORAGE_KEYS.suspTxCache, {});
+        const txCache = txCacheRaw && typeof txCacheRaw === 'object' ? { ...txCacheRaw } : {};
+        const depthCacheRaw = store.getJson(STORAGE_KEYS.symDepthCache, {});
+        const depthCache = depthCacheRaw && typeof depthCacheRaw === 'object' ? { ...depthCacheRaw } : {};
+        const TX_TTL_MS = 8 * 60 * 1000;
+        const DEPTH_TTL_MS = 5 * 60 * 1000;
+        const needDepth = DEPTH_PRIORITY_FILTERS.has(activeFilter);
+
+        const initRun = { status: 'running', done: 0, total: candidates.length, isDemo: false, filterId: activeFilter, updatedAt: null };
+        state.filterEnrich = initRun;
+        state.suspEnrich = initRun;
+        renderRadarEnrichBar();
+        renderSuspiciousSubBar();
+
+        for (let i = 0; i < candidates.length; i++) {
+          if (runId !== filterEnrichRunId) return;
+          if (!isApiBudgetSafe()) {
+            const stopState = {
+              status: 'stopped',
+              done: i,
+              total: candidates.length,
+              isDemo: false,
+              filterId: activeFilter,
+              updatedAt: Date.now()
+            };
+            state.filterEnrich = stopState;
+            state.suspEnrich = stopState;
+            renderRadarEnrichBar();
+            renderSuspiciousSubBar();
+            updateApiUsageUI();
+            return;
+          }
+          const s = candidates[i];
+          let fetchedAny = false;
+
+          let histInfo = { avgMonthVol: null, monthVolRatio: null, distFromYearLow: null };
+          try {
+            let candles = validHist[s.l18];
+            if (!Array.isArray(candles) || candles.length < 10) {
+              const hUrl = `https://Api.BrsApi.ir/Tsetmc/History.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}&type=1`;
+              const hRes = await techRateLimitedFetch(hUrl, 12000);
+              fetchedAny = true;
+              if (hRes && hRes.ok) {
+                const hJson = await hRes.json();
+                const parsed = normalizeCandles(hJson);
+                if (parsed.length >= 10) {
+                  candles = parsed.slice(-260);
+                  validHist[s.l18] = candles;
+                  store.setJson(STORAGE_KEYS.detailHistCache, { date: today, items: validHist });
+                }
+              }
+            }
+            if (Array.isArray(candles) && candles.length >= 5) {
+              histInfo = analyzeHistoryForSuspicious(s, candles);
+            }
+          } catch (_) { /* continue gracefully */ }
+
+          if (runId !== filterEnrichRunId) return;
+
+          let txInfo = { bigTradeCount: 0, bigTradeValRial: 0, netBigFlowRial: 0 };
+          try {
+            const cachedTx = txCache[s.l18];
+            if (!force && cachedTx && (Date.now() - (cachedTx.ts || 0) < TX_TTL_MS)) {
+              txInfo = cachedTx;
+            } else {
+              const tUrl = `https://Api.BrsApi.ir/Tsetmc/Transaction.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+              const tRes = await techRateLimitedFetch(tUrl, 12000);
+              fetchedAny = true;
+              if (tRes && tRes.ok) {
+                const tJson = await tRes.json();
+                const txs = parseTransactionsResponse(tJson);
+                txInfo = { ...analyzeTransactionsForSuspicious(s, txs), ts: Date.now() };
+                txCache[s.l18] = txInfo;
+                store.setJson(STORAGE_KEYS.suspTxCache, txCache);
+              }
+            }
+          } catch (_) { /* continue gracefully */ }
+
+          if (runId !== filterEnrichRunId) return;
+
+          let hasDepth5 = Boolean(s.hasMultiLevelBook);
+          if (needDepth && typeof parseSymbolDetailResponse === 'function') {
+            try {
+              const cachedD = depthCache[s.l18];
+              if (!force && cachedD && (Date.now() - (cachedD.ts || 0) < DEPTH_TTL_MS)) {
+                hasDepth5 = Boolean(cachedD.hasDepth5);
+              } else {
+                const dUrl = `https://Api.BrsApi.ir/Tsetmc/Symbol.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+                const dRes = await techRateLimitedFetch(dUrl, 12000);
+                fetchedAny = true;
+                if (dRes && dRes.ok) {
+                  const dJson = await dRes.json();
+                  const dParsed = parseSymbolDetailResponse(dJson);
+                  if (dParsed) {
+                    if (Array.isArray(dParsed.bids) && dParsed.bids.length >= 3) {
+                      s.bids = dParsed.bids;
+                      hasDepth5 = true;
+                      s.hasMultiLevelBook = true;
+                    }
+                    if (Array.isArray(dParsed.asks) && dParsed.asks.length >= 3) {
+                      s.asks = dParsed.asks;
+                      hasDepth5 = true;
+                      s.hasMultiLevelBook = true;
+                    }
+                    depthCache[s.l18] = { hasDepth5, ts: Date.now() };
+                    store.setJson(STORAGE_KEYS.symDepthCache, depthCache);
+                  }
+                }
+              }
+            } catch (_) { /* continue gracefully */ }
+          }
+
+          if (runId !== filterEnrichRunId) return;
+
+          state.suspEnrichMap[s.l18] = {
+            avgMonthVol: histInfo.avgMonthVol,
+            monthVolRatio: histInfo.monthVolRatio,
+            distFromYearLow: histInfo.distFromYearLow,
+            bigTradeCount: txInfo.bigTradeCount || 0,
+            bigTradeValRial: txInfo.bigTradeValRial || 0,
+            netBigFlowRial: txInfo.netBigFlowRial || 0,
+            hasDepth5,
+            isDemo: false,
+            ts: Date.now()
+          };
+          const prog = {
+            status: (i + 1) < candidates.length ? 'running' : 'done',
+            done: i + 1,
+            total: candidates.length,
+            isDemo: false,
+            filterId: activeFilter,
+            updatedAt: Date.now()
+          };
+          state.filterEnrich = prog;
+          state.suspEnrich = prog;
+          if (typeof checkAndRecordAlertsForSymbol === 'function') {
+            checkAndRecordAlertsForSymbol(s, computeSuspiciousSignal(s, { enrich: state.suspEnrichMap[s.l18] }), state.suspEnrichMap[s.l18]);
+          }
+          renderScreener();
+
+          if (fetchedAny && i < candidates.length - 1) {
+            await new Promise(r => setTimeout(r, 320));
+          }
+        }
+      }
+
+      async function enrichSuspiciousTopSymbols(force = false) {
+        const runId = ++suspEnrichRunId;
+        const candidates = state.symbols
+          .map(s => ({ s, sig: computeSuspiciousSignal(s) }))
+          .filter(x => x.sig.isSuspicious)
+          .sort((a, b) => b.sig.score - a.sig.score || (b.s.tval - a.s.tval))
+          .slice(0, 10)
+          .map(x => x.s);
+
+        if (!candidates.length) {
+          state.suspEnrich = { status: 'done', done: 0, total: 0, isDemo: state.mode !== 'live', updatedAt: Date.now() };
+          renderSuspiciousSubBar();
+          return;
+        }
+
+        const isLive = state.mode === 'live' && Boolean(state.apiKey && state.apiKey.trim());
+        if (!isLive) {
+          for (const s of candidates) {
+            state.suspEnrichMap[s.l18] = simulateDemoEnrichment(s);
+          }
+          state.suspEnrich = {
+            status: 'done',
+            done: candidates.length,
+            total: candidates.length,
+            isDemo: true,
+            updatedAt: Date.now()
+          };
+          if (state.activeFilter === 'suspicious') renderScreener();
+          return;
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        const histCache = store.getJson(STORAGE_KEYS.detailHistCache, { date: today, items: {} });
+        const validHist = histCache && histCache.date === today && histCache.items ? { ...histCache.items } : {};
+        const txCacheRaw = store.getJson(STORAGE_KEYS.suspTxCache, {});
+        const txCache = txCacheRaw && typeof txCacheRaw === 'object' ? { ...txCacheRaw } : {};
+        const TX_TTL_MS = 90 * 1000;
+
+        state.suspEnrich = { status: 'running', done: 0, total: candidates.length, isDemo: false, updatedAt: null };
+        renderSuspiciousSubBar();
+
+        for (let i = 0; i < candidates.length; i++) {
+          if (runId !== suspEnrichRunId) return;
+          const s = candidates[i];
+          let fetchedAny = false;
+
+          let histInfo = { avgMonthVol: null, monthVolRatio: null, distFromYearLow: null };
+          try {
+            let candles = validHist[s.l18];
+            if (!Array.isArray(candles) || candles.length < 10) {
+              const hUrl = `https://Api.BrsApi.ir/Tsetmc/History.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}&type=1`;
+              const hRes = await techRateLimitedFetch(hUrl, 12000);
+              fetchedAny = true;
+              if (hRes && hRes.ok) {
+                const hJson = await hRes.json();
+                const parsed = normalizeCandles(hJson);
+                if (parsed.length >= 10) {
+                  candles = parsed.slice(-260);
+                  validHist[s.l18] = candles;
+                  store.setJson(STORAGE_KEYS.detailHistCache, { date: today, items: validHist });
+                }
+              }
+            }
+            if (Array.isArray(candles) && candles.length >= 5) {
+              histInfo = analyzeHistoryForSuspicious(s, candles);
+            }
+          } catch (_) { /* continue gracefully */ }
+
+          if (runId !== suspEnrichRunId) return;
+
+          let txInfo = { bigTradeCount: 0, bigTradeValRial: 0, netBigFlowRial: 0 };
+          try {
+            const cachedTx = txCache[s.l18];
+            if (!force && cachedTx && (Date.now() - (cachedTx.ts || 0) < TX_TTL_MS)) {
+              txInfo = cachedTx;
+            } else {
+              const tUrl = `https://Api.BrsApi.ir/Tsetmc/Transaction.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+              const tRes = await techRateLimitedFetch(tUrl, 12000);
+              fetchedAny = true;
+              if (tRes && tRes.ok) {
+                const tJson = await tRes.json();
+                const txs = parseTransactionsResponse(tJson);
+                txInfo = { ...analyzeTransactionsForSuspicious(s, txs), ts: Date.now() };
+                txCache[s.l18] = txInfo;
+                store.setJson(STORAGE_KEYS.suspTxCache, txCache);
+              }
+            }
+          } catch (_) { /* continue gracefully */ }
+
+          if (runId !== suspEnrichRunId) return;
+
+          state.suspEnrichMap[s.l18] = {
+            avgMonthVol: histInfo.avgMonthVol,
+            monthVolRatio: histInfo.monthVolRatio,
+            distFromYearLow: histInfo.distFromYearLow,
+            bigTradeCount: txInfo.bigTradeCount || 0,
+            bigTradeValRial: txInfo.bigTradeValRial || 0,
+            netBigFlowRial: txInfo.netBigFlowRial || 0,
+            isDemo: false,
+            ts: Date.now()
+          };
+          state.suspEnrich = {
+            status: (i + 1) < candidates.length ? 'running' : 'done',
+            done: i + 1,
+            total: candidates.length,
+            isDemo: false,
+            updatedAt: Date.now()
+          };
+          if (state.activeFilter === 'suspicious') renderScreener();
+
+          if (fetchedAny && i < candidates.length - 1) {
+            await new Promise(r => setTimeout(r, 320));
+          }
+        }
+      }
+
+      function renderSuspiciousSubBar() {
+        const bar = $('suspiciousSubBar');
+        if (!bar) return;
+        const active = state.activeFilter === 'suspicious';
+        bar.classList.toggle('open', active);
+        if (!active) {
+          bar.innerHTML = '';
+          return;
+        }
+        const en = state.suspEnrich || { status: 'idle', done: 0, total: 0, isDemo: false };
+        let statusText = 'محاسبه بر اساس اسنپ‌شات لحظه‌ای تابلو • برچسب «کدبه‌کد احتمالی» تخمینی است';
+        let statusCls = '';
+        if (en.status === 'running') {
+          statusText = `در حال تحلیل عمیق ${fmtInt(en.total)} نماد برتر... (${fmtInt(en.done)}/${fmtInt(en.total)})`;
+          statusCls = 'running';
+        } else if (en.status === 'done' && en.isDemo) {
+          statusText = 'تحلیل عمیق نمونه (Demo) • میانگین ماهانه و ریزمعاملات شبیه‌سازی‌شده';
+          statusCls = 'done';
+        } else if (en.status === 'done' && en.total > 0) {
+          statusText = 'تحلیل عمیق کامل شد • میانگین ماهانه و ریزمعاملات واقعی';
+          statusCls = 'done';
+        }
+        bar.innerHTML = `
+          <div class="susp-subchips" role="tablist" aria-label="دسته‌بندی تحرکات مشکوک">
+            ${SUSP_SUB_FILTERS.map(sf => `
+              <button class="susp-subchip ${state.activeSuspSub === sf.id ? 'active' : ''}" data-susp-sub="${sf.id}" type="button" role="tab" aria-selected="${state.activeSuspSub === sf.id}">${sf.label}</button>
+            `).join('')}
+          </div>
+          <div class="susp-status-row">
+            <span class="susp-status-text ${statusCls}">${en.status === 'stopped' ? 'توقف ایمن سهمیه (4,500 / 5,000) برای حفظ ارتباط اصلی بازار' : statusText}</span>
+            <span class="api-usage-pill ${getApiUsageClass()}">${formatApiUsageText()}</span>
+            <button class="susp-refresh-btn" id="suspRefreshBtn" type="button" ${en.status === 'running' ? 'disabled' : ''}>بروزرسانی تحلیل</button>
+          </div>
+        `;
+      }
+
       // Render Filter Chips
       function renderFilterChips() {
         $('filterChips').innerHTML = FILTER_DEFS.map(f => `
@@ -5781,6 +7066,12 @@
             if (!hay.includes(q)) return false;
           }
           switch (state.activeFilter) {
+            case 'suspicious': {
+              const sig = computeSuspiciousSignal(s);
+              if (!sig.isSuspicious) return false;
+              if (state.activeSuspSub && state.activeSuspSub !== 'all' && !sig.reasonIds.includes(state.activeSuspSub)) return false;
+              return true;
+            }
             case 'smart_money': return s.smartMoney;
             case 'buy_power': return s.buyPower >= 1.5;
             case 'buy_queue': return s.isBuyQueue;
@@ -5804,9 +7095,17 @@
         if (state.activeFilter === 'buy_power') sortKey = 'buy_power';
         if (state.activeFilter === 'smart_money') sortKey = 'net_real';
         if (state.activeFilter === 'high_vol') sortKey = 'vol_base';
+        if (state.activeFilter === 'suspicious') sortKey = 'susp_score';
+
+        const suspCache = sortKey === 'susp_score' ? new Map() : null;
+        const getSusp = s => {
+          if (!suspCache.has(s.l18)) suspCache.set(s.l18, computeSuspiciousSignal(s));
+          return suspCache.get(s.l18);
+        };
 
         list = [...list].sort((a, b) => {
           switch (sortKey) {
+            case 'susp_score': return getSusp(b).score - getSusp(a).score || (b.tval - a.tval);
             case 'net_real': return b.netRealFlowRial - a.netRealFlowRial;
             case 'buy_power': return b.buyPower - a.buyPower;
             case 'plp_desc': return b.plp - a.plp;
@@ -5882,11 +7181,26 @@
                 <div class="metric-val">${fmtCompactMoney(s.tval)}</div>
               </div>
             </div>
+            ${state.activeFilter === 'suspicious' ? (() => {
+              const sig = computeSuspiciousSignal(s);
+              if (!sig.isSuspicious) return '';
+              const isSellOnly = sig.reasonIds.includes('suspicious_sell_queue') && !sig.reasonIds.includes('smart_flow');
+              const tierCls = isSellOnly ? 'sell' : (sig.score >= 50 ? 'high' : '');
+              const badges = sig.reasons.slice(0, 2).map(r => `<span class="susp-reason-pill">${escapeHtml(r.label)}</span>`).join('');
+              const details = (sig.detailBadges || []).slice(0, 2).map(d => `<span class="susp-detail-pill ${d.cls || ''}">${escapeHtml(d.text)}</span>`).join('');
+              return `<div class="susp-strip"><span class="susp-score-pill ${tierCls}">امتیاز <span class="num">${fmtInt(sig.score)}</span></span>${badges}${details}</div>`;
+            })() : (() => {
+              const eBadges = getEnrichBadgesForSymbol(s);
+              if (!eBadges.length) return '';
+              return `<div class="enrich-strip">${eBadges.map(d => `<span class="susp-detail-pill ${d.cls || ''}">${escapeHtml(d.text)}</span>`).join('')}</div>`;
+            })()}
           </article>
         `;
       }
 
       function renderScreener() {
+        renderSuspiciousSubBar();
+        renderRadarEnrichBar();
         const list = getFilteredSymbols();
         $('resultCount').textContent = `${fmtInt(list.length)} نماد منطبق`;
 
@@ -7419,6 +8733,9 @@
       }
 
       function renderPulseTableHtml(rows) {
+        if (rows && rows.some(x => x && x.isFund) && typeof ensureAllFundNavLoaded === 'function' && state.mode === 'live' && state.apiKey) {
+          ensureAllFundNavLoaded().catch(() => {});
+        }
         const sortKey = state.pulseTableSortKey || 'tval';
         const sortDir = state.pulseTableSortDir || 'desc';
         const sorted = sortPulseTableRows(rows, sortKey, sortDir);
@@ -7450,7 +8767,7 @@
           const vb = PULSE_TABLE_COLS[9].get(s);
           const tv = PULSE_TABLE_COLS[10].get(s);
           const bub = PULSE_TABLE_COLS[3].get(s);
-          return `<tr data-ptbl-sym="${escapeHtml(s.l18)}">
+          return `<tr data-ptbl-sym="${escapeHtml(s.l18)}" title="${escapeHtml((typeof getEnrichBadgesForSymbol === 'function' ? getEnrichBadgesForSymbol(s).map(b => b.text).join(' • ') : ''))}">
             <td class="sticky-col">${escapeHtml(s.l18)}</td>
             <td dir="ltr">${fmtPctCell(s.plp)}</td>
             <td dir="ltr">${fmtPctCell(s.pcp)}</td>
@@ -7805,6 +9122,7 @@
             }
             store.setJson(STORAGE_KEYS.navCache, { date: today, items });
             if (activeSheetId === 'heatmapSheet') renderHeatmapSheet();
+            if (activeSheetId === 'pulseSheet' && typeof renderPulseSheet === 'function') renderPulseSheet();
           }
         } catch (_) {
           // silent non-blocking fallback
@@ -9814,6 +11132,7 @@
         const wait = Math.max(0, TECH_RATE_LIMIT_MS - (now - state.techLastRequestAt));
         if (wait > 0) await new Promise(res => setTimeout(res, wait));
         state.techLastRequestAt = Date.now();
+        if (typeof recordApiRequest === 'function') recordApiRequest();
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
@@ -10677,10 +11996,108 @@
         $('filterChips').addEventListener('click', e => {
           const btn = e.target.closest('[data-filter]');
           if (!btn) return;
+          const prev = state.activeFilter;
           state.activeFilter = btn.dataset.filter;
+          if (state.activeFilter === 'suspicious' && prev !== 'suspicious') {
+            state.activeSuspSub = 'all';
+          }
           renderFilterChips();
           renderScreener();
+          enrichActiveFilterSymbols(false);
         });
+
+        // Suspicious Activity Sub-filter Chips
+        if ($('suspiciousSubBar')) {
+          $('suspiciousSubBar').addEventListener('click', e => {
+            const refreshBtn = e.target.closest('#suspRefreshBtn');
+            if (refreshBtn) {
+              enrichActiveFilterSymbols(true);
+              return;
+            }
+            const btn = e.target.closest('[data-susp-sub]');
+            if (!btn) return;
+            state.activeSuspSub = btn.dataset.suspSub;
+            renderScreener();
+          });
+        }
+
+        if ($('radarEnrichBar')) {
+          $('radarEnrichBar').addEventListener('click', e => {
+            if (e.target.closest('#radarDeepRefreshBtn')) {
+              enrichActiveFilterSymbols(true);
+            }
+          });
+        }
+
+        // Alert Bell & Sheet
+        if ($('alertBellBtn')) {
+          $('alertBellBtn').addEventListener('click', () => {
+            state.unreadAlerts = 0;
+            if (Array.isArray(state.alerts)) {
+              for (const a of state.alerts) { if (a) a.read = true; }
+            }
+            savePersistedAlerts();
+            updateAlertBadgeUI();
+            renderAlertSheet();
+            openSheet('alertSheet');
+          });
+        }
+        if ($('alertCloseBtn')) {
+          $('alertCloseBtn').addEventListener('click', closeAllSheets);
+        }
+        if ($('alertNotifToggleBtn')) {
+          $('alertNotifToggleBtn').addEventListener('click', async () => {
+            if (typeof Notification === 'undefined') return;
+            if (state.browserNotifEnabled) {
+              state.browserNotifEnabled = false;
+              renderAlertSheet();
+              return;
+            }
+            let perm = Notification.permission;
+            if (perm === 'default') {
+              try { perm = await Notification.requestPermission(); } catch (_) { perm = 'denied'; }
+            }
+            state.browserNotifEnabled = (perm === 'granted');
+            renderAlertSheet();
+            if (perm === 'granted') showToast('اعلان مرورگر فعال شد');
+            else showToast('دسترسی اعلان مرورگر داده نشد');
+          });
+        }
+        if ($('alertDemoBtn')) {
+          $('alertDemoBtn').addEventListener('click', () => {
+            const sample = (state.symbols && state.symbols[0]) ? state.symbols[0].l18 : 'فولاد';
+            pushMarketAlert(sample, 'demo_' + Date.now(), 'تحرک مشکوک قوی (نمونه)', 'امتیاز ۶۸ • ورود پول درشت و افزایش حجم واقعی', 'pos', { skipDedup: true });
+          });
+        }
+        if ($('alertClearBtn')) {
+          $('alertClearBtn').addEventListener('click', () => {
+            state.alerts = [];
+            state.unreadAlerts = 0;
+            alertDedupMap.clear();
+            savePersistedAlerts();
+            updateAlertBadgeUI();
+            renderAlertSheet();
+          });
+        }
+        if ($('alertList')) {
+          $('alertList').addEventListener('click', e => {
+            const item = e.target.closest('[data-alert-sym]');
+            if (!item) return;
+            const sym = item.dataset.alertSym;
+            closeAllSheets();
+            if (sym && typeof openDetail === 'function') openDetail(sym);
+          });
+        }
+        if ($('liveAlertToast')) {
+          $('liveAlertToast').addEventListener('click', () => {
+            $('liveAlertToast').classList.remove('show');
+            if (liveAlertToastSymbol && typeof openDetail === 'function') {
+              openDetail(liveAlertToastSymbol);
+            }
+          });
+        }
+        updateApiUsageUI();
+        loadPersistedAlerts();
 
         // Popovers
         $('sectorDropBtn').addEventListener('click', e => {
