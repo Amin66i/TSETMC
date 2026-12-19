@@ -6,7 +6,7 @@
   <meta name="author" content="Amin Mehri" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="نبض بورس" />
+  <meta name="apple-mobile-web-app-title" content="myTSE" />
   <link rel="apple-touch-icon" href="icon.JPEG" />
   <link rel="icon" type="image/jpeg" href="icon.JPEG" />
   <meta name="theme-color" content="#F5F6FA" id="metaThemeColor" />
@@ -1697,6 +1697,1596 @@
       opacity: 1;
       transform: translate3d(-50%, 0, 0);
     }
+
+    /* Quick Action Bar below Indices */
+    .quick-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: -2px 0 12px;
+    }
+    .quick-action-btn {
+      height: 38px;
+      border-radius: 16px;
+      background: var(--glass-chip);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      color: var(--text);
+      font-family: var(--font-fa);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .quick-action-btn:active {
+      transform: scale(0.975);
+      opacity: 0.88;
+    }
+    [data-theme="dark"] .quick-action-btn {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 226, 200, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Full-height comfortable sheets for Pulse & Heatmap */
+    .bottom-sheet.sheet-tall {
+      max-height: 88dvh;
+      height: 86dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .bottom-sheet.sheet-tall .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Market Pulse Dashboard */
+    .pulse-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pulse-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .pulse-card {
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 16px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    [data-theme="dark"] .pulse-card {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    .pulse-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pulse-value {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .pulse-sub {
+      font-size: 9.8px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .pulse-spark-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .spark-svg {
+      width: 58px;
+      height: 20px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    .breadth-bar {
+      display: flex;
+      height: 10px;
+      width: 100%;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(128, 128, 128, 0.16);
+      margin: 8px 0 6px;
+    }
+    .breadth-seg { height: 100%; transition: width 0.25s ease; }
+    .breadth-pos { background: linear-gradient(90deg, #16A34A, #22C55E); }
+    .breadth-neu { background: rgba(148, 163, 184, 0.65); }
+    .breadth-neg { background: linear-gradient(90deg, #DC2626, #EF4444); }
+    .purple-text { color: #8B5CF6; }
+    [data-theme="dark"] .purple-text { color: #A78BFA; }
+
+    /* Histogram */
+    .hist-wrap {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 4px;
+      align-items: end;
+      height: 132px;
+      padding: 18px 6px 6px;
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .hist-wrap {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    .hist-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+      min-width: 0;
+    }
+    .hist-count {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+    .hist-bar {
+      width: 100%;
+      max-width: 24px;
+      min-height: 3px;
+      border-radius: 6px 6px 2px 2px;
+      transition: height 0.25s ease;
+    }
+    .hist-lbl {
+      font-size: 8.2px;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.1;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Interactive Heatmap Treemap */
+    .hm-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .hm-seg {
+      display: inline-flex;
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 12px;
+      padding: 2px;
+      gap: 2px;
+    }
+    [data-theme="dark"] .hm-seg {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .hm-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .hm-seg-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+    .treemap-canvas {
+      position: relative;
+      width: 100%;
+      height: calc(86dvh - 180px);
+      min-height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border-soft);
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .tm-tile {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px 3px;
+      overflow: hidden;
+      cursor: pointer;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+    .tm-tile:active { filter: brightness(1.12); }
+    .tm-sym {
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .tm-pct {
+      font-weight: 700;
+      line-height: 1.1;
+      opacity: 0.96;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    #heatmapSheet .sheet-header {
+      padding: 10px 14px 8px;
+    }
+    #heatmapSheet .sheet-body {
+      padding: 6px 10px 12px;
+    }
+    #heatmapSheet .treemap-canvas {
+      height: calc(88dvh - 156px);
+      min-height: 410px;
+      border-radius: 14px;
+    }
+    .hm-presets {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 0 0 7px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      align-items: center;
+    }
+    .hm-presets::-webkit-scrollbar { display: none; }
+    .hm-preset-chip {
+      flex-shrink: 0;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(120, 96, 72, 0.14);
+      background: rgba(255, 250, 244, 0.72);
+      color: #4B433B;
+      font-family: var(--font-fa);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    [data-theme="dark"] .hm-preset-chip {
+      background: rgba(255, 242, 228, 0.08);
+      border-color: rgba(255, 226, 200, 0.16);
+      color: rgba(245, 239, 232, 0.84);
+    }
+    .hm-preset-chip.active {
+      background: #231F1D;
+      color: #FFF8EE;
+      border-color: #231F1D;
+      box-shadow: 0 2px 8px rgba(35, 31, 29, 0.18);
+    }
+    [data-theme="dark"] .hm-preset-chip.active {
+      background: linear-gradient(145deg, rgba(255, 244, 230, 0.94), rgba(242, 222, 198, 0.88));
+      color: #1E1B18;
+      border-color: rgba(255, 240, 220, 0.95);
+    }
+    .hm-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: nowrap;
+    }
+    .hm-quick-select {
+      height: 32px;
+      max-width: 158px;
+      flex: 1 1 auto;
+      border-radius: 11px;
+      border: 1px solid rgba(120, 96, 72, 0.16);
+      background: rgba(255, 250, 244, 0.78);
+      color: var(--text);
+      font-family: var(--font-fa);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0 9px;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .hm-quick-select {
+      background: rgba(34, 29, 30, 0.88);
+      border-color: rgba(255, 226, 200, 0.18);
+      color: #F5EFE8;
+    }
+    .hm-toolbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hm-count-pill {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 10px;
+      background: rgba(120, 96, 72, 0.08);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .hm-count-pill {
+      background: rgba(255, 232, 210, 0.08);
+      color: rgba(245, 239, 232, 0.75);
+    }
+    .hm-custom-toggle {
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(120, 96, 72, 0.16);
+      background: rgba(255, 250, 244, 0.78);
+      color: var(--text);
+      font-family: var(--font-fa);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0 11px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .hm-custom-toggle {
+      background: rgba(255, 242, 228, 0.08);
+      border-color: rgba(255, 226, 200, 0.18);
+    }
+    .hm-custom-toggle.open {
+      background: #231F1D;
+      color: #FFF8EE;
+      border-color: #231F1D;
+    }
+    [data-theme="dark"] .hm-custom-toggle.open {
+      background: rgba(255, 244, 230, 0.92);
+      color: #1E1B18;
+      border-color: rgba(255, 240, 220, 0.95);
+    }
+    .hm-custom-panel {
+      display: none;
+      background: rgba(255, 250, 244, 0.85);
+      border: 1px solid rgba(120, 96, 72, 0.14);
+      border-radius: 16px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
+    }
+    [data-theme="dark"] .hm-custom-panel {
+      background: rgba(255, 242, 228, 0.06);
+      border-color: rgba(255, 226, 200, 0.14);
+    }
+    .hm-custom-panel.open { display: block; }
+    .hm-custom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .hm-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hm-field.full { grid-column: 1 / -1; }
+    .hm-field label {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .hm-select {
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border-soft);
+      background: var(--glass-input);
+      color: var(--text);
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 8px;
+    }
+    [data-theme="dark"] .hm-select {
+      background: rgba(28, 25, 30, 0.88);
+      border-color: rgba(255, 226, 200, 0.16);
+    }
+    .hm-apply-btn {
+      margin-top: 9px;
+      width: 100%;
+      height: 34px;
+      border: none;
+      border-radius: 11px;
+      background: #231F1D;
+      color: #FFF8EE;
+      font-family: var(--font-fa);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .hm-apply-btn {
+      background: linear-gradient(145deg, rgba(255, 244, 230, 0.94), rgba(242, 222, 198, 0.88));
+      color: #1E1B18;
+    }
+    .tm-group {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1.5px solid rgba(15, 23, 42, 0.28);
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] .tm-group {
+      border-color: rgba(255, 255, 255, 0.20);
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .tm-group-hdr {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      padding: 0 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
+      pointer-events: none;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="dark"] .tm-group-hdr {
+      background: rgba(24, 21, 26, 0.78);
+      color: #F8FAFC;
+      border-bottom-color: rgba(255, 255, 255, 0.10);
+    }
+    .tm-group-body {
+      position: absolute;
+      top: 16px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+    .tm-tile {
+      border-color: rgba(255, 255, 255, 0.20);
+    }
+
+    .tm-sub {
+      font-weight: 700;
+      line-height: 1.05;
+      opacity: 0.90;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96%;
+    }
+    .hm-legend-note {
+      margin-top: 5px;
+      font-size: 9.8px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 600;
+      min-height: 0;
+    }
+    .hm-bl-wrap {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--glass-border-soft);
+    }
+    .hm-bl-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .hm-bl-input {
+      flex: 1;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--glass-border-soft);
+      background: var(--glass-input);
+      color: var(--text);
+      font-family: var(--font-fa);
+      font-size: 11px;
+      padding: 0 9px;
+    }
+    [data-theme="dark"] .hm-bl-input {
+      background: rgba(28, 25, 30, 0.85);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    .hm-bl-add {
+      width: 34px;
+      height: 30px;
+      border: none;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hm-bl-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .hm-bl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 99px;
+      background: rgba(220, 38, 38, 0.12);
+      color: #B91C1C;
+      border: 1px solid rgba(220, 38, 38, 0.24);
+    }
+    [data-theme="dark"] .hm-bl-chip {
+      background: rgba(239, 68, 68, 0.16);
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.28);
+    }
+    .hm-bl-chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 1px;
+    }
+
+    .hm-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .hm-legend-bar {
+      flex: 1;
+      height: 7px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #991B1B 0%, #DC2626 25%, #64748B 50%, #16A34A 75%, #047857 100%);
+    }
+
+    /* Extra Tablokhani Details Box */
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .extra-tile {
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 13px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    [data-theme="dark"] .extra-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+    .extra-lbl { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .extra-val { font-size: 12px; font-weight: 800; color: var(--text); }
+
+
+    /* === ENHANCED SYMBOL DETAIL (LIVETSE-INSPIRED) === */
+    .smart-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .smart-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 99px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .sb-bull { background: rgba(22, 163, 74, 0.14); color: #15803D; border-color: rgba(22, 163, 74, 0.28); }
+    .sb-bear { background: rgba(220, 38, 38, 0.13); color: #B91C1C; border-color: rgba(220, 38, 38, 0.26); }
+    .sb-warn { background: rgba(245, 158, 11, 0.15); color: #B45309; border-color: rgba(245, 158, 11, 0.30); }
+    .sb-info { background: rgba(0, 122, 255, 0.12); color: #0066D6; border-color: rgba(0, 122, 255, 0.24); }
+    [data-theme="dark"] .sb-bull { background: rgba(34, 197, 94, 0.16); color: #4ADE80; border-color: rgba(34, 197, 94, 0.30); }
+    [data-theme="dark"] .sb-bear { background: rgba(239, 68, 68, 0.16); color: #F87171; border-color: rgba(239, 68, 68, 0.30); }
+    [data-theme="dark"] .sb-warn { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border-color: rgba(245, 158, 11, 0.30); }
+    [data-theme="dark"] .sb-info { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.28); }
+
+    .sec-status-card {
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 15px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .sec-status-card {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    .sec-status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .sec-status-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.22);
+    }
+    .sec-bar-pos { background: linear-gradient(90deg, #16A34A, #22C55E); }
+    .sec-bar-neg { background: linear-gradient(90deg, #DC2626, #EF4444); }
+
+    .chart-card {
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 16px;
+      padding: 9px 10px 8px;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark"] .chart-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    .chart-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .chart-seg {
+      display: inline-flex;
+      background: rgba(128, 128, 128, 0.12);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .chart-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-fa);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .chart-seg-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+    .chart-readout {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 700;
+      min-height: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .detail-chart-canvas {
+      width: 100%;
+      height: 190px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .chart-msg {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .hl-card {
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 15px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    [data-theme="dark"] .hl-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    .hl-row {
+      display: grid;
+      grid-template-columns: 44px 52px 1fr 52px;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .hl-track {
+      position: relative;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(220,38,38,0.22), rgba(148,163,184,0.22), rgba(22,163,74,0.25));
+    }
+    .hl-dot {
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 1.5px solid #fff;
+      transform: translate(50%, -50%);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-card {
+      background: var(--glass-card-strong);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: 15px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    [data-theme="dark"] .nav-card {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .nav-metric-lbl { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .nav-metric-val { font-size: 14px; font-weight: 900; margin-top: 2px; }
+
+
+    /* =====================================================================
+       DESKTOP & WINDOWS RESPONSIVE LAYOUT (iPhone/Mobile <768px UNTOUCHED)
+       ===================================================================== */
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 20px 28px 110px;
+      }
+      .app-header {
+        padding: 8px 4px 16px;
+      }
+      .indices-strip {
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .index-card {
+        padding: 13px 16px;
+      }
+      .quick-action-row {
+        gap: 12px;
+        margin: 0 0 16px;
+      }
+      .quick-action-btn {
+        height: 42px;
+        font-size: 13px;
+        border-radius: 16px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .bottom-nav-wrap {
+        left: 50%;
+        right: auto;
+        width: min(560px, calc(100% - 48px));
+        transform: translateX(-50%);
+        bottom: 18px;
+      }
+      .bottom-nav {
+        max-width: 560px;
+        height: 62px;
+      }
+
+      /* Centered Frosted-Glass Desktop Modals */
+      .bottom-sheet {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: calc(100% - 48px);
+        max-width: 760px;
+        max-height: 88vh;
+        border-radius: 26px;
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+        padding-bottom: 16px;
+        transform: translate3d(-50%, -46%, 0) scale(0.97);
+      }
+      .bottom-sheet.open {
+        transform: translate3d(-50%, -50%, 0) scale(1);
+      }
+      .bottom-sheet.sheet-tall {
+        height: 86vh;
+        max-height: 86vh;
+      }
+      .sheet-grab-zone {
+        display: none;
+      }
+      .sheet-header {
+        padding: 16px 20px 12px;
+      }
+      .sheet-body {
+        padding: 12px 20px 18px;
+      }
+
+      #settingsSheet {
+        max-width: 640px;
+      }
+      #detailSheet {
+        max-width: 820px;
+      }
+      #detailSheet .detail-chart-canvas {
+        height: 240px;
+      }
+      #pulseSheet {
+        max-width: 1020px;
+      }
+      #pulseSheet .hist-wrap {
+        height: 160px;
+      }
+      #heatmapSheet {
+        max-width: 1180px;
+      }
+      #heatmapSheet .treemap-canvas {
+        min-height: 540px;
+        height: calc(86vh - 185px);
+      }
+
+      /* Slim Theme-Matched Scrollbars */
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 120, 128, 0.35) transparent;
+      }
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(120, 120, 128, 0.32);
+        border-radius: 99px;
+      }
+      [data-theme="dark"] * {
+        scrollbar-color: rgba(255, 232, 210, 0.24) transparent;
+      }
+      [data-theme="dark"] ::-webkit-scrollbar-thumb {
+        background: rgba(255, 232, 210, 0.22);
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (hover: hover) {
+      .stock-card:hover,
+      .sector-card:hover,
+      .index-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+      [data-theme="dark"] .stock-card:hover,
+      [data-theme="dark"] .sector-card:hover,
+      [data-theme="dark"] .index-card:hover {
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 226, 200, 0.16);
+      }
+      .quick-action-btn:hover,
+      .glass-btn:hover,
+      .chip:hover:not(.active),
+      .hm-preset-chip:hover:not(.active),
+      .hm-custom-toggle:hover {
+        filter: brightness(0.97);
+      }
+      [data-theme="dark"] .quick-action-btn:hover,
+      [data-theme="dark"] .glass-btn:hover,
+      [data-theme="dark"] .chip:hover:not(.active),
+      [data-theme="dark"] .hm-preset-chip:hover:not(.active),
+      [data-theme="dark"] .hm-custom-toggle:hover {
+        filter: brightness(1.12);
+      }
+      .tm-tile:hover {
+        filter: brightness(1.10);
+        z-index: 3;
+        outline: 1.5px solid rgba(255, 255, 255, 0.85);
+      }
+      .nav-tab:not(.active):hover {
+        opacity: 0.88;
+      }
+    }
+
+
+    /* === DESKTOP GLASS HAMBURGER DRAWER & GPU ANIMATIONS (>=768px ONLY) === */
+    .desktop-menu-btn,
+    .drawer-backdrop,
+    .desktop-drawer {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-menu-btn {
+        display: inline-flex;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        color: var(--text);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        cursor: pointer;
+        transition: transform 0.16s ease, filter 0.16s ease;
+      }
+      [data-theme="dark"] .desktop-menu-btn {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 226, 200, 0.18);
+      }
+
+      .drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        background: var(--backdrop);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+      }
+      .drawer-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.24s ease, visibility 0s linear 0s;
+      }
+
+      .desktop-drawer {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        bottom: 16px;
+        width: 284px;
+        z-index: 125;
+        border-radius: 26px;
+        background: var(--sheet-bg);
+        border: 1px solid var(--glass-border);
+        box-shadow: -14px 18px 48px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(32px) saturate(175%);
+        -webkit-backdrop-filter: blur(32px) saturate(175%);
+        padding: 18px 16px;
+        transform: translate3d(115%, 0, 0);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0s linear 0.30s;
+        will-change: transform, opacity;
+      }
+      [data-theme="dark"] .desktop-drawer {
+        box-shadow: -14px 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 226, 200, 0.16);
+      }
+      .desktop-drawer.open {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0s linear 0s;
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--glass-border-soft);
+      }
+      .drawer-section-title {
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--text-muted);
+        margin: 14px 4px 6px;
+        letter-spacing: 0.01em;
+      }
+      .drawer-item {
+        width: 100%;
+        height: 40px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text);
+        font-family: var(--font-fa);
+        font-size: 12.5px;
+        font-weight: 700;
+        border-radius: 13px;
+        padding: 0 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+      }
+      .drawer-item-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .drawer-item:hover {
+        background: rgba(128, 128, 128, 0.10);
+        transform: translateX(-2px);
+      }
+      [data-theme="dark"] .drawer-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .drawer-item.active {
+        background: var(--tab-pill-bg);
+        border-color: var(--tab-pill-border);
+        box-shadow: var(--tab-pill-shadow);
+        color: var(--tab-active-text);
+      }
+      .drawer-pill {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 99px;
+        background: rgba(0, 122, 255, 0.14);
+        color: var(--blue);
+      }
+      .drawer-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--glass-border-soft);
+        font-size: 10.5px;
+        color: var(--text-muted);
+        text-align: center;
+      }
+
+      /* Smooth Desktop Modal Scale Animation */
+      .bottom-sheet {
+        transform: translate3d(-50%, -48%, 0) scale(0.96);
+      }
+      .bottom-sheet.open {
+        transform: translate3d(-50%, -50%, 0) scale(1);
+      }
+
+      /* GPU-friendly Staggered Card Entrance on Tab Switch */
+      @keyframes mytseCardEnter {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 10px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      .tab-view.active .cards-grid > .stock-card,
+      .tab-view.active .cards-grid > .sector-card {
+        animation: mytseCardEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .tab-view.active .cards-grid > :nth-child(2) { animation-delay: 25ms; }
+      .tab-view.active .cards-grid > :nth-child(3) { animation-delay: 50ms; }
+      .tab-view.active .cards-grid > :nth-child(4) { animation-delay: 75ms; }
+      .tab-view.active .cards-grid > :nth-child(5) { animation-delay: 100ms; }
+      .tab-view.active .cards-grid > :nth-child(6) { animation-delay: 125ms; }
+      .tab-view.active .cards-grid > :nth-child(n+7) { animation-delay: 140ms; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .desktop-drawer,
+      .drawer-backdrop,
+      .bottom-sheet,
+      .tab-active-pill,
+      .tab-view.active .cards-grid > .stock-card,
+      .tab-view.active .cards-grid > .sector-card {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+
+    /* === EDGE-TO-EDGE FULLSCREEN HEATMAP (TRADINGVIEW / FINVIZ / LIVETSE) === */
+    #heatmapSheet {
+      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: none;
+      margin: 0;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: flex;
+      flex-direction: column;
+      z-index: 130;
+      background: rgba(255, 251, 245, 0.64);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    }
+    #heatmapSheet .sheet-grab-zone {
+      display: none;
+    }
+    #heatmapSheet .sheet-header {
+      padding: 8px 12px 6px;
+      flex-shrink: 0;
+    }
+    #heatmapSheet .sheet-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 4px 6px 8px;
+    }
+    #heatmapSheet .hm-custom-panel.open {
+      max-height: 46dvh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] #heatmapSheet {
+      background: rgba(24, 21, 20, 0.62);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    }
+    #heatmapSheet .treemap-canvas {
+      flex: 1;
+      min-height: 0;
+      height: auto;
+      width: 100%;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.30);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 12px 36px rgba(35, 25, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      position: relative;
+      overflow: hidden;
+      padding: 2px;
+    }
+    [data-theme="dark"] #heatmapSheet .treemap-canvas {
+      background: rgba(20, 18, 17, 0.42);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    #heatmapSheet .tm-group {
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    [data-theme="dark"] #heatmapSheet .tm-group {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    #heatmapSheet .tm-group-hdr {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 17px;
+      padding: 0 6px;
+      background: rgba(255, 255, 255, 0.52);
+      color: #1F1B18;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+      font-size: 9.2px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background 0.15s ease;
+    }
+    #heatmapSheet .tm-group-hdr:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+    [data-theme="dark"] #heatmapSheet .tm-group-hdr {
+      background: rgba(255, 255, 255, 0.10);
+      color: #F9F4EC;
+      border-bottom-color: rgba(255, 255, 255, 0.10);
+    }
+    [data-theme="dark"] #heatmapSheet .tm-group-hdr:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    #heatmapSheet .tm-avg-pos { color: #047857; font-weight: 800; font-size: 9px; }
+    #heatmapSheet .tm-avg-neg { color: #BE123C; font-weight: 800; font-size: 9px; }
+    [data-theme="dark"] #heatmapSheet .tm-avg-pos { color: #6EE7B7; }
+    [data-theme="dark"] #heatmapSheet .tm-avg-neg { color: #FDA4AF; }
+    #heatmapSheet .tm-group-body {
+      top: 17px;
+      background: transparent;
+    }
+    #heatmapSheet .tm-tile {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 3px;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 46%, rgba(0,0,0,0.07) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+      padding: 2px 3px;
+      color: rgba(255, 255, 255, 0.98);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      line-height: 1.08;
+      gap: 1.5px;
+      overflow: hidden;
+      font-family: var(--font-fa);
+      box-sizing: border-box;
+    }
+    #heatmapSheet .tm-tile.tm-lg {
+      border-radius: 5px;
+    }
+    [data-theme="dark"] #heatmapSheet .tm-tile {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    #heatmapSheet .tm-sym {
+      text-overflow: clip;
+      letter-spacing: 0;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.97);
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+    #heatmapSheet .tm-pct {
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.06;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    #heatmapSheet .tm-sub {
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.80);
+      line-height: 1.04;
+      white-space: nowrap;
+    }
+    #heatmapSheet .hm-legend {
+      flex-shrink: 0;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 252, 248, 0.52);
+      border: 1px solid rgba(120, 96, 72, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    [data-theme="dark"] #heatmapSheet .hm-legend {
+      background: rgba(255, 244, 230, 0.06);
+      border-color: rgba(255, 238, 220, 0.12);
+    }
+    #heatmapSheet .hm-legend-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(190,18,60,0.94) 0%, rgba(244,63,94,0.78) 28%, rgba(100,116,139,0.44) 50%, rgba(16,185,129,0.78) 72%, rgba(4,120,87,0.94) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.34);
+    }
+    .hm-damp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      margin-top: 8px;
+      border-radius: 12px;
+      background: rgba(120, 96, 72, 0.07);
+      border: 1px solid rgba(120, 96, 72, 0.12);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    [data-theme="dark"] .hm-damp-row {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .hm-damp-row input {
+      accent-color: #1F7A52;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .hm-back-btn {
+      display: none;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(120, 96, 72, 0.18);
+      background: #231F1D;
+      color: #FFF8EE;
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .hm-back-btn {
+      background: rgba(255, 244, 230, 0.92);
+      color: #1E1B18;
+    }
+    .hm-back-btn.show {
+      display: inline-flex;
+    }
+    .hm-tooltip {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 4px, 0);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      background: rgba(15, 18, 24, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 8px 11px;
+      min-width: 195px;
+      max-width: 245px;
+      font-size: 11px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hm-tooltip.show {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .hm-tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 3px;
+      font-size: 10.5px;
+      color: rgba(226, 232, 240, 0.88);
+    }
+    /* Global financial tabular numerals to prevent horizontal jitter on live updates */
+    .num,
+    .index-val,
+    .index-chg,
+    .stock-price,
+    .stock-pct,
+    .detail-price,
+    .kpi-val,
+    .nav-metric-val,
+    .pulse-kpi-val,
+    .depth-row,
+    .count-badge,
+    .hm-count-pill,
+    .tm-pct,
+    .tm-sub,
+    .hm-tt-row span:last-child {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Warm glass scope switch: برترها | کل بازار */
+    .hm-scope-seg {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(120, 96, 72, 0.08);
+      border: 1px solid rgba(120, 96, 72, 0.14);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .hm-scope-seg {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .hm-scope-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-fa);
+      font-size: 10.8px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+    .hm-scope-btn.active {
+      background: #231F1D;
+      color: #FFF8EE;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    [data-theme="dark"] .hm-scope-btn.active {
+      background: rgba(255, 244, 230, 0.94);
+      color: #1E1B18;
+    }
+
+    /* Zoom breadcrumb inside heatmap toolbar */
+    .hm-breadcrumb {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hm-breadcrumb.show {
+      display: inline-flex;
+    }
+    .hm-bc-sep {
+      opacity: 0.5;
+      font-size: 12px;
+    }
+    .hm-bc-cur {
+      color: var(--text-primary);
+      font-weight: 800;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 768px) {
+      .indices-strip {
+        align-items: stretch;
+      }
+      .index-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .quick-action-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cards-grid {
+        align-items: stretch;
+      }
+      .stock-card,
+      .sector-card {
+        height: 100%;
+      }
+      #heatmapSheet {
+        inset: auto;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: min(97vw, 1520px);
+        max-width: none;
+        height: min(94vh, 960px);
+        max-height: 94vh;
+        border-radius: 18px;
+        border: 1px solid var(--glass-border);
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      #heatmapSheet .sheet-header {
+        padding: 12px 18px 8px;
+      }
+      #heatmapSheet .sheet-body {
+        padding: 6px 14px 12px;
+      }
+      #heatmapSheet .treemap-canvas {
+        min-height: 0;
+        height: auto;
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .app-shell {
+        max-width: 1280px;
+      }
+      .indices-strip {
+        gap: 16px;
+      }
+      .index-card {
+        padding: 15px 18px;
+      }
+      .quick-action-btn {
+        height: 44px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1720,12 +3310,19 @@
           </svg>
         </div>
         <div style="min-width:0">
-          <h1 class="brand-title">نبض بورس</h1>
+          <h1 class="brand-title" dir="ltr" style="unicode-bidi:isolate; letter-spacing:-0.02em;">myTSE</h1>
           <div class="brand-sub">تابلوخوانی و اسکرینر بورس ایران</div>
         </div>
       </div>
 
       <div class="header-actions">
+        <button class="desktop-menu-btn" id="desktopMenuBtn" type="button" aria-label="باز کردن منوی ناوبری">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
         <button class="glass-btn" id="openSettingsBtn" type="button" aria-label="تنظیمات">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
@@ -1757,6 +3354,25 @@
 
     <!-- Indices Strip -->
     <section class="indices-strip" id="indicesStrip" aria-label="شاخص‌های بازار"></section>
+
+    <!-- Quick Actions: Live Pulse Dashboard & Interactive Heat Map -->
+    <div class="quick-action-row" aria-label="ابزارهای رصد بازار">
+      <button class="quick-action-btn" id="openPulseBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>رصد لحظه‌ای</span>
+      </button>
+      <button class="quick-action-btn" id="openHeatmapBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="11" rx="1.5"></rect>
+          <rect x="13" y="3" width="8" height="6" rx="1.5"></rect>
+          <rect x="13" y="11" width="8" height="10" rx="1.5"></rect>
+          <rect x="3" y="16" width="8" height="5" rx="1.5"></rect>
+        </svg>
+        <span>نقشه بازار</span>
+      </button>
+    </div>
 
     <!-- Error Banner -->
     <div class="error-banner" id="errorBanner" role="alert">
@@ -1860,7 +3476,7 @@
       <div class="cards-grid" id="sectorsGrid"></div>
     </section>
 
-    <footer class="app-footer">نبض بورس • <span dir="ltr" style="unicode-bidi:isolate;">Idea by Amin Mehri</span></footer>
+    <footer class="app-footer"><span dir="ltr" style="unicode-bidi:isolate;">myTSE • Idea by Amin Mehri</span></footer>
   </div>
 
   <!-- Floating Bottom Glass Tab Bar -->
@@ -1907,6 +3523,38 @@
     </div>
   </nav>
 
+  <!-- Desktop Glass Side Drawer (RTL, >=768px only) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="desktop-drawer" id="desktopDrawer" aria-label="منوی ناوبری دسکتاپ">
+    <div class="drawer-header">
+      <div>
+        <div style="font-size:16px; font-weight:900;" dir="ltr">myTSE</div>
+        <div style="font-size:10.5px; color:var(--text-muted);">دسترسی سریع دسکتاپ</div>
+      </div>
+      <button class="glass-btn icon-btn" id="drawerCloseBtn" type="button" aria-label="بستن منو" style="width:32px; height:32px; font-size:18px;">×</button>
+    </div>
+
+    <div class="drawer-section-title">تب‌های اصلی</div>
+    <button class="drawer-item" data-drawer-tab="screener" type="button"><span class="drawer-item-left">رادار</span></button>
+    <button class="drawer-item" data-drawer-tab="sectors" type="button"><span class="drawer-item-left">صنایع</span></button>
+    <button class="drawer-item" data-drawer-tab="technical" type="button"><span class="drawer-item-left">تکنیکال</span></button>
+    <button class="drawer-item" data-drawer-tab="watchlist" type="button"><span class="drawer-item-left">دیده‌بان</span></button>
+
+    <div class="drawer-section-title">ابزارهای سریع</div>
+    <button class="drawer-item" id="drawerPulseBtn" type="button"><span class="drawer-item-left">رصد لحظه‌ای بازار</span></button>
+    <button class="drawer-item" id="drawerHeatmapBtn" type="button"><span class="drawer-item-left">نقشه بازار (Heat Map)</span></button>
+
+    <div class="drawer-section-title">اقدامات سریع</div>
+    <button class="drawer-item" id="drawerRefreshBtn" type="button"><span class="drawer-item-left">بروزرسانی داده‌ها</span></button>
+    <button class="drawer-item" id="drawerUnitBtn" type="button">
+      <span class="drawer-item-left">واحد قیمت و ارزش</span>
+      <span class="drawer-pill" id="drawerUnitBadge">تومان</span>
+    </button>
+    <button class="drawer-item" id="drawerSettingsBtn" type="button"><span class="drawer-item-left">تنظیمات</span></button>
+
+    <div class="drawer-footer" dir="ltr">myTSE • Idea by Amin Mehri</div>
+  </aside>
+
   <!-- Shared Backdrop -->
   <div class="sheet-backdrop" id="sheetBackdrop"></div>
 
@@ -1929,6 +3577,171 @@
     </div>
     <div class="sheet-body" id="detailBody"></div>
   </aside>
+
+  <!-- Live Market Pulse Bottom Sheet -->
+  <aside class="bottom-sheet sheet-tall" id="pulseSheet" role="dialog" aria-modal="true" aria-labelledby="pulseTitle">
+    <div class="sheet-grab-zone" id="pulseGrabZone"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div>
+        <h2 id="pulseTitle" style="font-size:17px; font-weight:800;">رصد لحظه‌ای بازار</h2>
+        <div id="pulseSubTitle" style="font-size:11px; color:var(--text-muted); margin-top:2px;">شاخص‌های کلان تابلوخوانی • واحد: تومان</div>
+      </div>
+      <button class="glass-btn icon-btn" id="pulseCloseBtn" type="button" aria-label="بستن" style="width:34px; height:34px; font-size:18px;">×</button>
+    </div>
+    <div class="sheet-body" id="pulseBody"></div>
+  </aside>
+
+  <!-- Interactive Market Heat Map Bottom Sheet -->
+  <aside class="bottom-sheet sheet-tall" id="heatmapSheet" role="dialog" aria-modal="true" aria-labelledby="heatmapTitle">
+    <div class="sheet-grab-zone" id="heatmapGrabZone"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div>
+        <h2 id="heatmapTitle" style="font-size:17px; font-weight:800;">نقشه بازار</h2>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">برای جزئیات و ۵ خط عرضه و تقاضا روی هر کاشی بزنید</div>
+      </div>
+      <button class="glass-btn icon-btn" id="heatmapCloseBtn" type="button" aria-label="بستن" style="width:34px; height:34px; font-size:18px;">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="hm-presets" id="hmPresetsBar" role="tablist" aria-label="پریست‌های نقشه بازار">
+        <button class="hm-preset-chip active" data-hm-preset="tval" type="button">ارزش معاملات</button>
+        <button class="hm-preset-chip" data-hm-preset="queue_val" type="button">ارزش صف‌ها</button>
+        <button class="hm-preset-chip" data-hm-preset="queues" type="button">صف خرید/فروش</button>
+        <button class="hm-preset-chip" data-hm-preset="net_real" type="button">ورود پول حقیقی</button>
+        <button class="hm-preset-chip" data-hm-preset="net_legal" type="button">ورود پول حقوقی</button>
+        <button class="hm-preset-chip" data-hm-preset="susp_vol" type="button">حجم مشکوک</button>
+        <button class="hm-preset-chip" data-hm-preset="bubble" type="button">حباب صندوق</button>
+        <button class="hm-preset-chip" data-hm-preset="pe" type="button">P/E</button>
+      </div>
+
+      <div class="hm-toolbar">
+        <select id="hmQuickMarketSelect" class="hm-quick-select" aria-label="فیلتر بازار">
+          <option value="all">همه بازار</option>
+          <option value="stock">فقط سهام</option>
+          <option value="fund">همه صندوق‌ها</option>
+          <option value="fund_lev">صندوق اهرمی</option>
+          <option value="fund_gold">صندوق طلا</option>
+          <option value="fund_fixed">درآمد ثابت</option>
+          <option value="watchlist">دیده‌بان من</option>
+        </select>
+        <div class="hm-scope-seg" id="hmScopeSeg" role="group" aria-label="محدوده نمادها">
+          <button class="hm-scope-btn" data-hm-scope="top" type="button">برترها</button>
+          <button class="hm-scope-btn" data-hm-scope="all" type="button">کل بازار</button>
+        </div>
+        <button class="hm-back-btn" id="hmBackAllBtn" type="button">← همه صنایع</button>
+        <div class="hm-breadcrumb" id="hmBreadcrumb" aria-label="مسیر صنعت"></div>
+        <div class="hm-toolbar-right">
+          <span class="hm-count-pill" id="hmCountPill" dir="rtl" style="unicode-bidi:isolate;">0 نماد</span>
+          <button class="hm-custom-toggle" id="hmCustomToggleBtn" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            <span>شخصی‌سازی</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hm-custom-panel" id="hmCustomPanel">
+        <div class="hm-custom-grid">
+          <div class="hm-field">
+            <label for="hmSizeSelect">اندازه کاشی</label>
+            <select id="hmSizeSelect" class="hm-select">
+              <option value="tval">ارزش معاملات</option>
+              <option value="order_imbalance">اختلاف ارزش سفارش‌ها</option>
+              <option value="mcap">ارزش بازار</option>
+              <option value="tvol">حجم معاملات</option>
+            </select>
+          </div>
+          <div class="hm-field">
+            <label for="hmColorSelect">رنگ</label>
+            <select id="hmColorSelect" class="hm-select">
+              <option value="plp">% آخرین</option>
+              <option value="pcp">% پایانی</option>
+              <option value="net_real">ورود پول حقیقی</option>
+              <option value="buy_power">قدرت خریدار</option>
+              <option value="pe">P/E</option>
+              <option value="queues">صف خرید/فروش</option>
+              <option value="net_legal">ورود پول حقوقی</option>
+              <option value="vol_base">نسبت حجم به مبنا</option>
+              <option value="bubble">حباب صندوق</option>
+              <option value="year_low_dist">فاصله از کف سالانه</option>
+            </select>
+          </div>
+          <div class="hm-field">
+            <label for="hmValueSelect">مقدار روی کاشی</label>
+            <select id="hmValueSelect" class="hm-select">
+              <option value="plp">% آخرین</option>
+              <option value="pcp">% پایانی</option>
+              <option value="order_imbalance">اختلاف ارزش سفارش‌ها</option>
+              <option value="tval">ارزش (تومان)</option>
+              <option value="net_real">پول حقیقی</option>
+              <option value="buy_power">قدرت خریدار</option>
+              <option value="pe">P/E</option>
+              <option value="net_legal">پول حقوقی</option>
+              <option value="vol_base">حجم/مبنا</option>
+              <option value="bubble">حباب (%)</option>
+              <option value="year_low_dist">فاصله از کف سالانه</option>
+            </select>
+          </div>
+          <div class="hm-field">
+            <label for="hmValue2Select">مقدار دوم روی کاشی</label>
+            <select id="hmValue2Select" class="hm-select">
+              <option value="none">هیچ‌کدام</option>
+              <option value="plp">% آخرین</option>
+              <option value="bubble">درصد حباب</option>
+              <option value="order_imbalance">اختلاف سفارش‌ها</option>
+              <option value="buy_power">قدرت خریدار</option>
+              <option value="pe">P/E</option>
+            </select>
+          </div>
+          <div class="hm-field">
+            <label for="hmMarketSelect">فیلتر بازار</label>
+            <select id="hmMarketSelect" class="hm-select">
+              <option value="all">همه</option>
+              <option value="stock">سهام</option>
+              <option value="fund">صندوق‌ها</option>
+              <option value="fund_lev">صندوق‌های اهرمی</option>
+              <option value="fund_gold">صندوق‌های طلا</option>
+              <option value="fund_fixed">صندوق‌های درآمد ثابت</option>
+              <option value="watchlist">دیده‌بان من</option>
+            </select>
+          </div>
+          <div class="hm-field">
+            <label for="hmSectorSelect">فیلتر صنعت</label>
+            <select id="hmSectorSelect" class="hm-select">
+              <option value="all">همه صنایع</option>
+            </select>
+          </div>
+        </div>
+        <div class="hm-bl-wrap">
+          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">لیست سیاه (مخفی‌سازی نمادها از نقشه)</div>
+          <div class="hm-bl-row">
+            <input id="hmBlacklistInput" class="hm-bl-input" type="text" placeholder="مثلاً فولاد یا اهرم..." autocomplete="off" />
+            <button id="hmBlacklistAddBtn" class="hm-bl-add" type="button" aria-label="افزودن به لیست سیاه">+</button>
+          </div>
+          <div class="hm-bl-chips" id="hmBlacklistChips"></div>
+        </div>
+        <label class="hm-damp-row" for="hmDampToggle">
+          <span>توازن خودکار کاشی‌ها (خوانایی بیشتر نمادهای کوچک)</span>
+          <input type="checkbox" id="hmDampToggle" checked />
+        </label>
+        <button class="hm-apply-btn" id="hmApplyBtn" type="button">تأیید و اعمال</button>
+      </div>
+
+      <div class="treemap-canvas" id="treemapCanvas"></div>
+      <div class="hm-legend" id="hmLegend" dir="ltr">
+        <span id="hmLegendLeft" dir="rtl" style="unicode-bidi:isolate;">صف فروش / -5%</span>
+        <div class="hm-legend-bar" id="hmLegendBar"></div>
+        <span id="hmLegendRight" dir="rtl" style="unicode-bidi:isolate;">صف خرید / +5%</span>
+      </div>
+      <div class="hm-legend-note" id="hmLegendNote"></div>
+    </div>
+  </aside>
+
+  <div class="hm-tooltip" id="hmTooltip" role="tooltip"></div>
 
   <!-- Settings Modal Sheet -->
   <aside class="bottom-sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -2009,7 +3822,7 @@
       </div>
 
       <div style="text-align:center; font-size:11px; color:var(--text-muted); direction:rtl; padding:6px 0 2px;">
-        نبض بورس • <span dir="ltr" style="unicode-bidi:isolate;">Idea by Amin Mehri</span>
+        <span dir="ltr" style="unicode-bidi:isolate;">myTSE • Idea by Amin Mehri</span>
       </div>
     </div>
   </aside>
@@ -2027,7 +3840,11 @@
         cacheTtl: 'sb_cache_ttl_sec_v1',
         mode: 'sb_mode_v1',
         cacheData: 'sb_market_cache_v1',
-        techCache: 'sb_tech_cache_v1'
+        techCache: 'sb_tech_cache_v1',
+        intradaySpark: 'nabz_intraday_spark_v1',
+        detailHistCache: 'nabz_detail_hist_v1',
+        navCache: 'nabz_nav_cache_v1',
+        hmBlacklist: 'mytse_heatmap_blacklist_v1'
       };
 
       const RATE_LIMIT_MS = 320; // >= 300ms safety gap (server rule 50ms)
@@ -2044,7 +3861,9 @@
         { id: 'vol_2x', label: 'حجم > 2×' },
         { id: 'sr', label: 'S/R', html: '<span style="display:inline-flex;align-items:center;gap:4px;"><span class="sr-dot sr-dot-sup"></span><span class="sr-dot sr-dot-res"></span><span dir="ltr" style="unicode-bidi:isolate;">S/R</span></span>' },
         { id: 'trendline', label: 'خط روند' },
-        { id: 'pattern', label: 'کانال / الگو' }
+        { id: 'pattern', label: 'کانال / الگو' },
+        { id: 'near_year_low', label: 'نزدیک کف سال' },
+        { id: 'strong_from_low', label: 'رشد از کف' }
       ];
 
       const FILTER_DEFS = [
@@ -2053,6 +3872,11 @@
         { id: 'buy_power', label: 'قدرت خریدار' },
         { id: 'buy_queue', label: 'صف خرید' },
         { id: 'sell_queue', label: 'صف فروش' },
+        { id: 'range_pos', label: 'رنج مثبت' },
+        { id: 'near_queue', label: 'نزدیک صف' },
+        { id: 'vol_float', label: 'حجم به شناوری' },
+        { id: 'top_demand', label: 'تقاضای برتر' },
+        { id: 'low_pe', label: 'P/E پایین' },
         { id: 'value', label: 'ارزش معاملات' },
         { id: 'high_vol', label: 'حجم بالا / مبنا' },
         { id: 'top_gainers', label: 'بیشترین رشد' },
@@ -2104,30 +3928,157 @@
         { name: 'شاخص فرابورس', value: 26340, change: -115, percent: -0.43 }
       ];
 
-      const DEMO_RAW_SYMBOLS = [
-        { l18:'فولاد', l30:'فولاد مبارکه اصفهان', cs:'فلزات اساسی', time:'12:29:54', py:4120, pf:4180, pl:4240, pc:4210, pmin:3997, pmax:4243, tvol:485000000, tval:2041850000000, tno:19820, bvol:118000000, pe:6.8, eps:619, Buy_CountI:6420, Sell_CountI:9840, Buy_I_Volume:392000000, Sell_I_Volume:274000000, Buy_N_Volume:93000000, Sell_N_Volume:211000000, zd1:48, qd1:8400000, pd1:4243, zo1:0, qo1:0, po1:0, zd2:31, qd2:5200000, pd2:4240, zd3:22, qd3:3100000, pd3:4235, zd4:18, qd4:2450000, pd4:4230, zd5:14, qd5:1900000, pd5:4225 },
-        { l18:'فملی', l30:'ملی صنایع مس ایران', cs:'فلزات اساسی', time:'12:29:51', py:7850, pf:7920, pl:8080, pc:8020, pmin:7615, pmax:8085, tvol:312000000, tval:2502240000000, tno:16450, bvol:95000000, pe:7.4, eps:1084, Buy_CountI:5120, Sell_CountI:7930, Buy_I_Volume:246000000, Sell_I_Volume:175000000, Buy_N_Volume:66000000, Sell_N_Volume:137000000, zd1:24, qd1:2950000, pd1:8080, zo1:11, qo1:840000, po1:8085, zd2:19, qd2:2100000, pd2:8070, zo2:14, qo2:1250000, po2:8085, zd3:15, qd3:1650000, pd3:8060, zo3:9, qo3:620000, po3:8085, zd4:12, qd4:1400000, pd4:8050, zo4:7, qo4:450000, po4:8085, zd5:11, qd5:1100000, pd5:8040, zo5:5, qo5:300000, po5:8085 },
-        { l18:'خودرو', l30:'ایران خودرو', cs:'خودرو و ساخت قطعات', time:'12:29:58', py:2640, pf:2650, pl:2690, pc:2675, pmin:2561, pmax:2719, tvol:742000000, tval:1984850000000, tno:24100, bvol:210000000, pe:-4.2, eps:-637, Buy_CountI:9840, Sell_CountI:12100, Buy_I_Volume:598000000, Sell_I_Volume:498000000, Buy_N_Volume:144000000, Sell_N_Volume:244000000, zd1:18, qd1:4200000, pd1:2685, zo1:22, qo1:5100000, po1:2690, zd2:14, qd2:3100000, pd2:2680, zo2:19, qo2:4300000, po2:2695, zd3:16, qd3:2800000, pd3:2675, zo3:15, qo3:3600000, po3:2700, zd4:11, qd4:2100000, pd4:2670, zo4:13, qo4:2900000, po4:2705, zd5:9, qd5:1750000, pd5:2665, zo5:11, qo5:2200000, po5:2710 },
-        { l18:'خساپا', l30:'سایپا', cs:'خودرو و ساخت قطعات', time:'12:29:49', py:1980, pf:1965, pl:1925, pc:1940, pmin:1921, pmax:2039, tvol:615000000, tval:1193100000000, tno:18700, bvol:260000000, pe:-5.1, eps:-380, Buy_CountI:11200, Sell_CountI:6800, Buy_I_Volume:432000000, Sell_I_Volume:548000000, Buy_N_Volume:183000000, Sell_N_Volume:67000000, zd1:0, qd1:0, pd1:0, zo1:64, qo1:16800000, po1:1921, zo2:41, qo2:9200000, po2:1925, zo3:28, qo3:6400000, po3:1930, zo4:21, qo4:4100000, po4:1935, zo5:16, qo5:3300000, po5:1940 },
-        { l18:'شتران', l30:'پالایش نفت تهران', cs:'فرآورده‌های نفتی', time:'12:29:44', py:5420, pf:5480, pl:5580, pc:5545, pmin:5258, pmax:5582, tvol:196000000, tval:1086820000000, tno:11240, bvol:68000000, pe:5.2, eps:1066, Buy_CountI:3240, Sell_CountI:5810, Buy_I_Volume:164000000, Sell_I_Volume:118000000, Buy_N_Volume:32000000, Sell_N_Volume:78000000, zd1:39, qd1:6100000, pd1:5582, zo1:0, qo1:0, po1:0, zd2:22, qd2:3800000, pd2:5575, zd3:18, qd3:2400000, pd3:5570, zd4:14, qd4:1850000, pd4:5565, zd5:10, qd5:1300000, pd5:5560 },
-        { l18:'شبندر', l30:'پالایش نفت بندرعباس', cs:'فرآورده‌های نفتی', time:'12:29:40', py:6340, pf:6390, pl:6490, pc:6455, pmin:6150, pmax:6530, tvol:154000000, tval:994070000000, tno:9420, bvol:52000000, pe:4.9, eps:1317, Buy_CountI:2810, Sell_CountI:4180, Buy_I_Volume:129000000, Sell_I_Volume:101000000, Buy_N_Volume:25000000, Sell_N_Volume:53000000, zd1:14, qd1:1920000, pd1:6485, zo1:9, qo1:1150000, po1:6490, zd2:12, qd2:1450000, pd2:6480, zo2:11, qo2:1300000, po2:6495, zd3:9, qd3:1100000, pd3:6475, zo3:8, qo3:980000, po3:6500, zd4:7, qd4:820000, pd4:6470, zo4:6, qo4:740000, po4:6505, zd5:6, qd5:610000, pd5:6465, zo5:5, qo5:520000, po5:6510 },
-        { l18:'وبملت', l30:'بانک ملت', cs:'بانک‌ها و موسسات اعتباری', time:'12:29:57', py:3180, pf:3200, pl:3275, pc:3250, pmin:3085, pmax:3275, tvol:528000000, tval:1716000000000, tno:15600, bvol:145000000, pe:3.7, eps:878, Buy_CountI:4150, Sell_CountI:8240, Buy_I_Volume:448000000, Sell_I_Volume:312000000, Buy_N_Volume:80000000, Sell_N_Volume:216000000, zd1:54, qd1:14200000, pd1:3275, zo1:0, qo1:0, po1:0, zd2:34, qd2:8100000, pd2:3270, zd3:26, qd3:6200000, pd3:3265, zd4:19, qd4:4100000, pd4:3260, zd5:14, qd5:2900000, pd5:3255 },
-        { l18:'وتجارت', l30:'بانک تجارت', cs:'بانک‌ها و موسسات اعتباری', time:'12:29:52', py:2410, pf:2420, pl:2445, pc:2435, pmin:2338, pmax:2482, tvol:410000000, tval:998350000000, tno:12300, bvol:190000000, pe:4.4, eps:553, Buy_CountI:4920, Sell_CountI:5120, Buy_I_Volume:328000000, Sell_I_Volume:296000000, Buy_N_Volume:82000000, Sell_N_Volume:114000000, zd1:12, qd1:3200000, pd1:2440, zo1:15, qo1:3800000, po1:2445, zd2:10, qd2:2500000, pd2:2435, zo2:13, qo2:2950000, po2:2450, zd3:9, qd3:1900000, pd3:2430, zo3:11, qo3:2400000, po3:2455, zd4:8, qd4:1600000, pd4:2425, zo4:9, qo4:1850000, po4:2460, zd5:7, qd5:1250000, pd5:2420, zo5:8, qo5:1400000, po5:2465 },
-        { l18:'اهرم', l30:'صندوق سرمایه‌گذاری اهرمی کاریزما', cs:'صندوق سرمایه‌گذاری', time:'12:29:59', py:21400, pf:21750, pl:22450, pc:22210, pmin:20116, pmax:22684, tvol:98500000, tval:2187685000000, tno:28400, bvol:1, pe:0, eps:0, Buy_CountI:7420, Sell_CountI:11200, Buy_I_Volume:89000000, Sell_I_Volume:71000000, Buy_N_Volume:9500000, Sell_N_Volume:27500000, zd1:26, qd1:1850000, pd1:22440, zo1:19, qo1:1120000, po1:22450, zd2:22, qd2:1420000, pd2:22430, zo2:16, qo2:940000, po2:22460, zd3:17, qd3:1150000, pd3:22420, zo3:14, qo3:790000, po3:22470, zd4:15, qd4:920000, pd4:22410, zo4:11, qo4:640000, po4:22480, zd5:12, qd5:740000, pd5:22400, zo5:9, qo5:490000, po5:22490 },
-        { l18:'عیار', l30:'صندوق طلای مفید', cs:'صندوق سرمایه‌گذاری', time:'12:29:56', py:26800, pf:26650, pl:26120, pc:26240, pmin:24120, pmax:29480, tvol:61200000, tval:1605888000000, tno:17400, bvol:1, pe:0, eps:0, Buy_CountI:6240, Sell_CountI:5120, Buy_I_Volume:48000000, Sell_I_Volume:54000000, Buy_N_Volume:13200000, Sell_N_Volume:7200000, zd1:18, qd1:620000, pd1:26110, zo1:24, qo1:890000, po1:26120, zd2:14, qd2:480000, pd2:26100, zo2:19, qo2:720000, po2:26130, zd3:12, qd3:390000, pd3:26090, zo3:16, qo3:580000, po3:26140, zd4:11, qd4:310000, pd4:26080, zo4:13, qo4:450000, po4:26150, zd5:9, qd5:240000, pd5:26070, zo5:11, qo5:380000, po5:26160 },
-        { l18:'شپنا', l30:'پالایش نفت اصفهان', cs:'فرآورده‌های نفتی', time:'12:29:47', py:6890, pf:6920, pl:6990, pc:6965, pmin:6684, pmax:7096, tvol:138000000, tval:961170000000, tno:8620, bvol:59000000, pe:5.6, eps:1244, Buy_CountI:2410, Sell_CountI:3220, Buy_I_Volume:112000000, Sell_I_Volume:98000000, Buy_N_Volume:26000000, Sell_N_Volume:40000000, zd1:11, qd1:1240000, pd1:6985, zo1:12, qo1:1380000, po1:6990, zd2:9, qd2:980000, pd2:6980, zo2:10, qo2:1120000, po2:6995, zd3:8, qd3:820000, pd3:6975, zo3:9, qo3:940000, po3:7000, zd4:7, qd4:640000, pd4:6970, zo4:8, qo4:760000, po4:7005, zd5:6, qd5:510000, pd5:6965, zo5:7, qo5:610000, po5:7010 },
-        { l18:'شپدیس', l30:'پتروشیمی پردیس', cs:'محصولات شیمیایی', time:'12:29:38', py:142000, pf:143100, pl:145400, pc:144700, pmin:137740, pmax:146260, tvol:8420000, tval:1218374000000, tno:5120, bvol:2900000, pe:6.1, eps:23721, Buy_CountI:1180, Sell_CountI:2140, Buy_I_Volume:6950000, Sell_I_Volume:5100000, Buy_N_Volume:1470000, Sell_N_Volume:3320000, zd1:9, qd1:140000, pd1:145300, zo1:7, qo1:92000, po1:145400, zd2:8, qd2:110000, pd2:145200, zo2:6, qo2:78000, po2:145500, zd3:6, qd3:85000, pd3:145100, zo3:5, qo3:62000, po3:145600, zd4:5, qd4:62000, pd4:145000, zo4:4, qo4:48000, po4:145700, zd5:4, qd5:49000, pd5:144900, zo5:4, qo5:39000, po5:145800 },
-        { l18:'فارس', l30:'صنایع پتروشیمی خلیج فارس', cs:'محصولات شیمیایی', time:'12:29:50', py:10850, pf:10890, pl:10980, pc:10945, pmin:10525, pmax:11175, tvol:102000000, tval:1116390000000, tno:7910, bvol:65000000, pe:7.8, eps:1403, Buy_CountI:2150, Sell_CountI:2890, Buy_I_Volume:81000000, Sell_I_Volume:74000000, Buy_N_Volume:21000000, Sell_N_Volume:28000000, zd1:10, qd1:890000, pd1:10970, zo1:13, qo1:1140000, po1:10980, zd2:9, qd2:740000, pd2:10960, zo2:11, qo2:910000, po2:10990, zd3:8, qd3:620000, pd3:10950, zo3:9, qo3:740000, po3:11000, zd4:7, qd4:490000, pd4:10940, zo4:8, qo4:610000, po4:11010, zd5:6, qd5:380000, pd5:10930, zo5:6, qo5:480000, po5:11020 },
-        { l18:'کگل', l30:'معدنی و صنعتی گل‌گهر', cs:'کانه‌های فلزی', time:'12:29:45', py:6210, pf:6250, pl:6390, pc:6355, pmin:6024, pmax:6396, tvol:142000000, tval:902410000000, tno:7340, bvol:48000000, pe:6.3, eps:1009, Buy_CountI:1890, Sell_CountI:3680, Buy_I_Volume:119000000, Sell_I_Volume:91000000, Buy_N_Volume:23000000, Sell_N_Volume:51000000, zd1:21, qd1:2950000, pd1:6396, zo1:0, qo1:0, po1:0, zd2:16, qd2:1920000, pd2:6390, zd3:14, qd3:1450000, pd3:6385, zd4:11, qd4:1120000, pd4:6380, zd5:9, qd5:840000, pd5:6375 },
-        { l18:'کچاد', l30:'معدنی و صنعتی چادرملو', cs:'کانه‌های فلزی', time:'12:29:33', py:5480, pf:5490, pl:5540, pc:5520, pmin:5316, pmax:5644, tvol:91500000, tval:505080000000, tno:4980, bvol:54000000, pe:6.5, eps:849, Buy_CountI:1620, Sell_CountI:1980, Buy_I_Volume:74000000, Sell_I_Volume:69000000, Buy_N_Volume:17500000, Sell_N_Volume:22500000, zd1:8, qd1:840000, pd1:5535, zo1:9, qo1:920000, po1:5540, zd2:7, qd2:690000, pd2:5530, zo2:8, qo2:760000, po2:5545, zd3:6, qd3:520000, pd3:5525, zo3:7, qo3:620000, po3:5550, zd4:5, qd4:410000, pd4:5520, zo4:6, qo4:490000, po4:5555, zd5:4, qd5:310000, pd5:5515, zo5:5, qo5:380000, po5:5560 },
-        { l18:'شستا', l30:'سرمایه‌گذاری تامین اجتماعی', cs:'شرکت‌های چند رشته‌ای صنعتی', time:'12:29:55', py:1790, pf:1785, pl:1770, pc:1775, pmin:1737, pmax:1843, tvol:498000000, tval:883950000000, tno:14200, bvol:310000000, pe:8.4, eps:211, Buy_CountI:5840, Sell_CountI:4920, Buy_I_Volume:382000000, Sell_I_Volume:421000000, Buy_N_Volume:116000000, Sell_N_Volume:77000000, zd1:14, qd1:4200000, pd1:1768, zo1:18, qo1:5400000, po1:1770, zd2:12, qd2:3100000, pd2:1766, zo2:15, qo2:4100000, po2:1772, zd3:11, qd3:2600000, pd3:1764, zo3:13, qo3:3400000, po3:1774, zd4:9, qd4:1950000, pd4:1762, zo4:11, qo4:2700000, po4:1776, zd5:8, qd5:1500000, pd5:1760, zo5:9, qo5:2100000, po5:1778 },
-        { l18:'ذوب', l30:'ذوب آهن اصفهان', cs:'فلزات اساسی', time:'12:29:42', py:1410, pf:1395, pl:1368, pc:1376, pmin:1368, pmax:1452, tvol:365000000, tval:502240000000, tno:9840, bvol:185000000, pe:-7.4, eps:-186, Buy_CountI:6240, Sell_CountI:3180, Buy_I_Volume:265000000, Sell_I_Volume:328000000, Buy_N_Volume:100000000, Sell_N_Volume:37000000, zd1:0, qd1:0, pd1:0, zo1:48, qo1:19500000, po1:1368, zo2:32, qo2:11200000, po2:1370, zo3:24, qo3:7400000, po3:1372, zo4:19, qo4:5200000, po4:1374, zo5:15, qo5:3900000, po5:1376 },
-        { l18:'دعبید', l30:'داروسازی دکتر عبیدی', cs:'مواد و محصولات دارویی', time:'12:29:36', py:38400, pf:38700, pl:39450, pc:39220, pmin:37248, pmax:39552, tvol:14200000, tval:556924000000, tno:4820, bvol:4500000, pe:9.2, eps:4263, Buy_CountI:1340, Sell_CountI:2680, Buy_I_Volume:12100000, Sell_I_Volume:8900000, Buy_N_Volume:2100000, Sell_N_Volume:5300000, zd1:14, qd1:390000, pd1:39440, zo1:8, qo1:210000, po1:39450, zd2:11, qd2:280000, pd2:39420, zo2:7, qo2:180000, po2:39460, zd3:9, qd3:220000, pd3:39400, zo3:6, qo3:140000, po3:39470, zd4:7, qd4:170000, pd4:39380, zo4:5, qo4:110000, po4:39480, zd5:6, qd5:130000, pd5:39360, zo5:4, qo5:95000, po5:39490 },
-        { l18:'برکت', l30:'گروه دارویی برکت', cs:'مواد و محصولات دارویی', time:'12:29:29', py:4210, pf:4190, pl:4120, pc:4145, pmin:4084, pmax:4336, tvol:68400000, tval:283518000000, tno:4120, bvol:34000000, pe:11.4, eps:364, Buy_CountI:2940, Sell_CountI:1890, Buy_I_Volume:49000000, Sell_I_Volume:58000000, Buy_N_Volume:19400000, Sell_N_Volume:10400000, zd1:7, qd1:610000, pd1:4115, zo1:14, qo1:1240000, po1:4120, zd2:6, qd2:480000, pd2:4110, zo2:11, qo2:920000, po2:4125, zd3:5, qd3:390000, pd3:4105, zo3:9, qo3:740000, po3:4130, zd4:4, qd4:290000, pd4:4100, zo4:8, qo4:610000, po4:4135, zd5:4, qd5:220000, pd5:4095, zo5:7, qo5:490000, po5:4140 },
-        { l18:'وغدیر', l30:'سرمایه‌گذاری غدیر', cs:'سرمایه‌گذاری‌ها', time:'12:29:41', py:5120, pf:5150, pl:5240, pc:5210, pmin:4967, pmax:5273, tvol:84200000, tval:438682000000, tno:5180, bvol:36000000, pe:5.8, eps:898, Buy_CountI:1620, Sell_CountI:2980, Buy_I_Volume:69000000, Sell_I_Volume:52000000, Buy_N_Volume:15200000, Sell_N_Volume:32200000, zd1:11, qd1:940000, pd1:5235, zo1:9, qo1:760000, po1:5240, zd2:9, qd2:740000, pd2:5230, zo2:8, qo2:610000, po2:5245, zd3:8, qd3:590000, pd3:5225, zo3:7, qo3:490000, po3:5250, zd4:6, qd4:460000, pd4:5220, zo4:6, qo4:380000, po4:5255, zd5:5, qd5:340000, pd5:5215, zo5:5, qo5:290000, po5:5260 },
-        { l18:'رمپنا', l30:'گروه مپنا', cs:'خدمات فنی و مهندسی', time:'12:29:37', py:3920, pf:3940, pl:4010, pc:3985, pmin:3803, pmax:4037, tvol:112000000, tval:446320000000, tno:6420, bvol:41000000, pe:7.1, eps:561, Buy_CountI:2140, Sell_CountI:3410, Buy_I_Volume:91000000, Sell_I_Volume:73000000, Buy_N_Volume:21000000, Sell_N_Volume:39000000, zd1:13, qd1:1420000, pd1:4005, zo1:10, qo1:1080000, po1:4010, zd2:10, qd2:1120000, pd2:4000, zo2:8, qo2:860000, po2:4015, zd3:9, qd3:890000, pd3:3995, zo3:7, qo3:690000, po3:4020, zd4:7, qd4:680000, pd4:3990, zo4:6, qo4:520000, po4:4025, zd5:6, qd5:510000, pd5:3985, zo5:5, qo5:410000, po5:4030 },
-        { l18:'حکشتی', l30:'کشتیرانی جمهوری اسلامی', cs:'حمل و نقل، انبارداری و ارتباطات', time:'12:29:46', py:8940, pf:8910, pl:8760, pc:8810, pmin:8672, pmax:9208, tvol:42600000, tval:375306000000, tno:4690, bvol:21000000, pe:6.9, eps:1277, Buy_CountI:2380, Sell_CountI:1740, Buy_I_Volume:31000000, Sell_I_Volume:36000000, Buy_N_Volume:11600000, Sell_N_Volume:6600000, zd1:6, qd1:390000, pd1:8750, zo1:12, qo1:840000, po1:8760, zd2:5, qd2:310000, pd2:8740, zo2:10, qo2:690000, po2:8770, zd3:4, qd3:250000, pd3:8730, zo3:8, qo3:540000, po3:8780, zd4:4, qd4:190000, pd4:8720, zo4:7, qo4:420000, po4:8790, zd5:3, qd5:140000, pd5:8710, zo5:6, qo5:310000, po5:8800 }
-      ];
+      // Expanded 86-symbol realistic Demo Dataset across 12 sectors (generated deterministically)
+      const DEMO_RAW_SYMBOLS = (() => {
+        const makeSym = (l18, l30, cs, py, plp, tvalB, pe, bp, qType, bvolRatio, extra = {}) => {
+          const pl = Math.round(py * (1 + plp / 100));
+          const pcp = plp * 0.78;
+          const pc = Math.round(py * (1 + pcp / 100));
+          const pf = Math.round(py * (1 + (plp * 0.35) / 100));
+          const pmin = Math.round(py * 0.97);
+          const pmax = Math.round(py * 1.03);
+          const tval = Math.round(tvalB * 1e10); // billion toman -> rial
+          const tvol = Math.max(10000, Math.round(tval / Math.max(1, pc)));
+          const bvol = cs === 'صندوق سرمایه‌گذاری' ? 1 : Math.max(1000, Math.round(tvol / Math.max(0.2, bvolRatio)));
+          const isBuyQ = qType === 'B';
+          const isSellQ = qType === 'S';
+          const buyCountI = Math.max(120, Math.round(tvalB * 48));
+          const sellCountI = Math.max(120, Math.round(buyCountI * Math.max(0.45, Math.min(2.2, bp))));
+          const buyIVol = Math.round(tvol * (plp >= 0 ? 0.80 : 0.66));
+          const sellIVol = Math.round(tvol * (plp >= 0 ? 0.62 : 0.84));
+          const buyNVol = Math.max(0, tvol - buyIVol);
+          const sellNVol = Math.max(0, tvol - sellIVol);
+          const qd1 = isSellQ ? 0 : Math.round(tvol * (isBuyQ ? 0.12 : 0.03));
+          const qo1 = isBuyQ ? 0 : Math.round(tvol * (isSellQ ? 0.14 : 0.025));
+          const pd1 = isBuyQ ? pmax : Math.max(pmin, pl - 10);
+          const po1 = isSellQ ? pmin : Math.min(pmax, pl + 10);
+          return Object.assign({
+            l18, l30, cs, time:'12:29:54',
+            py, pf, pl, pc, pmin, pmax, tvol, tval, tno: Math.max(500, Math.round(tvalB * 85)), bvol,
+            pe, eps: pe > 0 ? Math.round(pc / pe) : -Math.round(pc * 0.05),
+            Buy_CountI: buyCountI, Sell_CountI: sellCountI, Buy_CountN: 12, Sell_CountN: 15,
+            Buy_I_Volume: buyIVol, Sell_I_Volume: sellIVol, Buy_N_Volume: buyNVol, Sell_N_Volume: sellNVol,
+            zd1: qd1 > 0 ? Math.max(12, Math.round(tvalB * 0.5)) : 0, qd1, pd1,
+            zo1: qo1 > 0 ? Math.max(12, Math.round(tvalB * 0.45)) : 0, qo1, po1,
+            zd2: qd1 > 0 ? 15 : 0, qd2: qd1 > 0 ? Math.round(qd1 * 0.6) : 0, pd2: Math.max(pmin, pd1 - 5),
+            zo2: qo1 > 0 ? 14 : 0, qo2: qo1 > 0 ? Math.round(qo1 * 0.6) : 0, po2: Math.min(pmax, po1 + 5),
+            zd3: qd1 > 0 ? 11 : 0, qd3: qd1 > 0 ? Math.round(qd1 * 0.4) : 0, pd3: Math.max(pmin, pd1 - 10),
+            zo3: qo1 > 0 ? 10 : 0, qo3: qo1 > 0 ? Math.round(qo1 * 0.4) : 0, po3: Math.min(pmax, po1 + 10),
+            zd4: 0, qd4: 0, pd4: 0, zo4: 0, qo4: 0, po4: 0, zd5: 0, qd5: 0, pd5: 0, zo5: 0, qo5: 0, po5: 0
+          }, extra);
+        };
+
+        return [
+          // فلزات اساسی (10)
+          makeSym('فملی','ملی صنایع مس ایران','فلزات اساسی',7850,2.93,265,7.4,2.18,'',3.2),
+          makeSym('فولاد','فولاد مبارکه اصفهان','فلزات اساسی',4120,2.91,235,6.8,2.19,'B',4.1),
+          makeSym('فخوز','فولاد خوزستان','فلزات اساسی',3840,1.65,118,7.1,1.54,'',2.3),
+          makeSym('ذوب','ذوب آهن اصفهان','فلزات اساسی',1410,-2.98,96,-7.4,0.62,'S',1.9),
+          makeSym('کاوه','فولاد کاوه جنوب کیش','فلزات اساسی',9200,2.12,84,6.4,1.76,'',2.4),
+          makeSym('ارفع','آهن و فولاد ارفع','فلزات اساسی',14600,1.25,62,7.9,1.38,'',1.8),
+          makeSym('فاسمین','کالسیمین','فلزات اساسی',6150,2.88,71,5.9,1.94,'B',2.7),
+          makeSym('هرمز','فولاد هرمزگان جنوب','فلزات اساسی',4980,0.45,54,6.2,1.12,'',1.4),
+          makeSym('فروی','فرآوری مواد معدنی','فلزات اساسی',5240,-1.35,43,8.3,0.82,'',1.2),
+          makeSym('فباهنر','مس شهید باهنر','فلزات اساسی',7410,1.88,39,7.6,1.49,'',1.6),
+          // بانکی (8)
+          makeSym('وبملت','بانک ملت','بانک‌ها و موسسات اعتباری',3180,2.99,198,3.7,2.85,'B',3.6),
+          makeSym('وتجارت','بانک تجارت','بانک‌ها و موسسات اعتباری',2410,1.45,142,4.4,1.42,'',2.1),
+          makeSym('وبصادر','بانک صادرات ایران','بانک‌ها و موسسات اعتباری',1890,2.95,126,5.1,2.04,'B',2.9),
+          makeSym('وپاسار','بانک پاسارگاد','بانک‌ها و موسسات اعتباری',4620,1.12,92,4.8,1.35,'',1.7),
+          makeSym('ونوین','بانک اقتصاد نوین','بانک‌ها و موسسات اعتباری',2750,-0.85,54,4.2,0.88,'',1.1),
+          makeSym('وسینا','بانک سینا','بانک‌ها و موسسات اعتباری',3940,0.62,48,5.3,1.16,'',1.3),
+          makeSym('وکار','بانک کارآفرین','بانک‌ها و موسسات اعتباری',3420,-1.62,36,6.1,0.78,'',0.9),
+          makeSym('وپست','پست بانک ایران','بانک‌ها و موسسات اعتباری',5120,2.40,42,5.6,1.65,'',2.2),
+          // شیمیایی / پتروشیمی (11)
+          makeSym('فارس','صنایع پتروشیمی خلیج فارس','محصولات شیمیایی',10850,1.20,185,7.8,1.42,'',1.6),
+          makeSym('شپدیس','پتروشیمی پردیس','محصولات شیمیایی',142000,2.39,144,6.1,1.88,'',2.9),
+          makeSym('نوری','پتروشیمی نوری','محصولات شیمیایی',165000,2.96,128,5.4,2.31,'B',3.4),
+          makeSym('زاگرس','پتروشیمی زاگرس','محصولات شیمیایی',88400,-1.18,79,8.2,0.84,'',1.3),
+          makeSym('پارسان','نفت و گاز پارسیان','محصولات شیمیایی',9450,1.74,98,6.7,1.52,'',2.1),
+          makeSym('جم','پتروشیمی جم','محصولات شیمیایی',18600,0.92,72,7.3,1.28,'',1.4),
+          makeSym('شغدیر','پتروشیمی غدیر','محصولات شیمیایی',7420,2.85,64,5.8,1.95,'',2.6),
+          makeSym('آریا','پلیمر آریا ساسول','محصولات شیمیایی',92400,2.10,86,6.2,1.74,'',2.3),
+          makeSym('پتایر','پتروشیمی ایلام','محصولات شیمیایی',5640,-2.15,41,-9.2,0.71,'',1.5),
+          makeSym('بوعلی','پتروشیمی بوعلی سینا','محصولات شیمیایی',54200,1.54,68,5.9,1.62,'',1.8),
+          makeSym('شخارک','پتروشیمی خارک','محصولات شیمیایی',42600,-0.45,38,7.5,0.96,'',1.1),
+          // پالایشی (7)
+          makeSym('شتران','پالایش نفت تهران','فرآورده‌های نفتی',5420,2.95,168,5.2,2.14,'B',2.8),
+          makeSym('شبندر','پالایش نفت بندرعباس','فرآورده‌های نفتی',6340,2.37,138,4.9,1.76,'',2.9),
+          makeSym('شپنا','پالایش نفت اصفهان','فرآورده‌های نفتی',6890,1.45,146,5.6,1.48,'',2.3),
+          makeSym('شاوان','پالایش نفت لاوان','فرآورده‌های نفتی',48200,2.88,74,5.1,2.02,'B',2.5),
+          makeSym('شبریز','پالایش نفت تبریز','فرآورده‌های نفتی',19400,1.92,82,5.4,1.61,'',2.2),
+          makeSym('ونفت','سرمایه‌گذاری صنعت نفت','فرآورده‌های نفتی',4210,-1.40,48,8.1,0.82,'',1.3),
+          makeSym('شسپا','نفت سپاهان','فرآورده‌های نفتی',6480,0.85,54,6.3,1.24,'',1.5),
+          // صندوق‌های سرمایه‌گذاری (16)
+          makeSym('اهرم','صندوق سرمایه‌گذاری اهرمی کاریزما','صندوق سرمایه‌گذاری',21400,4.91,285,0,1.89,'',1.0,{bubble:1.85}),
+          makeSym('شتاب','صندوق اهرمی شتاب آگاه','صندوق سرمایه‌گذاری',18200,5.40,164,0,2.12,'B',1.0,{bubble:2.15}),
+          makeSym('موج','صندوق اهرمی موج فیروزه','صندوق سرمایه‌گذاری',19500,5.15,138,0,1.96,'',1.0,{bubble:1.25}),
+          makeSym('جهش','صندوق اهرمی جهش فارابی','صندوق سرمایه‌گذاری',14800,4.65,112,0,1.74,'',1.0,{bubble:-0.65}),
+          makeSym('توان','صندوق اهرمی توان مفید','صندوق سرمایه‌گذاری',24100,4.10,126,0,1.62,'',1.0,{bubble:0.95}),
+          makeSym('نارنج','صندوق اهرمی نارنج','صندوق سرمایه‌گذاری',16300,3.85,94,0,1.51,'',1.0,{bubble:-1.10}),
+          makeSym('عیار','صندوق طلای مفید','صندوق سرمایه‌گذاری',26800,-2.54,196,0,0.73,'',1.0,{bubble:-0.92}),
+          makeSym('کهربا','صندوق طلای کهربا','صندوق سرمایه‌گذاری',31200,-2.12,142,0,0.78,'',1.0,{bubble:-1.40}),
+          makeSym('لوتوس','صندوق طلای لوتوس پارسیان','صندوق سرمایه‌گذاری',28900,-1.88,118,0,0.82,'',1.0,{bubble:-0.55}),
+          makeSym('گوهر','صندوق طلای گوهر کیان','صندوق سرمایه‌گذاری',25400,-2.35,96,0,0.75,'',1.0,{bubble:-1.05}),
+          makeSym('جواهر','صندوق طلای جواهر','صندوق سرمایه‌گذاری',22100,-1.65,78,0,0.86,'',1.0,{bubble:0.45}),
+          makeSym('یاقوت','صندوق درآمد ثابت یاقوت','صندوق سرمایه‌گذاری',12400,0.12,154,0,1.08,'',1.0,{bubble:0.08}),
+          makeSym('کمند','صندوق درآمد ثابت کمند','صندوق سرمایه‌گذاری',10950,0.10,132,0,1.05,'',1.0,{bubble:0.05}),
+          makeSym('کیان','صندوق درآمد ثابت کیان','صندوق سرمایه‌گذاری',14200,0.14,116,0,1.11,'',1.0,{bubble:-0.04}),
+          makeSym('آسام','صندوق سهامی آسام','صندوق سرمایه‌گذاری',17600,2.40,68,0,1.44,'',1.0,{bubble:-0.82}),
+          makeSym('فیروزا','صندوق درآمد ثابت فیروزا','صندوق سرمایه‌گذاری',99000,0.13,108,0,1.12,'',1.0,{bubble:0.02}),
+          // خودرو (7)
+          makeSym('خودرو','ایران خودرو','خودرو و ساخت قطعات',2640,1.89,212,-4.2,1.48,'',3.5),
+          makeSym('خساپا','سایپا','خودرو و ساخت قطعات',1980,-2.78,136,-5.1,0.68,'S',2.4),
+          makeSym('خپارس','پارس خودرو','خودرو و ساخت قطعات',2210,-1.95,78,-6.3,0.74,'',1.7),
+          makeSym('خگستر','گسترش سرمایه ایران خودرو','خودرو و ساخت قطعات',3410,1.15,64,9.8,1.26,'',1.8),
+          makeSym('خزامیا','زامیاد','خودرو و ساخت قطعات',2890,2.85,72,7.2,1.86,'B',2.6),
+          makeSym('خدیزل','بهمن دیزل','خودرو و ساخت قطعات',18400,2.40,58,6.5,1.64,'',2.1),
+          makeSym('ختور','رادیاتور ایران','خودرو و ساخت قطعات',6120,-0.92,34,11.4,0.88,'',1.2),
+          // کانه‌های فلزی (7)
+          makeSym('کگل','معدنی و صنعتی گل‌گهر','کانه‌های فلزی',6210,2.90,116,6.3,2.08,'B',2.9),
+          makeSym('کچاد','معدنی و صنعتی چادرملو','کانه‌های فلزی',5480,1.48,92,6.5,1.46,'',1.7),
+          makeSym('کگهر','سنگ آهن گهرزمین','کانه‌های فلزی',12800,2.25,74,5.9,1.72,'',2.3),
+          makeSym('کنور','توسعه معدنی و صنعتی صبانور','کانه‌های فلزی',8920,-1.10,48,7.4,0.86,'',1.2),
+          makeSym('ومعادن','سرمایه‌گذاری توسعه معادن','کانه‌های فلزی',4120,2.86,88,5.7,1.94,'',2.4),
+          makeSym('کطبس','زغال سنگ نگین طبس','کانه‌های فلزی',16400,-2.45,36,8.8,0.69,'S',1.4),
+          makeSym('کدما','معدنی دماوند','کانه‌های فلزی',7350,0.95,42,6.9,1.28,'',1.5),
+          // چندرشته‌ای (6)
+          makeSym('شستا','سرمایه‌گذاری تامین اجتماعی','شرکت‌های چند رشته‌ای صنعتی',1790,-1.12,118,8.4,0.84,'',1.6),
+          makeSym('وغدیر','سرمایه‌گذاری غدیر','شرکت‌های چند رشته‌ای صنعتی',5120,2.34,94,5.8,1.78,'',2.3),
+          makeSym('وبانک','گروه توسعه ملی','شرکت‌های چند رشته‌ای صنعتی',4680,1.92,76,6.1,1.56,'',1.9),
+          makeSym('وصندوق','سرمایه‌گذاری بازنشستگی','شرکت‌های چند رشته‌ای صنعتی',3210,1.18,62,6.9,1.34,'',1.5),
+          makeSym('وتوکا','سرمایه‌گذاری توکا فولاد','شرکت‌های چند رشته‌ای صنعتی',6540,0.55,44,7.5,1.16,'',1.3),
+          makeSym('وامید','گروه مدیریت امید','شرکت‌های چند رشته‌ای صنعتی',7840,2.92,82,5.6,2.04,'B',2.5),
+          // دارویی (7)
+          makeSym('دعبید','داروسازی دکتر عبیدی','مواد و محصولات دارویی',38400,2.73,82,9.2,1.92,'',3.1),
+          makeSym('برکت','گروه دارویی برکت','مواد و محصولات دارویی',4210,-2.14,56,11.4,0.72,'',2.0),
+          makeSym('دارو','پخش رازی','مواد و محصولات دارویی',12600,1.45,44,8.6,1.38,'',1.6),
+          makeSym('دلقما','داروسازی لقمان','مواد و محصولات دارویی',9420,2.60,48,7.8,1.81,'',2.4),
+          makeSym('دسبحا','داروسازی سبحان','مواد و محصولات دارویی',14200,0.75,38,9.5,1.22,'',1.3),
+          makeSym('دفارا','داروسازی فارابی','مواد و محصولات دارویی',11800,-1.30,34,10.2,0.84,'',1.1),
+          makeSym('دکوثر','داروسازی کوثر','مواد و محصولات دارویی',15600,1.88,41,8.1,1.52,'',1.7),
+          // سیمان (6)
+          makeSym('سفارس','سیمان فارس و خوزستان','سیمان، آهک و گچ',3120,2.45,64,7.2,1.68,'',2.2),
+          makeSym('ستران','سیمان تهران','سیمان، آهک و گچ',6840,1.62,58,6.8,1.44,'',1.8),
+          makeSym('سیتا','سرمایه‌گذاری سیمان تامین','سیمان، آهک و گچ',5240,2.88,72,6.4,1.92,'B',2.6),
+          makeSym('سکرد','سیمان کردستان','سیمان، آهک و گچ',9820,-0.85,36,8.1,0.92,'',1.2),
+          makeSym('سغرب','سیمان غرب','سیمان، آهک و گچ',7410,1.15,32,7.6,1.26,'',1.4),
+          makeSym('سشرق','سیمان شرق','سیمان، آهک و گچ',4920,-1.72,29,8.9,0.78,'',1.1),
+          // مخابرات و آی‌تی (5)
+          makeSym('همراه','همراه اول','مخابرات و فناوری اطلاعات',11400,1.55,78,6.6,1.48,'',1.7),
+          makeSym('اخابر','مخابرات ایران','مخابرات و فناوری اطلاعات',2940,-1.18,54,14.2,0.84,'',1.3),
+          makeSym('های‌وب','داده‌گستر عصر نوین','مخابرات و فناوری اطلاعات',8210,2.64,46,9.1,1.76,'',2.4),
+          makeSym('آپ','آسان پرداخت پرشین','مخابرات و فناوری اطلاعات',14600,0.92,42,8.4,1.24,'',1.5),
+          makeSym('تپسی','تپسی','مخابرات و فناوری اطلاعات',5420,-2.35,38,18.5,0.72,'',1.8),
+          // بیمه و غذایی (6)
+          makeSym('بپاس','بیمه پاسارگاد','بیمه و غذایی',9620,1.82,48,6.2,1.52,'',1.9),
+          makeSym('البرز','بیمه البرز','بیمه و غذایی',4120,0.65,36,7.4,1.18,'',1.4),
+          makeSym('سامان','بیمه سامان','بیمه و غذایی',6340,-0.95,32,7.9,0.89,'',1.2),
+          makeSym('غکورش','صنعت غذایی کورش','بیمه و غذایی',12800,2.24,52,8.1,1.68,'',2.1),
+          makeSym('غپینو','پارس مینو','بیمه و غذایی',9140,1.35,38,8.7,1.36,'',1.6),
+          makeSym('بهپاک','صنعتی بهپاک','بیمه و غذایی',11200,-1.42,31,9.3,0.82,'',1.3)
+        ];
+      })();
 
       // App State
       const state = {
@@ -2157,7 +4108,22 @@
         lastError: '',
         selectedSymbolId: null,
         lastRequestAt: 0,
-        autoTimer: null
+        autoTimer: null,
+        hmCat: 'all',
+        hmSize: 'tval',
+        hmColor: 'plp',
+        hmValue: 'plp',
+        hmSector: 'all',
+        hmScope: 'auto', // 'auto' | 'top' | 'all'
+        hmDamp: true, // Soft area damping Math.pow(val, 0.65) for balanced readable tiles
+        hmPreset: 'tval',
+        detailChartMode: 'candle',
+        detailChartRange: 66,
+        detailCandles: null,
+        detailCandlesSymbol: null,
+        hmValue2: 'none',
+        hmBlacklist: new Set(store.getJson(STORAGE_KEYS.hmBlacklist, [])),
+        navFetching: false
       };
 
       // DOM refs
@@ -2179,6 +4145,51 @@
       }
 
       // Normalize BrsApi or Demo symbol record with flexible key mapping
+      function classifyFundType(l18, l30, cs, isFund) {
+        if (!isFund) return null;
+        const hay = `${l18} ${l30} ${cs}`.replace(/\s+/g, ' ');
+        const levKeys = ['اهرمی', 'اهرم', 'شتاب', 'موج', 'جهش', 'توان', 'نارنج', 'بیدار', 'دوایکس', 'پیشران', 'مضاعف'];
+        if (levKeys.some(k => hay.includes(k))) return 'leveraged';
+        const goldKeys = ['طلا', 'عیار', 'کهربا', 'لوتوس', 'گوهر', 'گنج', 'زرفام', 'آلتون', 'جواهر', 'مثقال', 'زرین', 'ناب', 'نفیس', 'سکه', 'لیان'];
+        if (goldKeys.some(k => hay.includes(k))) return 'gold';
+        const fixedKeys = ['ثابت', 'درآمد ثابت', 'کمند', 'یاقوت', 'افران', 'کارا', 'فیروزا', 'پاسارگاد', 'آوند', 'اعتماد', 'کیان', 'پارند'];
+        if (fixedKeys.some(k => hay.includes(k))) return 'fixed';
+        return 'other_fund';
+      }
+
+      function fmtImbalanceShort(rialVal) {
+        if (!Number.isFinite(rialVal)) return '—';
+        const val = rialVal / moneyDivisor();
+        const abs = Math.abs(val);
+        const sign = val > 0 ? '+' : (val < 0 ? '-' : '');
+        const u = unitSuffixShort();
+        if (abs >= 1e12) return `${sign}${(abs / 1e12).toFixed(2)}T ${u}`;
+        if (abs >= 1e9) return `${sign}${abs >= 1e11 ? Math.round(abs / 1e9) : (abs / 1e9).toFixed(1)}B ${u}`;
+        if (abs >= 1e6) return `${sign}${Math.round(abs / 1e6)}M ${u}`;
+        return `${sign}${fmtInt(abs)} ${u}`;
+      }
+
+      function getCachedAnnualLowDist(sym) {
+        if (!sym) return null;
+        const tr = state.techResults && state.techResults[sym.l18];
+        if (tr && Number.isFinite(tr.distFromYearLow)) return tr.distFromYearLow;
+        const today = new Date().toISOString().slice(0, 10);
+        const cache = store.getJson(STORAGE_KEYS.detailHistCache, null);
+        if (cache && cache.date === today && cache.items && Array.isArray(cache.items[sym.l18])) {
+          const arr = cache.items[sym.l18];
+          const slice = arr.length > 242 ? arr.slice(-242) : arr;
+          let lo = Infinity;
+          for (const c of slice) {
+            if (c && c.low > 0 && c.low < lo) lo = c.low;
+          }
+          const cur = sym.pl || sym.pc || (arr[arr.length - 1] && arr[arr.length - 1].close) || 0;
+          if (Number.isFinite(lo) && lo > 0 && cur > 0) {
+            return ((cur - lo) / lo) * 100;
+          }
+        }
+        return null;
+      }
+
       function normalizeSymbol(raw) {
         const l18 = String(raw.l18 ?? raw.symbol ?? raw.ticker ?? '').trim();
         if (!l18) return null;
@@ -2258,19 +4269,65 @@
         const realBuyShare = totalBuyVol > 0 ? (buyIVol / totalBuyVol) * 100 : 0;
         const realSellShare = totalSellVol > 0 ? (sellIVol / totalSellVol) * 100 : 0;
 
+        const lowDay = toNum(raw.pmin_day ?? raw.low ?? raw.pl_min ?? Math.min(pl || pc, pf || pc, pc || pl));
+        const highDay = toNum(raw.pmax_day ?? raw.high ?? raw.pl_max ?? Math.max(pl || pc, pf || pc, pc || pl));
+        const pfp = py > 0 && pf > 0 ? ((pf - py) / py) * 100 : 0;
+        const pminp = py > 0 && lowDay > 0 ? ((lowDay - py) / py) * 100 : 0;
+        const pmaxp = py > 0 && highDay > 0 ? ((highDay - py) / py) * 100 : 0;
+        const rangeDiffPct = pc > 0 ? ((pl - pc) / pc) * 100 : 0;
+        const distToMaxPct = pmax > 0 ? ((pmax - pl) / pmax) * 100 : null;
+
+        const zShares = toNum(raw.z ?? raw.total_shares ?? raw.shares ?? 0);
+        const floatPctRaw = toNum(raw.k ?? raw.float_percent ?? raw.floating ?? 0);
+        const floatShares = floatPctRaw > 0 && floatPctRaw <= 100 && zShares > 0 ? (zShares * floatPctRaw / 100) : (floatPctRaw > 100 ? floatPctRaw : 0);
+        const volToTotalPct = zShares > 0 ? (tvol / zShares) * 100 : null;
+        const volToFloatPct = floatShares > 0 ? (tvol / floatShares) * 100 : null;
+
+        const buyCountN = toNum(raw.Buy_CountN ?? raw.buy_count_n ?? raw.legal_buy_count);
+        const sellCountN = toNum(raw.Sell_CountN ?? raw.sell_count_n ?? raw.legal_sell_count);
+        const peGroup = raw.pe_sector !== undefined && raw.pe_sector !== '' && raw.pe_sector !== null
+          ? toNum(raw.pe_sector, null)
+          : (raw.group_pe !== undefined && raw.group_pe !== '' && raw.group_pe !== null ? toNum(raw.group_pe, null) : null);
+        const fundBubblePct = raw.bubble !== undefined && raw.bubble !== '' && raw.bubble !== null
+          ? toNum(raw.bubble, null)
+          : (raw.nav_diff !== undefined && raw.nav_diff !== '' && raw.nav_diff !== null ? toNum(raw.nav_diff, null) : null);
+
+        const bidVal1 = bids[0].qd * bids[0].pd;
+        const askVal1 = asks[0].qo * asks[0].po;
+        const bidPerCap1 = bids[0].zd > 0 ? bidVal1 / bids[0].zd : 0;
+        const askPerCap1 = asks[0].zo > 0 ? askVal1 / asks[0].zo : 0;
+        const orderImbalanceRial = bidVal1 - askVal1;
+        let bidVal5 = 0, askVal5 = 0, hasMultiLevelBook = false;
+        for (let i = 0; i < 5; i++) {
+          bidVal5 += (bids[i].qd || 0) * (bids[i].pd || 0);
+          askVal5 += (asks[i].qo || 0) * (asks[i].po || 0);
+          if (i > 0 && ((bids[i].qd || 0) > 0 || (asks[i].qo || 0) > 0)) hasMultiLevelBook = true;
+        }
+        const orderImbalance5Rial = bidVal5 - askVal5;
+        const orderImbalanceBestRial = hasMultiLevelBook ? orderImbalance5Rial : orderImbalanceRial;
+
+        const marketCap = toNum(raw.mv ?? raw.market_cap ?? (zShares > 0 && pc > 0 ? zShares * pc : tval * 40));
+        const isFund = cs.includes('صندوق') || l30.includes('صندوق');
+        const fundType = classifyFundType(l18, l30, cs, isFund);
+
         return {
           l18, l30, cs, time,
           py, pc, pl, pf, pmin, pmax,
-          plp, pcp,
+          lowDay, highDay, pfp, pminp, pmaxp,
+          plp, pcp, rangeDiffPct, distToMaxPct,
           tvol, tval, tno, bvol, volToBase,
-          pe, eps,
-          buyCountI, sellCountI,
+          zShares, floatShares, volToTotalPct, volToFloatPct,
+          pe, eps, peGroup, fundBubblePct,
+          buyCountI, sellCountI, buyCountN, sellCountN,
           buyIVol, sellIVol, buyNVol, sellNVol,
           buyPerCapitaRial, sellPerCapitaRial,
           buyPower, netRealFlowRial, smartMoney,
           isBuyQueue, isSellQueue,
           bids, asks,
-          realBuyShare, realSellShare
+          bidVal1, askVal1, bidPerCap1, askPerCap1, orderImbalanceRial,
+          realBuyShare, realSellShare,
+          orderImbalance5Rial, hasMultiLevelBook, orderImbalanceBestRial,
+          marketCap, isFund, fundType
         };
       }
 
@@ -2734,6 +4791,11 @@
             case 'buy_queue': return s.isBuyQueue;
             case 'sell_queue': return s.isSellQueue;
             case 'high_vol': return s.volToBase >= 2;
+            case 'range_pos': return s.rangeDiffPct > 0.25;
+            case 'near_queue': return !s.isSellQueue && (s.isBuyQueue || (s.distToMaxPct !== null && s.distToMaxPct >= 0 && s.distToMaxPct <= 1.5));
+            case 'vol_float': return (s.volToFloatPct !== null ? s.volToFloatPct >= 1.5 : s.volToBase >= 1.8);
+            case 'top_demand': return s.orderImbalanceRial > 0;
+            case 'low_pe': return s.pe !== null && s.pe > 0 && s.pe < (s.peGroup && s.peGroup > 0 ? s.peGroup : 8);
             case 'top_gainers': return s.plp > 0;
             case 'top_losers': return s.plp < 0;
             default: return true;
@@ -3055,10 +5117,940 @@
         renderWatchlist();
         renderSectors();
         renderTechnicalTab();
+        if (state.symbols.length) {
+          recordIntradayPoint(computeMarketPulse(state.symbols));
+        }
+        if (activeSheetId === 'pulseSheet') renderPulseSheet();
+        if (activeSheetId === 'heatmapSheet') renderHeatmapSheet();
         if (state.selectedSymbolId) {
           const found = state.symbols.find(s => s.l18 === state.selectedSymbolId);
           if (found) renderDetailSheet(found);
         }
+      }
+
+
+      // === MARKET PULSE METRICS, INTRADAY SPARKLINES & HEAT MAP ===
+      function computeMarketPulse(symbols) {
+        let totalChorb = 0, queueChorb = 0, flowChorb = 0;
+        let posCount = 0, negCount = 0, neuCount = 0;
+        let buyQCount = 0, sellQCount = 0;
+        let totalTval = 0, totalNetReal = 0, approxSmartMoney = 0;
+        let rangeWeightedSum = 0, rangeWeightSum = 0;
+        let excitementSum = 0;
+        let realBuyVal = 0, realSellVal = 0, realBuyCnt = 0, realSellCnt = 0;
+        let legalBuyVal = 0, legalSellVal = 0, legalBuyCnt = 0, legalSellCnt = 0;
+        const bins = { b1:0, b2:0, b3:0, b4:0, b5:0, b6:0, b7:0, sq:0, bq:0 };
+
+        for (const s of symbols) {
+          const chorb = (s.bidVal1 || 0) - (s.askVal1 || 0);
+          totalChorb += chorb;
+          if (s.isBuyQueue || s.isSellQueue) queueChorb += chorb;
+          else flowChorb += chorb;
+
+          if (s.isBuyQueue) { buyQCount++; bins.bq++; }
+          else if (s.isSellQueue) { sellQCount++; bins.sq++; }
+
+          if (s.plp > 0.05) posCount++;
+          else if (s.plp < -0.05) negCount++;
+          else neuCount++;
+
+          if (s.plp <= -5) bins.b1++;
+          else if (s.plp <= -2.5) bins.b2++;
+          else if (s.plp <= -1) bins.b3++;
+          else if (s.plp < 1) bins.b4++;
+          else if (s.plp < 2.5) bins.b5++;
+          else if (s.plp < 5) bins.b6++;
+          else bins.b7++;
+
+          totalTval += s.tval || 0;
+          totalNetReal += s.netRealFlowRial || 0;
+
+          // Approximate large-ticket ("smart/big money") flow without tick-by-tick trades
+          const avgP = s.tvol > 0 && s.tval > 0 ? s.tval / s.tvol : (s.pc || s.pl || 0);
+          const thresholdRial = state.unit === 'toman' ? 500e6 : 500e6; // 50M Toman / 500M Rial ticket proxy
+          if (s.buyPerCapitaRial >= thresholdRial && s.buyPower >= 1.35) approxSmartMoney += Math.max(0, s.netRealFlowRial);
+          else if (s.sellPerCapitaRial >= thresholdRial && s.buyPower > 0 && s.buyPower <= 0.75) approxSmartMoney += Math.min(0, s.netRealFlowRial);
+
+          const span = (s.pmax || 0) - (s.pmin || 0);
+          if (span > 0) {
+            const w = Math.max(1, s.tval || 1);
+            const posPct = Math.min(100, Math.max(0, ((s.pl - s.pmin) / span) * 100));
+            rangeWeightedSum += posPct * w;
+            rangeWeightSum += w;
+          }
+          excitementSum += Math.min(100, Math.abs(s.rangeDiffPct || 0) * 18 + (s.isBuyQueue || s.isSellQueue ? 35 : 0));
+
+          realBuyVal += (s.buyIVol || 0) * avgP;
+          realSellVal += (s.sellIVol || 0) * avgP;
+          realBuyCnt += s.buyCountI || 0;
+          realSellCnt += s.sellCountI || 0;
+
+          legalBuyVal += (s.buyNVol || 0) * avgP;
+          legalSellVal += (s.sellNVol || 0) * avgP;
+          legalBuyCnt += s.buyCountN || 0;
+          legalSellCnt += s.sellCountN || 0;
+        }
+
+        const n = Math.max(1, symbols.length);
+        const moodPct = rangeWeightSum > 0 ? rangeWeightedSum / rangeWeightSum : 50;
+        const excitementPct = Math.min(100, Math.max(0, excitementSum / n));
+        const realBuyPC = realBuyCnt > 0 ? realBuyVal / realBuyCnt : 0;
+        const realSellPC = realSellCnt > 0 ? realSellVal / realSellCnt : 0;
+        const realPower = realSellPC > 0 ? realBuyPC / realSellPC : (realBuyPC > 0 ? 9.99 : 0);
+        const legalBuyPC = legalBuyCnt > 0 ? legalBuyVal / legalBuyCnt : 0;
+        const legalSellPC = legalSellCnt > 0 ? legalSellVal / legalSellCnt : 0;
+        const legalPower = legalSellPC > 0 ? legalBuyPC / legalSellPC : (legalBuyPC > 0 ? 9.99 : 0);
+
+        return {
+          totalChorb, queueChorb, flowChorb,
+          posCount, negCount, neuCount, diffPosNeg: posCount - negCount,
+          buyQCount, sellQCount,
+          totalTval, totalNetReal, approxSmartMoney,
+          moodPct, excitementPct,
+          realBuyPC, realSellPC, realPower,
+          legalBuyPC, legalSellPC, legalPower,
+          bins, count: symbols.length
+        };
+      }
+
+      function recordIntradayPoint(metrics) {
+        if (!metrics || !metrics.count) return;
+        const today = new Date().toISOString().slice(0, 10);
+        const saved = store.getJson(STORAGE_KEYS.intradaySpark, { date: today, pts: [] });
+        const pts = (saved && saved.date === today && Array.isArray(saved.pts)) ? saved.pts : [];
+        const now = Date.now();
+        const last = pts[pts.length - 1];
+        if (!last || (now - last.t) >= 20000) {
+          pts.push({
+            t: now,
+            ch: Math.round(metrics.totalChorb),
+            fl: Math.round(metrics.totalNetReal),
+            tv: Math.round(metrics.totalTval),
+            md: Number(metrics.moodPct.toFixed(1))
+          });
+          if (pts.length > 60) pts.splice(0, pts.length - 60);
+          store.setJson(STORAGE_KEYS.intradaySpark, { date: today, pts });
+        }
+      }
+
+      function buildSparkSvg(values, color) {
+        if (!Array.isArray(values) || values.length < 2) {
+          return `<svg class="spark-svg" viewBox="0 0 58 20"><line x1="2" y1="10" x2="56" y2="10" stroke="${color}" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.45"/></svg>`;
+        }
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const span = Math.max(1e-6, max - min);
+        const pts = values.map((v, i) => {
+          const x = 2 + (i / (values.length - 1)) * 54;
+          const y = 17 - ((v - min) / span) * 14;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        return `<svg class="spark-svg" viewBox="0 0 58 20"><polyline fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+      }
+
+      function renderPulseSheet() {
+        const m = computeMarketPulse(state.symbols);
+        const div = moneyDivisor();
+        const uShort = state.unit === 'toman' ? 'تومان' : 'ریال';
+        $('pulseSubTitle').textContent = `محاسبه‌شده از ${fmtInt(m.count)} نماد • واحد: ${uShort}`;
+
+        const today = new Date().toISOString().slice(0, 10);
+        const sparkData = store.getJson(STORAGE_KEYS.intradaySpark, { date: today, pts: [] });
+        const pts = (sparkData && sparkData.date === today) ? (sparkData.pts || []) : [];
+
+        const totalBreadth = Math.max(1, m.posCount + m.negCount + m.neuCount);
+        const pW = (m.posCount / totalBreadth) * 100;
+        const nW = (m.neuCount / totalBreadth) * 100;
+        const negW = (m.negCount / totalBreadth) * 100;
+
+        const histSpec = [
+          { key: 'sq', lbl: 'صف ف', color: '#7F1D1D' },
+          { key: 'b1', lbl: '≤-5', color: '#991B1B' },
+          { key: 'b2', lbl: '-5,-2.5', color: '#DC2626' },
+          { key: 'b3', lbl: '-2.5,-1', color: '#EF4444' },
+          { key: 'b4', lbl: '-1,1', color: '#94A3B8' },
+          { key: 'b5', lbl: '1,2.5', color: '#4ADE80' },
+          { key: 'b6', lbl: '2.5,5', color: '#16A34A' },
+          { key: 'b7', lbl: '≥5', color: '#15803D' },
+          { key: 'bq', lbl: 'صف خ', color: '#047857' }
+        ];
+        const maxBin = Math.max(1, ...histSpec.map(h => m.bins[h.key]));
+
+        $('pulseBody').innerHTML = `
+          <div class="section-heading" style="margin-top:0;"><span>چربش بازار (سفارش‌های خط اول)</span></div>
+          <div class="pulse-grid-3">
+            <div class="pulse-card">
+              <span class="pulse-label">چربش کل</span>
+              <span class="pulse-value ${m.totalChorb >= 0 ? 'pos' : 'neg'}">${fmtFlowShort(m.totalChorb)}</span>
+              ${buildSparkSvg(pts.map(x => x.ch), m.totalChorb >= 0 ? '#16A34A' : '#DC2626')}
+            </div>
+            <div class="pulse-card">
+              <span class="pulse-label">چربش صف</span>
+              <span class="pulse-value ${m.queueChorb >= 0 ? 'pos' : 'neg'}">${fmtFlowShort(m.queueChorb)}</span>
+              <span class="pulse-sub">خرید: ${fmtInt(m.buyQCount)} • فروش: ${fmtInt(m.sellQCount)}</span>
+            </div>
+            <div class="pulse-card">
+              <span class="pulse-label">چربش جاری</span>
+              <span class="pulse-value ${m.flowChorb >= 0 ? 'pos' : 'neg'}">${fmtFlowShort(m.flowChorb)}</span>
+              <span class="pulse-sub">نمادهای غیرصف</span>
+            </div>
+          </div>
+
+          <div class="section-heading"><span>وضعیت نمادهای بازار</span></div>
+          <div class="pulse-card" style="margin-bottom:10px;">
+            <div class="pulse-grid-2" style="margin-bottom:2px;">
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700;">
+                <span class="pos">مثبت: <span class="num">${fmtInt(m.posCount)}</span></span>
+                <span class="neg">منفی: <span class="num">${fmtInt(m.negCount)}</span></span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700;">
+                <span class="neu">خنثی: <span class="num">${fmtInt(m.neuCount)}</span></span>
+                <span class="purple-text">اختلاف: <span class="num" dir="ltr" style="unicode-bidi:isolate;">${m.diffPosNeg > 0 ? '+' : ''}${fmtInt(m.diffPosNeg)}</span></span>
+              </div>
+            </div>
+            <div class="breadth-bar">
+              <div class="breadth-seg breadth-pos" style="width:${pW.toFixed(1)}%"></div>
+              <div class="breadth-seg breadth-neu" style="width:${nW.toFixed(1)}%"></div>
+              <div class="breadth-seg breadth-neg" style="width:${negW.toFixed(1)}%"></div>
+            </div>
+          </div>
+
+          <div class="pulse-grid-2">
+            <div class="pulse-card">
+              <div class="pulse-spark-row">
+                <span class="pulse-label">شاخص حال بازار</span>
+                ${buildSparkSvg(pts.map(x => x.md), m.moodPct >= 50 ? '#16A34A' : '#DC2626')}
+              </div>
+              <span class="pulse-value num ${m.moodPct >= 50 ? 'pos' : 'neg'}" dir="ltr" style="unicode-bidi:isolate;">${m.moodPct.toFixed(1)}%</span>
+              <span class="pulse-sub">موقعیت وزنی در بازه مجاز</span>
+            </div>
+            <div class="pulse-card">
+              <span class="pulse-label">هیجان بازار</span>
+              <span class="pulse-value num" dir="ltr" style="unicode-bidi:isolate; color:${m.excitementPct >= 60 ? '#F59E0B' : 'var(--text)'};">${m.excitementPct.toFixed(1)}%</span>
+              <span class="pulse-sub">شدت رنج و فشار صف‌ها</span>
+            </div>
+          </div>
+
+          <div class="section-heading"><span>نقدینگی و پول حقیقی کل بازار</span></div>
+          <div class="pulse-grid-2">
+            <div class="pulse-card">
+              <div class="pulse-spark-row">
+                <span class="pulse-label">خالص پول حقیقی</span>
+                ${buildSparkSvg(pts.map(x => x.fl), m.totalNetReal >= 0 ? '#16A34A' : '#DC2626')}
+              </div>
+              <span class="pulse-value ${m.totalNetReal >= 0 ? 'pos' : 'neg'}">${fmtFlowShort(m.totalNetReal)}</span>
+              <span class="pulse-sub">کل نمادهای فعال</span>
+            </div>
+            <div class="pulse-card">
+              <span class="pulse-label">پول درشت (تقریبی)</span>
+              <span class="pulse-value ${m.approxSmartMoney >= 0 ? 'pos' : 'neg'}">${fmtFlowShort(m.approxSmartMoney)}</span>
+              <span class="pulse-sub">تقریبی بدون ریزمعاملات</span>
+            </div>
+          </div>
+
+          <div class="pulse-card" style="margin-bottom:10px;">
+            <div class="pulse-spark-row">
+              <div>
+                <div class="pulse-label">ارزش معاملات کل بازار</div>
+                <div class="pulse-value">${fmtCompactMoney(m.totalTval)}</div>
+              </div>
+              ${buildSparkSvg(pts.map(x => x.tv), '#007AFF')}
+            </div>
+          </div>
+
+          <div class="pulse-grid-2">
+            <div class="pulse-card">
+              <span class="pulse-label">حقیقی (کل بازار)</span>
+              <div style="font-size:11px; margin-top:2px;">خرید: <span class="pos">${fmtPerCapita(m.realBuyPC)}</span></div>
+              <div style="font-size:11px;">فروش: <span class="neg">${fmtPerCapita(m.realSellPC)}</span></div>
+              <div style="font-size:11px; font-weight:800;">قدرت: <span class="num ${m.realPower >= 1.2 ? 'pos' : (m.realPower > 0 && m.realPower <= 0.8 ? 'neg' : '')}">${m.realPower > 0 ? m.realPower.toFixed(2) + 'x' : '-'}</span></div>
+            </div>
+            <div class="pulse-card">
+              <span class="pulse-label">حقوقی (کل بازار)</span>
+              <div style="font-size:11px; margin-top:2px;">خرید: <span class="num">${m.legalBuyPC > 0 ? fmtPerCapita(m.legalBuyPC) : '-'}</span></div>
+              <div style="font-size:11px;">فروش: <span class="num">${m.legalSellPC > 0 ? fmtPerCapita(m.legalSellPC) : '-'}</span></div>
+              <div style="font-size:11px; font-weight:800;">قدرت: <span class="num">${m.legalPower > 0 ? m.legalPower.toFixed(2) + 'x' : '-'}</span></div>
+            </div>
+          </div>
+
+          <div class="section-heading"><span>توزیع آخرین قیمت نمادها</span></div>
+          <div class="hist-wrap" dir="ltr">
+            ${histSpec.map(h => {
+              const cnt = m.bins[h.key];
+              const pct = Math.max(4, Math.round((cnt / maxBin) * 100));
+              return `
+                <div class="hist-col">
+                  <span class="hist-count num">${fmtInt(cnt)}</span>
+                  <div class="hist-bar" style="height:${cnt > 0 ? pct : 3}%; background:${h.color}; opacity:${cnt > 0 ? 1 : 0.25};"></div>
+                  <span class="hist-lbl" dir="auto">${h.lbl}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div style="font-size:10px; color:var(--text-muted); text-align:center;">
+            روندهای خطی کوچک با هر بار رفرش در طول روز تکمیل می‌شوند (${fmtInt(pts.length)} نقطه ثبت‌شده امروز)
+          </div>
+        `;
+      }
+
+      // Simple crisp squarified-like recursive binary treemap
+      // True Squarified Treemap (Bruls, Huizing, van Wijk) for crisp square-ish tiles
+      function layoutTreemap(items, x, y, w, h, out) {
+        if (!items || !items.length || w <= 0 || h <= 0) return;
+        const positive = items
+          .map(it => ({ item: it, rawW: Math.max(0.0001, Number(it.weight) || 0) }))
+          .sort((a, b) => b.rawW - a.rawW);
+        const total = positive.reduce((a, b) => a + b.rawW, 0);
+        if (total <= 0) return;
+        const scale = (w * h) / total;
+        const nodes = positive.map(p => ({ item: p.item, area: p.rawW * scale }));
+
+        const worstRatio = (row, side) => {
+          if (!row.length || side <= 0) return Infinity;
+          let sum = 0, maxA = 0, minA = Infinity;
+          for (const r of row) {
+            sum += r.area;
+            if (r.area > maxA) maxA = r.area;
+            if (r.area < minA) minA = r.area;
+          }
+          const s2 = side * side;
+          return Math.max((s2 * maxA) / (sum * sum), (sum * sum) / (s2 * minA));
+        };
+
+        let rx = x, ry = y, rw = w, rh = h;
+        let idx = 0;
+
+        const commitRow = row => {
+          const sum = row.reduce((a, b) => a + b.area, 0);
+          if (rw >= rh) {
+            const colW = Math.min(rw, rh > 0 ? sum / rh : 0);
+            let cy = ry;
+            for (const r of row) {
+              const ch = colW > 0 ? r.area / colW : 0;
+              out.push({ item: r.item, x: rx, y: cy, w: colW, h: ch });
+              cy += ch;
+            }
+            rx += colW;
+            rw = Math.max(0, rw - colW);
+          } else {
+            const rowH = Math.min(rh, rw > 0 ? sum / rw : 0);
+            let cx = rx;
+            for (const r of row) {
+              const cw = rowH > 0 ? r.area / rowH : 0;
+              out.push({ item: r.item, x: cx, y: ry, w: cw, h: rowH });
+              cx += cw;
+            }
+            ry += rowH;
+            rh = Math.max(0, rh - rowH);
+          }
+        };
+
+        let row = [];
+        while (idx < nodes.length) {
+          const side = Math.min(rw, rh);
+          if (side <= 0) break;
+          const next = nodes[idx];
+          if (!row.length || worstRatio(row.concat(next), side) <= worstRatio(row, side)) {
+            row.push(next);
+            idx++;
+          } else {
+            commitRow(row);
+            row = [];
+          }
+        }
+        if (row.length) commitRow(row);
+      }
+
+      function getFundBubbleFromCacheOrSym(s) {
+        if (s.fundBubblePct !== null && s.fundBubblePct !== undefined && Number.isFinite(s.fundBubblePct)) return s.fundBubblePct;
+        const today = new Date().toISOString().slice(0, 10);
+        const cache = store.getJson(STORAGE_KEYS.navCache, null);
+        if (cache && cache.date === today && cache.items && cache.items[s.l18] && Number.isFinite(cache.items[s.l18].bubble)) {
+          return cache.items[s.l18].bubble;
+        }
+        return null;
+      }
+
+      async function ensureAllFundNavLoaded() {
+        if (state.navFetching || state.mode !== 'live' || !state.apiKey) return;
+        const today = new Date().toISOString().slice(0, 10);
+        const cache = store.getJson(STORAGE_KEYS.navCache, null);
+        if (cache && cache.date === today && cache.items && Object.keys(cache.items).length >= 5) return;
+        state.navFetching = true;
+        const noteEl = $('hmLegendNote');
+        if (noteEl) noteEl.textContent = 'در حال دریافت خودکار NAV ابطال صندوق‌ها...';
+        try {
+          const url = `https://Api.BrsApi.ir/Tsetmc/Nav.php?key=${encodeURIComponent(state.apiKey.trim())}`;
+          const res = await techRateLimitedFetch(url, 12000);
+          if (res.ok) {
+            const raw = await res.json();
+            const arr = extractApiList(raw);
+            const items = (cache && cache.date === today && cache.items) ? cache.items : {};
+            for (const row of arr) {
+              const symName = String(row.l18 ?? row.symbol ?? '').trim();
+              const navVal = toNum(row.nav ?? row.cancel_nav ?? row.ebtal ?? 0);
+              if (symName && navVal > 0) {
+                const found = state.symbols.find(x => x.l18 === symName);
+                const refPrice = found ? (found.pl || found.pc) : toNum(row.pl ?? row.pc ?? 0);
+                const bub = refPrice > 0 ? ((refPrice - navVal) / navVal) * 100 : null;
+                items[symName] = { nav: navVal, bubble: bub };
+              }
+            }
+            store.setJson(STORAGE_KEYS.navCache, { date: today, items });
+            if (activeSheetId === 'heatmapSheet') renderHeatmapSheet();
+          }
+        } catch (_) {
+          // silent non-blocking fallback
+        } finally {
+          state.navFetching = false;
+        }
+      }
+
+      function renderHmBlacklistChips() {
+        const el = $('hmBlacklistChips');
+        if (!el) return;
+        const arr = Array.from(state.hmBlacklist);
+        if (!arr.length) {
+          el.innerHTML = '';
+          return;
+        }
+        el.innerHTML = arr.map(sym => `<span class="hm-bl-chip">${escapeHtml(sym)}<button type="button" data-bl-remove="${escapeHtml(sym)}" aria-label="حذف">×</button></span>`).join('');
+      }
+
+      function hmColorForSymbol(s, mode) {
+        const dark = state.theme === 'dark';
+        const neu = dark ? '#475569' : '#64748B';
+        const blend = (r1,g1,b1, r2,g2,b2, t) =>
+          `rgb(${Math.round(r1 + (r2 - r1) * t)},${Math.round(g1 + (g2 - g1) * t)},${Math.round(b1 + (b2 - b1) * t)})`;
+
+        const blendA = (r1,g1,b1,a1, r2,g2,b2,a2, t) => {
+          const c = Math.max(0, Math.min(1, t));
+          return `rgba(${Math.round(r1+(r2-r1)*c)},${Math.round(g1+(g2-g1)*c)},${Math.round(b1+(b2-b1)*c)},${(a1+(a2-a1)*c).toFixed(2)})`;
+        };
+        const glassNeu = dark ? 'rgba(148,163,184,0.28)' : 'rgba(100,116,139,0.44)';
+
+        if (mode === 'queues') {
+          if (s.isBuyQueue) return 'rgba(4,120,87,0.92)';
+          if (s.isSellQueue) return 'rgba(190,18,60,0.92)';
+          return glassNeu;
+        }
+        if (mode === 'plp' || mode === 'pcp') {
+          const val = mode === 'pcp' ? (s.pcp || 0) : (s.plp || 0);
+          if (mode === 'plp' && s.isBuyQueue) return 'rgba(4,120,87,0.94)';
+          if (mode === 'plp' && s.isSellQueue) return 'rgba(190,18,60,0.94)';
+          if (Math.abs(val) < 0.2) return glassNeu;
+          if (val > 0) {
+            if (val >= 2.5) return blendA(5,150,105,0.88, 4,120,87,0.94, Math.min(1, (val - 2.5) / 2.5));
+            if (val >= 1.0) return blendA(16,185,129,0.78, 5,150,105,0.86, (val - 1.0) / 1.5);
+            return blendA(52,211,153,0.62, 16,185,129,0.72, (val - 0.2) / 0.8);
+          }
+          const a = Math.abs(val);
+          if (a >= 2.5) return blendA(225,29,72,0.88, 190,18,60,0.94, Math.min(1, (a - 2.5) / 2.5));
+          if (a >= 1.0) return blendA(244,63,94,0.78, 225,29,72,0.86, (a - 1.0) / 1.5);
+          return blendA(251,113,133,0.62, 244,63,94,0.72, (a - 0.2) / 0.8);
+        }
+        if (mode === 'net_real' || mode === 'net_legal') {
+          const flow = mode === 'net_real' ? (s.netRealFlowRial || 0) : netLegalFlowRial(s);
+          const flowTomanB = (flow / 10) / 1e9;
+          const v = Math.max(-40, Math.min(40, flowTomanB));
+          if (Math.abs(v) < 0.3) return neu;
+          const t = Math.abs(v) / 40;
+          return v > 0 ? blend(74,160,115, 4,120,87, t) : blend(185,92,92, 153,27,27, t);
+        }
+        if (mode === 'buy_power') {
+          const bp = s.buyPower || 0;
+          if (!bp) return neu;
+          if (bp >= 1.2) return blend(74,160,115, 4,120,87, Math.min(1, (bp - 1) / 2.2));
+          if (bp <= 0.85) return blend(185,92,92, 153,27,27, Math.min(1, (1 - bp) / 0.6));
+          return neu;
+        }
+        if (mode === 'vol_base') {
+          const r = s.volToBase || 0;
+          if (r >= 2) return blend(56,189,140, 4,120,87, Math.min(1, (r - 1.5) / 3.5));
+          if (r >= 1) return '#3B82F6';
+          return dark ? '#334155' : '#64748B';
+        }
+        if (mode === 'bubble') {
+          const b = getFundBubbleFromCacheOrSym(s);
+          if (b === null) return neu;
+          const v = Math.max(-5, Math.min(5, b));
+          if (Math.abs(v) < 0.25) return neu;
+          const t = Math.abs(v) / 5;
+          return v < 0 ? blend(74,160,115, 4,120,87, t) : blend(185,92,92, 153,27,27, t);
+        }
+        if (mode === 'pe') {
+          const pe = s.pe;
+          if (pe === null || pe <= 0) return neu;
+          if (pe <= 6) return '#047857';
+          if (pe <= 10) return blend(22,163,74, 100,116,139, (pe - 6) / 4);
+          if (pe <= 16) return blend(100,116,139, 220,38,38, (pe - 10) / 6);
+          return '#991B1B';
+        }
+        if (mode === 'year_low_dist') {
+          const d = getCachedAnnualLowDist(s);
+          if (d === null) return neu;
+          if (d <= 10) return blend(22,163,74, 4,120,87, Math.max(0, (10 - d) / 10));
+          if (d <= 35) return blend(100,116,139, 59,130,246, (d - 10) / 25);
+          return blend(59,130,246, 220,38,38, Math.min(1, (d - 35) / 65));
+        }
+        return neu;
+      }
+
+      function hmValueText(s, mode) {
+        const div = moneyDivisor();
+        const u = unitSuffixShort();
+        switch (mode) {
+          case 'none': return '';
+          case 'pcp': return fmtPct(s.pcp || 0);
+          case 'order_imbalance': return fmtImbalanceShort(s.orderImbalanceBestRial);
+          case 'net_real': {
+            const b = ((s.netRealFlowRial || 0) / div) / 1e9;
+            return `${b > 0 ? '+' : ''}${b.toFixed(1)}B ${u}`;
+          }
+          case 'net_legal': {
+            const b = (netLegalFlowRial(s) / div) / 1e9;
+            return `${b > 0 ? '+' : ''}${b.toFixed(1)}B ${u}`;
+          }
+          case 'buy_power': return s.buyPower > 0 ? s.buyPower.toFixed(2) + 'x' : '—';
+          case 'vol_base': return s.volToBase > 0 ? s.volToBase.toFixed(1) + 'x' : '—';
+          case 'pe': return s.pe !== null && s.pe > 0 ? s.pe.toFixed(1) : '—';
+          case 'bubble': {
+            const b = getFundBubbleFromCacheOrSym(s);
+            return b !== null ? fmtPct(b) : '—';
+          }
+          case 'year_low_dist': {
+            const d = getCachedAnnualLowDist(s);
+            return d !== null ? `${d >= 0 ? '+' : ''}${d.toFixed(1)}%` : '—';
+          }
+          case 'tval': {
+            const b = ((s.tval || 0) / div) / 1e9;
+            return `${b >= 100 ? Math.round(b) : b.toFixed(1)}B ${u}`;
+          }
+          case 'plp':
+          default: return fmtPct(s.plp || 0);
+        }
+      }
+
+      function getEffectiveHmScope() {
+        if (state.hmScope === 'top' || state.hmScope === 'all') return state.hmScope;
+        return (window.innerWidth >= 768 && state.mode === 'live') ? 'all' : 'top';
+      }
+
+      function syncHmControlsUI() {
+        const sizeEl = $('hmSizeSelect'), colEl = $('hmColorSelect'), valEl = $('hmValueSelect'), val2El = $('hmValue2Select'), mktEl = $('hmMarketSelect'), secEl = $('hmSectorSelect');
+        if (sizeEl) sizeEl.value = state.hmSize;
+        if (colEl) colEl.value = state.hmColor;
+        if (valEl) valEl.value = state.hmValue;
+        if (val2El) val2El.value = state.hmValue2;
+        if (mktEl) mktEl.value = state.hmCat;
+        const qMkt = $('hmQuickMarketSelect');
+        if (qMkt) qMkt.value = state.hmCat;
+        const dampEl = $('hmDampToggle');
+        if (dampEl) dampEl.checked = !!state.hmDamp;
+        if (secEl) {
+          const sectors = Array.from(new Set(state.symbols.map(x => x.cs).filter(Boolean))).sort();
+          const cur = state.hmSector;
+          secEl.innerHTML = `<option value="all">همه صنایع</option>` + sectors.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+          secEl.value = sectors.includes(cur) ? cur : 'all';
+        }
+        renderHmBlacklistChips();
+        const effScope = getEffectiveHmScope();
+        $('hmScopeSeg')?.querySelectorAll('.hm-scope-btn').forEach(b => b.classList.toggle('active', b.dataset.hmScope === effScope));
+        $('hmCatSeg')?.querySelectorAll('.hm-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.hmCat === state.hmCat));
+        $('hmPresetsBar')?.querySelectorAll('.hm-preset-chip').forEach(b => b.classList.toggle('active', b.dataset.hmPreset === state.hmPreset));
+
+        const legL = $('hmLegendLeft'), legR = $('hmLegendRight'), noteEl = $('hmLegendNote');
+        if (legL && legR) {
+          if (state.hmColor === 'pe') { legL.textContent = 'گران (P/E بالا)'; legR.textContent = 'ارزان (P/E پایین)'; }
+          else if (state.hmColor === 'queues') { legL.textContent = 'صف فروش'; legR.textContent = 'صف خرید'; }
+          else if (state.hmColor === 'net_real' || state.hmColor === 'net_legal') { legL.textContent = 'خروج پول'; legR.textContent = 'ورود پول'; }
+          else if (state.hmColor === 'vol_base') { legL.textContent = 'حجم عادی'; legR.textContent = 'حجم مشکوک'; }
+          else if (state.hmColor === 'bubble') { legL.textContent = 'حباب مثبت'; legR.textContent = 'تخفیف / منفی'; }
+          else if (state.hmColor === 'year_low_dist') { legL.textContent = 'نزدیک کف سال'; legR.textContent = 'رشد از کف'; }
+          else { legL.textContent = 'صف فروش / -5%'; legR.textContent = 'صف خرید / +5%'; }
+        }
+        if (noteEl && !state.navFetching) {
+          if (state.hmPreset === 'queue_val' || state.hmSize === 'order_imbalance') {
+            noteEl.textContent = 'مبنای اختلاف سفارش‌ها: مجموع ۵ خط عرضه و تقاضا (یا خط اول در صورت نبود عمق). رنگ به‌تنهایی نشانه صف قفل‌شده نیست و سفارش‌ها ممکن است حذف یا اجرا شوند.';
+          } else if (state.hmColor === 'year_low_dist' || state.hmValue === 'year_low_dist') {
+            const cachedCnt = state.symbols.filter(x => getCachedAnnualLowDist(x) !== null).length;
+            noteEl.textContent = `داده فاصله از کف سالانه برای ${fmtInt(cachedCnt)} نماد کش‌شده در دسترس است (بدون درخواست اضافه API). برای نمادهای بیشتر از تب تکنیکال اسکن بگیرید.`;
+          } else if (state.hmBlacklist.size > 0) {
+            noteEl.textContent = `${fmtInt(state.hmBlacklist.size)} نماد در لیست سیاه از نقشه مخفی شده است.`;
+          } else {
+            noteEl.textContent = '';
+          }
+        }
+      }
+
+      function applyHmPreset(preset) {
+        state.hmPreset = preset;
+        if (preset === 'tval') { state.hmSize = 'tval'; state.hmColor = 'plp'; state.hmValue = 'plp'; state.hmValue2 = 'none'; state.hmCat = 'all'; }
+        else if (preset === 'queue_val') { state.hmSize = 'order_imbalance'; state.hmColor = 'plp'; state.hmValue = 'order_imbalance'; state.hmValue2 = 'plp'; state.hmCat = 'all'; }
+        else if (preset === 'queues') { state.hmSize = 'tval'; state.hmColor = 'queues'; state.hmValue = 'plp'; state.hmValue2 = 'none'; state.hmCat = 'all'; }
+        else if (preset === 'net_real') { state.hmSize = 'tval'; state.hmColor = 'net_real'; state.hmValue = 'net_real'; state.hmValue2 = 'none'; state.hmCat = 'all'; }
+        else if (preset === 'net_legal') { state.hmSize = 'tval'; state.hmColor = 'net_legal'; state.hmValue = 'net_legal'; state.hmValue2 = 'none'; state.hmCat = 'all'; }
+        else if (preset === 'susp_vol') { state.hmSize = 'tval'; state.hmColor = 'vol_base'; state.hmValue = 'vol_base'; state.hmValue2 = 'none'; state.hmCat = 'all'; }
+        else if (preset === 'bubble') {
+          state.hmSize = 'tval'; state.hmColor = 'bubble'; state.hmValue = 'bubble'; state.hmValue2 = 'order_imbalance'; state.hmCat = 'fund';
+          ensureAllFundNavLoaded();
+        }
+        else if (preset === 'pe') { state.hmSize = 'tval'; state.hmColor = 'pe'; state.hmValue = 'pe'; state.hmValue2 = 'none'; state.hmCat = 'stock'; }
+        syncHmControlsUI();
+        renderHeatmapSheet();
+      }
+
+      let _hmFitRaf = 0;
+      function fitHeatmapTileLabels() {
+        const canvas = $('treemapCanvas');
+        if (!canvas) return;
+        const tiles = canvas.querySelectorAll('.tm-tile');
+        for (let i = 0; i < tiles.length; i++) {
+          const tile = tiles[i];
+          const maxW = tile.clientWidth - 6;
+          const maxH = tile.clientHeight - 4;
+          const symEl = tile.querySelector('.tm-sym');
+          const pctEl = tile.querySelector('.tm-pct');
+          const subEl = tile.querySelector('.tm-sub');
+          if (!symEl) continue;
+
+          if (maxW < 8 || maxH < 7) {
+            symEl.style.display = 'none';
+            if (pctEl) pctEl.style.display = 'none';
+            if (subEl) subEl.style.display = 'none';
+            continue;
+          }
+
+          // Reset visibility before measuring
+          symEl.style.display = '';
+          if (pctEl) pctEl.style.display = '';
+          if (subEl) subEl.style.display = '';
+
+          // Short horizontal strips (< 24px tall, e.g. ستران) show ONLY clean centered symbol name
+          if (tile.clientHeight < 24) {
+            if (pctEl) pctEl.style.display = 'none';
+            if (subEl) subEl.style.display = 'none';
+          }
+
+          const measureOverflow = () => {
+            const visible = [];
+            if (symEl.style.display !== 'none') visible.push(symEl);
+            if (pctEl && pctEl.style.display !== 'none') visible.push(pctEl);
+            if (subEl && subEl.style.display !== 'none') visible.push(subEl);
+            let maxSpanW = 0;
+            let totalH = 0;
+            for (let k = 0; k < visible.length; k++) {
+              const el = visible[k];
+              if (el.scrollWidth > maxSpanW) maxSpanW = el.scrollWidth;
+              totalH += el.offsetHeight;
+            }
+            if (visible.length > 1) totalH += (visible.length - 1) * 1.5;
+            return { maxSpanW, totalH, ratioW: maxSpanW > 0 ? maxW / maxSpanW : 1, ratioH: totalH > 0 ? maxH / totalH : 1 };
+          };
+
+          const shrinkBy = (factor) => {
+            const s = parseFloat(symEl.style.fontSize) || 9;
+            const nextS = Math.max(6.0, s * factor);
+            symEl.style.fontSize = nextS.toFixed(2) + 'px';
+            if (pctEl && pctEl.style.display !== 'none') {
+              const nextP = Math.max(5.2, nextS * 0.72);
+              pctEl.style.fontSize = nextP.toFixed(2) + 'px';
+              if (subEl && subEl.style.display !== 'none') {
+                subEl.style.fontSize = Math.max(5.2, nextP * 0.90).toFixed(2) + 'px';
+              }
+            } else if (subEl && subEl.style.display !== 'none') {
+              subEl.style.fontSize = Math.max(5.2, nextS * 0.65).toFixed(2) + 'px';
+            }
+          };
+
+          // Up to 3 proportional shrink passes
+          for (let pass = 0; pass < 3; pass++) {
+            const m = measureOverflow();
+            if (m.maxSpanW <= maxW && m.totalH <= maxH) break;
+            const factor = Math.min(m.ratioW, m.ratioH) * 0.94;
+            if (factor >= 0.99) break;
+            shrinkBy(factor);
+          }
+
+          // Graceful drop order if still overflowing at readable floor: sub -> pct -> sym
+          if (subEl && subEl.style.display !== 'none') {
+            const m = measureOverflow();
+            if (m.maxSpanW > maxW || m.totalH > maxH) subEl.style.display = 'none';
+          }
+          if (pctEl && pctEl.style.display !== 'none') {
+            const m = measureOverflow();
+            if (m.maxSpanW > maxW || m.totalH > maxH) {
+              pctEl.style.display = 'none';
+              // Give symbol one more chance to fit cleanly once pct is gone
+              const m2 = measureOverflow();
+              if (m2.maxSpanW > maxW || m2.totalH > maxH) {
+                shrinkBy(Math.min(m2.ratioW, m2.ratioH) * 0.94);
+              }
+            }
+          }
+          const mFinal = measureOverflow();
+          if (mFinal.maxSpanW > maxW || mFinal.totalH > maxH) {
+            symEl.style.display = 'none';
+          }
+        }
+      }
+
+      function scheduleFitHeatmapLabels() {
+        if (_hmFitRaf) cancelAnimationFrame(_hmFitRaf);
+        _hmFitRaf = requestAnimationFrame(() => {
+          _hmFitRaf = 0;
+          fitHeatmapTileLabels();
+        });
+      }
+
+      // Balanced layout wrapper: if squarified treemap creates skinny slivers (e.g. pxW < 28, pxH < 21, or AR > 3.0),
+      // switch that small sector to a clean proportional balanced grid so every single symbol stays wide & legible.
+      function layoutSectorBalanced(items, x, y, w, h, gPxW, gPxH, out) {
+        if (!items || !items.length) return;
+        const tmp = [];
+        layoutTreemap(items, x, y, w, h, tmp);
+        let needsGrid = false;
+        if (state.hmDamp && items.length >= 2 && items.length <= 24) {
+          for (let i = 0; i < tmp.length; i++) {
+            const r = tmp[i];
+            const pxW = (r.w / 100) * gPxW;
+            const pxH = (r.h / 100) * gPxH;
+            const ar = Math.max(pxW / Math.max(0.1, pxH), pxH / Math.max(0.1, pxW));
+            if (pxW < 28 || pxH < 21 || ar > 3.0) {
+              needsGrid = true;
+              break;
+            }
+          }
+        }
+        if (!needsGrid) {
+          for (let i = 0; i < tmp.length; i++) out.push(tmp[i]);
+          return;
+        }
+        // Choose optimal cols/rows matching the sector box aspect ratio
+        const n = items.length;
+        const boxAR = Math.max(0.25, gPxW / Math.max(1, gPxH));
+        let cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * boxAR))));
+        let rows = Math.ceil(n / cols);
+        // Refine cols to maximize minimum tile dimension
+        let bestCols = cols, bestMinDim = -1;
+        for (let c = Math.max(1, cols - 1); c <= Math.min(n, cols + 1); c++) {
+          const r = Math.ceil(n / c);
+          const minD = Math.min(gPxW / c, gPxH / r);
+          if (minD > bestMinDim) { bestMinDim = minD; bestCols = c; }
+        }
+        cols = bestCols;
+        rows = Math.ceil(n / cols);
+        const rowH = h / rows;
+        let idx = 0;
+        for (let r = 0; r < rows; r++) {
+          const remaining = n - idx;
+          const itemsInRow = r === rows - 1 ? remaining : Math.min(cols, remaining);
+          const colW = w / itemsInRow;
+          for (let c = 0; c < itemsInRow; c++) {
+            out.push({ item: items[idx], x: x + c * colW, y: y + r * rowH, w: colW, h: rowH });
+            idx++;
+          }
+        }
+      }
+
+      function shortSectorName(cs) {
+        return String(cs || 'سایر')
+          .replace('شرکت‌های چند رشته‌ای صنعتی', 'چندرشته‌ای')
+          .replace('بانک‌ها و موسسات اعتباری', 'بانکی')
+          .replace('خودرو و ساخت قطعات', 'خودرو')
+          .replace('فرآورده‌های نفتی', 'پالایشی')
+          .replace('محصولات شیمیایی', 'شیمیایی')
+          .replace('مواد و محصولات دارویی', 'دارویی')
+          .replace('صندوق سرمایه‌گذاری', 'صندوق‌ها')
+          .replace('حمل و نقل، انبارداری و ارتباطات', 'حمل‌ونقل')
+          .replace('خدمات فنی و مهندسی', 'فنی‌ومهندسی')
+          .replace('سیمان، آهک و گچ', 'سیمان')
+          .replace('مخابرات و فناوری اطلاعات', 'مخابرات')
+          .replace('کانه‌های فلزی', 'معدنی')
+          .replace('بیمه و غذایی', 'بیمه');
+      }
+
+      function renderHeatmapSheet() {
+        const canvas = $('treemapCanvas');
+        if (!canvas) return;
+        syncHmControlsUI();
+
+        let list = state.symbols.filter(s => {
+          if (state.hmBlacklist.has(s.l18)) return false;
+          if (state.hmCat === 'stock' && s.isFund) return false;
+          if (state.hmCat === 'fund' && !s.isFund) return false;
+          if (state.hmCat === 'fund_lev' && s.fundType !== 'leveraged') return false;
+          if (state.hmCat === 'fund_gold' && s.fundType !== 'gold') return false;
+          if (state.hmCat === 'fund_fixed' && s.fundType !== 'fixed') return false;
+          if (state.hmCat === 'watchlist' && !state.watchlist.has(s.l18)) return false;
+          if (state.hmSector !== 'all' && s.cs !== state.hmSector) return false;
+          if (state.hmPreset === 'pe' && !(s.pe !== null && s.pe > 0)) return false;
+          return true;
+        });
+
+        const rawWeightOf = s => {
+          if (state.hmSize === 'order_imbalance') return Math.max(1, Math.abs(s.orderImbalanceBestRial || 0));
+          if (state.hmSize === 'mcap') return Math.max(1, s.marketCap || s.tval || 1);
+          if (state.hmSize === 'tvol') return Math.max(1, s.tvol || s.tval || 1);
+          return Math.max(1, s.tval || 1);
+        };
+        const weightOf = s => {
+          const rw = rawWeightOf(s);
+          return state.hmDamp ? Math.pow(rw, 0.58) : rw;
+        };
+
+        if (!list.length) {
+          canvas.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:12.5px;padding:18px;text-align:center;">نمادی با این فیلتر برای نمایش در نقشه پیدا نشد</div>`;
+          return;
+        }
+
+        const effScope = getEffectiveHmScope();
+        const isZoomedSector = state.hmSector !== 'all';
+        const isFocusedCat = ['watchlist', 'fund_lev', 'fund_gold', 'fund_fixed'].includes(state.hmCat);
+        const isFlat = isZoomedSector || isFocusedCat;
+
+        // In full-market mode (or zoomed/focused groups), exclude halted/zero-trade symbols to avoid dead tiles
+        if (effScope === 'all' && !isFocusedCat) {
+          const activeList = list.filter(s => (s.tval > 0 || s.tvol > 0 || s.tno > 0));
+          if (activeList.length) list = activeList;
+        }
+
+        const countPill = $('hmCountPill');
+        const backBtn = $('hmBackAllBtn');
+        const bcEl = $('hmBreadcrumb');
+        if (backBtn) backBtn.classList.toggle('show', isZoomedSector);
+        if (bcEl) {
+          bcEl.classList.toggle('show', isZoomedSector);
+          bcEl.innerHTML = isZoomedSector
+            ? `<span class="hm-bc-sep">‹</span><span class="hm-bc-cur" title="${escapeHtml(state.hmSector)}">${escapeHtml(shortSectorName(state.hmSector))}</span>`
+            : '';
+        }
+
+        const canvasW = Math.max(320, canvas.clientWidth || (window.innerWidth >= 768 ? 1320 : window.innerWidth - 16));
+        const canvasH = Math.max(420, canvas.clientHeight || (window.innerWidth >= 768 ? 720 : window.innerHeight - 170));
+
+        const autoFitTileLabel = (s, pxW, pxH) => {
+          const sym = s.l18 || '';
+          const symLen = Math.max(2, sym.length);
+          // Safe inner padding so Persian glyphs never hug or clip tile borders
+          const availW = Math.max(0, pxW - 6);
+          const availH = Math.max(0, pxH - 5);
+          const showSym = availW >= 12 && availH >= 8.5;
+          if (!showSym) return '';
+
+          const rawVal = hmValueText(s, state.hmValue);
+          const canShowPct = rawVal !== '' && availW >= 17 && availH >= 15.5;
+          const useCompactPct = canShowPct && rawVal.endsWith('%') && availW < 34;
+          const pctStr = useCompactPct ? rawVal.slice(0, -1) : rawVal;
+          const pctLen = Math.max(3, pctStr.length);
+
+          const isDesktopHm = window.innerWidth >= 768;
+          const symFloor = isDesktopHm ? 8.0 : 7.0;
+          const symCeil = isDesktopHm ? 14.5 : 12.5;
+          const pctFloor = isDesktopHm ? 6.5 : 5.8;
+          const pctCeil = isDesktopHm ? 10.5 : 9.2;
+
+          // Gentle sub-linear growth so large tiles harmonize visually with neighbors
+          const minDim = Math.max(8, Math.min(availW, availH));
+          const symHarmonized = symFloor + (Math.pow(minDim, 0.55) - 2.6) * (isDesktopHm ? 0.85 : 0.72);
+          const symByW = availW / (symLen * 0.70);
+          const symByH = canShowPct ? availH * 0.42 : availH * 0.62;
+          const symSize = Math.max(symFloor, Math.min(symCeil, Math.min(symHarmonized, symByW, symByH)));
+
+          let out = `<span class="tm-sym" style="font-size:${symSize.toFixed(1)}px;">${escapeHtml(sym)}</span>`;
+          if (canShowPct) {
+            const pctRatioTarget = symSize * 0.72;
+            const pctByW = availW / (pctLen * 0.62);
+            const pctByH = availH * 0.30;
+            const pctSize = Math.max(pctFloor, Math.min(pctCeil, Math.min(pctRatioTarget, pctByW, pctByH)));
+            out += `<span class="tm-pct num" dir="ltr" style="font-size:${pctSize.toFixed(1)}px; unicode-bidi:isolate;">${escapeHtml(pctStr)}</span>`;
+            const val2Str = (availW >= 48 && availH >= 42 && state.hmValue2 && state.hmValue2 !== 'none') ? hmValueText(s, state.hmValue2) : '';
+            if (val2Str) {
+              const subSize = Math.max(pctFloor, Math.min(pctCeil - 0.6, pctSize * 0.90));
+              out += `<span class="tm-sub num" dir="ltr" style="font-size:${subSize.toFixed(1)}px; unicode-bidi:isolate;">${escapeHtml(val2Str)}</span>`;
+            }
+          }
+          return out;
+        };
+
+        const buildTileHtml = (s, x, y, w, h, globalW, globalH) => {
+          const pxW = (globalW / 100) * canvasW;
+          const pxH = (globalH / 100) * canvasH;
+          const bg = hmColorForSymbol(s, state.hmColor);
+          const inner = autoFitTileLabel(s, pxW, pxH);
+          const lgCls = (pxW >= 30 && pxH >= 22) ? ' tm-lg' : '';
+          return `<button type="button" class="tm-tile${lgCls}" data-tm-symbol="${escapeHtml(s.l18)}"
+            style="left:${x.toFixed(2)}%; top:${y.toFixed(2)}%; width:${w.toFixed(2)}%; height:${h.toFixed(2)}%; background-color:${bg};">${inner}</button>`;
+        };
+
+        if (isFlat) {
+          const cap = 1000;
+          const items = [...list].sort((a, b) => weightOf(b) - weightOf(a)).slice(0, cap).map(s => ({ sym: s, weight: weightOf(s) }));
+          const rects = [];
+          layoutTreemap(items, 0, 0, 100, 100, rects);
+          canvas.innerHTML = rects.map(r => buildTileHtml(r.item.sym, r.x, r.y, r.w, r.h, r.w, r.h)).join('');
+          if (countPill) countPill.innerHTML = `<span dir="ltr" style="unicode-bidi:isolate;">${fmtInt(rects.length)}</span> نماد`;
+          scheduleFitHeatmapLabels();
+          return;
+        }
+
+        // Grouped Treemap:
+        // 'top' (default mobile): top 14 sectors, up to 16 symbols/sector, max 140 tiles
+        // 'all' (default desktop live): all active sectors, all active symbols, up to 1000 tiles
+        const maxSectors = effScope === 'all' ? 120 : 14;
+        const maxPerSector = effScope === 'all' ? 1000 : 16;
+        const maxTotalTiles = effScope === 'all' ? 1000 : 140;
+
+        const secMap = new Map();
+        for (const s of list) {
+          const key = s.cs || 'سایر';
+          if (!secMap.has(key)) secMap.set(key, { name: key, weight: 0, syms: [] });
+          const g = secMap.get(key);
+          g.weight += weightOf(s);
+          g.syms.push(s);
+        }
+        const groups = Array.from(secMap.values())
+          .sort((a, b) => b.weight - a.weight)
+          .slice(0, maxSectors);
+
+        const groupRects = [];
+        layoutTreemap(groups, 0, 0, 100, 100, groupRects);
+
+        let renderedCount = 0;
+        const groupParts = [];
+        for (const gr of groupRects) {
+          const g = gr.item;
+          const remaining = Math.max(0, maxTotalTiles - renderedCount);
+          if (!remaining) break;
+          const topSyms = [...g.syms].sort((a, b) => rawWeightOf(b) - rawWeightOf(a)).slice(0, Math.min(maxPerSector, remaining));
+          renderedCount += topSyms.length;
+          const gPxW_inner = (gr.w / 100) * canvasW;
+          const gPxH_inner = Math.max(1, (gr.h / 100) * canvasH - 17);
+          const symItems = topSyms.map(s => ({ sym: s, weight: weightOf(s) }));
+          const symRects = [];
+          layoutSectorBalanced(symItems, 0, 0, 100, 100, gPxW_inner, gPxH_inner, symRects);
+
+          const tileParts = new Array(symRects.length);
+          for (let i = 0; i < symRects.length; i++) {
+            const r = symRects[i];
+            const globalW = gr.w * r.w / 100;
+            const globalH = gr.h * r.h / 100;
+            tileParts[i] = buildTileHtml(r.item.sym, r.x, r.y, r.w, r.h, globalW, globalH);
+          }
+
+          const gPxW = (gr.w / 100) * canvasW;
+          const avgPct = g.syms.reduce((acc, x) => acc + (x.plp || 0), 0) / Math.max(1, g.syms.length);
+          const avgCls = avgPct >= 0 ? 'tm-avg-pos' : 'tm-avg-neg';
+          const avgHtml = gPxW >= 105 ? `<span class="num ${avgCls}" dir="ltr" style="unicode-bidi:isolate;">${avgPct >= 0 ? '+' : ''}${avgPct.toFixed(1)}%</span>` : '';
+          const titleHtml = gPxW >= 42 ? `<span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(shortSectorName(g.name))} <span style="opacity:0.55;">‹</span></span>` : '';
+          groupParts.push(`<div class="tm-group" style="left:${gr.x.toFixed(2)}%; top:${gr.y.toFixed(2)}%; width:${gr.w.toFixed(2)}%; height:${gr.h.toFixed(2)}%;">
+            <div class="tm-group-hdr" data-hm-zoom-sector="${escapeHtml(g.name)}" title="بزرگ‌نمایی روی ${escapeHtml(g.name)}">${titleHtml}${avgHtml}</div>
+            <div class="tm-group-body">${tileParts.join('')}</div>
+          </div>`);
+        }
+        canvas.innerHTML = groupParts.join('');
+        if (countPill) countPill.innerHTML = `<span dir="ltr" style="unicode-bidi:isolate;">${fmtInt(renderedCount)}</span> نماد`;
+        scheduleFitHeatmapLabels();
       }
 
       // Tabs switching (instant + GPU sliding pill)
@@ -3075,6 +6067,9 @@
 
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        document.querySelectorAll('[data-drawer-tab]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.drawerTab === tabId);
         });
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
@@ -3130,7 +6125,57 @@
         const legalBuyPct = Math.max(0, 100 - s.realBuyShare);
         const legalSellPct = Math.max(0, 100 - s.realSellShare);
 
+        const smartBadges = buildDetailSmartBadges(s);
+        const secStats = computeSectorBreadthFor(s.cs);
+        const navBoxHtml = s.isFund
+          ? `<div class="nav-card" id="detailNavCard">
+               <div><div class="nav-metric-lbl">NAV ابطال صندوق (${state.unit === 'toman' ? 'تومان' : 'ریال'})</div><div class="nav-metric-val num" id="detailNavVal">${s.fundBubblePct !== null ? 'محاسبه...' : 'در حال دریافت...'}</div></div>
+               <div><div class="nav-metric-lbl">حباب صندوق (%)</div><div class="nav-metric-val num" id="detailBubbleVal" dir="ltr" style="unicode-bidi:isolate;">${s.fundBubblePct !== null ? fmtPct(s.fundBubblePct) : '--'}</div></div>
+             </div>`
+          : '';
+
         $('detailBody').innerHTML = `
+          ${smartBadges.length ? `<div class="smart-badges-row">${smartBadges.map(b => `<span class="smart-badge ${b.cls}">${b.text}</span>`).join('')}</div>` : ''}
+
+          <div class="sec-status-card">
+            <div class="sec-status-top">
+              <span>گروه: ${escapeHtml(s.cs)}</span>
+              <span style="display:flex; gap:8px; font-size:10.5px;">
+                <span class="pos">مثبت <span class="num">${fmtInt(secStats.pos)}</span> (<span class="num" dir="ltr" style="unicode-bidi:isolate;">${secStats.posPct}%</span>)</span>
+                <span class="neg">منفی <span class="num">${fmtInt(secStats.neg)}</span> (<span class="num" dir="ltr" style="unicode-bidi:isolate;">${secStats.negPct}%</span>)</span>
+              </span>
+            </div>
+            <div class="sec-status-bar">
+              <div class="sec-bar-pos" style="width:${secStats.posPct}%"></div>
+              <div class="sec-bar-neg" style="width:${secStats.negPct}%"></div>
+            </div>
+          </div>
+
+          ${navBoxHtml}
+
+          <div class="chart-card" id="detailChartCard">
+            <div class="chart-toolbar">
+              <div class="chart-seg" id="detailChartModeSeg">
+                <button class="chart-seg-btn ${state.detailChartMode === 'candle' ? 'active' : ''}" data-cmode="candle" type="button">کندل</button>
+                <button class="chart-seg-btn ${state.detailChartMode === 'line' ? 'active' : ''}" data-cmode="line" type="button">خطی</button>
+              </div>
+              <div class="chart-seg" id="detailChartRangeSeg">
+                <button class="chart-seg-btn ${state.detailChartRange === 22 ? 'active' : ''}" data-crange="22" type="button">۱م</button>
+                <button class="chart-seg-btn ${state.detailChartRange === 66 ? 'active' : ''}" data-crange="66" type="button">۳م</button>
+                <button class="chart-seg-btn ${state.detailChartRange === 132 ? 'active' : ''}" data-crange="132" type="button">۶م</button>
+                <button class="chart-seg-btn ${state.detailChartRange === 250 ? 'active' : ''}" data-crange="250" type="button">۱س</button>
+              </div>
+            </div>
+            <div class="chart-readout" id="detailChartReadout">
+              <span>برای مشاهده جزئیات انگشت خود را روی نمودار بکشید</span>
+            </div>
+            <div id="detailChartCanvasWrap">
+              <div class="chart-msg">در حال آماده‌سازی نمودار...</div>
+            </div>
+          </div>
+
+          <div id="detailHlWrap"></div>
+
           <div class="sheet-price-box">
             <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px;">
               <div>
@@ -3240,7 +6285,10 @@
             </div>
           </div>
 
-          <div class="section-heading"><span>ترازوی حقیقی / حقوقی</span></div>
+          <div class="section-heading">
+            <span>حقیقی و حقوقی</span>
+            <span style="font-size:10px; color:var(--text-muted); font-weight:700;">کد حقیقی: <span class="num">${fmtInt(s.buyCountI)} / ${fmtInt(s.sellCountI)}</span></span>
+          </div>
           <div class="power-box">
             <div class="power-row">
               <div class="power-labels">
@@ -3261,6 +6309,50 @@
                 <div class="power-seg-sell-real" style="width:${s.realSellShare.toFixed(1)}%"></div>
                 <div class="power-seg-legal" style="width:${legalSellPct.toFixed(1)}%"></div>
               </div>
+            </div>
+          </div>
+
+          <div class="section-heading"><span>اطلاعات تکمیلی تابلو</span></div>
+          <div class="extra-grid">
+            <div class="extra-tile">
+              <span class="extra-lbl">اختلاف آخرین از پایانی</span>
+              <span class="extra-val num ${s.rangeDiffPct > 0 ? 'pos' : (s.rangeDiffPct < 0 ? 'neg' : '')}" dir="ltr" style="unicode-bidi:isolate;">${fmtPct(s.rangeDiffPct)}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">فاصله تا مجاز بالا</span>
+              <span class="extra-val num" dir="ltr" style="unicode-bidi:isolate;">${s.distToMaxPct !== null ? Math.max(0, s.distToMaxPct).toFixed(2) + '%' : '-'}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">اولین / کمترین / بیشترین</span>
+              <span class="extra-val num" dir="ltr" style="unicode-bidi:isolate; font-size:10.5px;">${fmtPct(s.pfp)} / ${fmtPct(s.pminp)} / ${fmtPct(s.pmaxp)}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">حجم مبنا / به شناوری</span>
+              <span class="extra-val num" style="font-size:11px;">${s.bvol > 1 ? fmtVol(s.bvol) : '-'} ${s.volToFloatPct !== null ? '• ' + s.volToFloatPct.toFixed(2) + '%' : (s.volToTotalPct !== null ? '• ' + s.volToTotalPct.toFixed(2) + '%' : '')}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">خریدار / فروشنده حقیقی</span>
+              <span class="extra-val num">${fmtInt(s.buyCountI)} / ${fmtInt(s.sellCountI)}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">خریدار / فروشنده حقوقی</span>
+              <span class="extra-val num">${s.buyCountN || s.sellCountN ? fmtInt(s.buyCountN) + ' / ' + fmtInt(s.sellCountN) : (legalBuyPct.toFixed(0) + '% / ' + legalSellPct.toFixed(0) + '%')}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">ارزش سفارش خرید / فروش (۱)</span>
+              <span class="extra-val" style="font-size:10.5px;">${fmtCompactMoney(s.bidVal1)} / ${fmtCompactMoney(s.askVal1)}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">اختلاف سفارش‌های خط اول</span>
+              <span class="extra-val ${s.orderImbalanceRial >= 0 ? 'pos' : 'neg'}">${fmtFlowShort(s.orderImbalanceRial)}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">سرانه سفارش خرید / فروش</span>
+              <span class="extra-val" style="font-size:10.5px;">${fmtPerCapita(s.bidPerCap1)} / ${fmtPerCapita(s.askPerCap1)}</span>
+            </div>
+            <div class="extra-tile">
+              <span class="extra-lbl">${s.isFund && s.fundBubblePct !== null ? 'حباب صندوق (%)' : 'P/E سهم / گروه'}</span>
+              <span class="extra-val num">${s.isFund && s.fundBubblePct !== null ? fmtPct(s.fundBubblePct) : ((s.pe !== null && s.pe !== 0 ? s.pe.toFixed(1) : '-') + ' / ' + (s.peGroup !== null ? s.peGroup.toFixed(1) : '-'))}</span>
             </div>
           </div>
         `;
@@ -3289,12 +6381,369 @@
         activeSheetId = null;
         state.selectedSymbolId = null;
       }
+
+      // === ON-DEMAND DETAIL HELPERS (BADGES, SECTOR, CHART, HIGH/LOW, FUND NAV) ===
+      function buildDetailSmartBadges(s) {
+        const out = [];
+        if (s.isBuyQueue) out.push({ text: 'صف خرید', cls: 'sb-bull' });
+        else if (s.isSellQueue) out.push({ text: 'صف فروش', cls: 'sb-bear' });
+        else if (s.distToMaxPct !== null && s.distToMaxPct >= 0 && s.distToMaxPct <= 1.5) out.push({ text: 'نزدیک صف خرید', cls: 'sb-bull' });
+        if (s.buyPower >= 1.6) out.push({ text: 'قدرت خریدار قوی', cls: 'sb-bull' });
+        if (s.smartMoney) out.push({ text: 'ورود پول هوشمند', cls: 'sb-bull' });
+        if (s.volToBase >= 2.0) out.push({ text: 'حجم مشکوک', cls: 'sb-warn' });
+        if (s.rangeDiffPct > 0.35) out.push({ text: 'رنج مثبت', cls: 'sb-info' });
+        if (s.plp <= -2.5 && s.buyPower > 0 && s.buyPower <= 0.8) out.push({ text: 'فشار فروش', cls: 'sb-bear' });
+        if (s.isFund && s.fundBubblePct !== null && s.fundBubblePct !== undefined) {
+          if (s.fundBubblePct < -0.5) out.push({ text: 'حباب منفی صندوق', cls: 'sb-bull' });
+          else if (s.fundBubblePct > 1.0) out.push({ text: 'حباب مثبت صندوق', cls: 'sb-bear' });
+        }
+        return out;
+      }
+
+      function computeSectorBreadthFor(cs) {
+        let pos = 0, neg = 0, total = 0;
+        for (const x of state.symbols) {
+          if (x.cs !== cs) continue;
+          total++;
+          if (x.plp > 0.05) pos++;
+          else if (x.plp < -0.05) neg++;
+        }
+        const denom = Math.max(1, total);
+        return { pos, neg, total, posPct: Math.round((pos / denom) * 100), negPct: Math.round((neg / denom) * 100) };
+      }
+
+      function bindDetailChartControls(s) {
+        const modeSeg = $('detailChartModeSeg');
+        const rangeSeg = $('detailChartRangeSeg');
+        if (modeSeg) {
+          modeSeg.addEventListener('click', e => {
+            const btn = e.target.closest('[data-cmode]');
+            if (!btn) return;
+            state.detailChartMode = btn.dataset.cmode;
+            modeSeg.querySelectorAll('.chart-seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            if (state.detailCandles && state.detailCandlesSymbol === s.l18) drawDetailChart(s, state.detailCandles);
+          });
+        }
+        if (rangeSeg) {
+          rangeSeg.addEventListener('click', e => {
+            const btn = e.target.closest('[data-crange]');
+            if (!btn) return;
+            state.detailChartRange = parseInt(btn.dataset.crange, 10) || 66;
+            rangeSeg.querySelectorAll('.chart-seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            if (state.detailCandles && state.detailCandlesSymbol === s.l18) drawDetailChart(s, state.detailCandles);
+          });
+        }
+      }
+
+      async function loadDetailCandles(s) {
+        const wrap = $('detailChartCanvasWrap');
+        if (!wrap) return;
+        const today = new Date().toISOString().slice(0, 10);
+        const cache = store.getJson(STORAGE_KEYS.detailHistCache, { date: today, items: {} });
+        const validCache = cache && cache.date === today && cache.items ? cache.items : {};
+
+        if (validCache[s.l18] && validCache[s.l18].length >= 10) {
+          if (state.selectedSymbolId !== s.l18) return;
+          state.detailCandles = validCache[s.l18];
+          state.detailCandlesSymbol = s.l18;
+          drawDetailChart(s, state.detailCandles);
+          renderHighLowDistances(s, state.detailCandles);
+          return;
+        }
+
+        let candles = null;
+        if (state.mode === 'live' && state.apiKey) {
+          try {
+            const url = `https://Api.BrsApi.ir/Tsetmc/History.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}&type=1`;
+            const res = await techRateLimitedFetch(url, 12000);
+            if (res.ok) {
+              const raw = await res.json();
+              const parsed = normalizeCandles(raw);
+              if (parsed.length >= 10) candles = parsed;
+            }
+          } catch (_) {
+            // graceful fallback below
+          }
+        }
+        if (!candles && state.mode !== 'live') {
+          candles = generateDemoCandles(s);
+        }
+        if (state.selectedSymbolId !== s.l18) return;
+        if (!candles || !candles.length) {
+          wrap.innerHTML = `<div class="chart-msg">تاریخچه کندل‌استیک برای این نماد در دسترس نیست</div>`;
+          const hl = $('detailHlWrap');
+          if (hl) hl.innerHTML = '';
+          return;
+        }
+        validCache[s.l18] = candles.slice(-260);
+        // Keep cache compact (max 25 symbols)
+        const keys = Object.keys(validCache);
+        if (keys.length > 25) delete validCache[keys[0]];
+        store.setJson(STORAGE_KEYS.detailHistCache, { date: today, items: validCache });
+
+        state.detailCandles = validCache[s.l18];
+        state.detailCandlesSymbol = s.l18;
+        drawDetailChart(s, state.detailCandles);
+        renderHighLowDistances(s, state.detailCandles);
+      }
+
+      function renderHighLowDistances(s, candles) {
+        const el = $('detailHlWrap');
+        if (!el || !candles || candles.length < 5) return;
+        const cur = s.pl || candles[candles.length - 1].close || 0;
+        const calc = (lbl, count) => {
+          const slice = count >= candles.length ? candles : candles.slice(-count);
+          let hi = -Infinity, lo = Infinity;
+          for (const c of slice) {
+            if (c.high > hi) hi = c.high;
+            if (c.low < lo && c.low > 0) lo = c.low;
+          }
+          if (!(hi > 0 && lo > 0 && lo <= hi)) return null;
+          const distHi = ((cur - hi) / hi) * 100; // <= 0 usually
+          const distLo = ((cur - lo) / lo) * 100; // >= 0 usually
+          const pos = hi > lo ? Math.min(100, Math.max(0, ((cur - lo) / (hi - lo)) * 100)) : 50;
+          return { lbl, distHi, distLo, pos };
+        };
+        const rows = [
+          calc('هفته', 5),
+          calc('ماه', 22),
+          calc('سال', 242),
+          calc('تاریخی', candles.length)
+        ].filter(Boolean);
+
+        el.innerHTML = `
+          <div class="section-heading" style="margin-top:0;"><span>فاصله از سقف و کف (%)</span></div>
+          <div class="hl-card">
+            ${rows.map(r => `
+              <div class="hl-row">
+                <span>${r.lbl}</span>
+                <span class="num neg" dir="ltr" style="unicode-bidi:isolate; text-align:left;">${r.distHi.toFixed(1)}%</span>
+                <div class="hl-track"><div class="hl-dot" style="right:${(100 - r.pos).toFixed(1)}%;"></div></div>
+                <span class="num pos" dir="ltr" style="unicode-bidi:isolate; text-align:right;">+${r.distLo.toFixed(1)}%</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function drawDetailChart(s, allCandles) {
+        const wrap = $('detailChartCanvasWrap');
+        const readout = $('detailChartReadout');
+        if (!wrap || !allCandles || !allCandles.length) return;
+        const count = Math.min(allCandles.length, state.detailChartRange || 66);
+        const data = allCandles.slice(-count);
+
+        wrap.innerHTML = `<canvas class="detail-chart-canvas" id="detailCanvas"></canvas>`;
+        const canvas = $('detailCanvas');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(260, wrap.clientWidth || 320);
+        const height = 190;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        const ctx = canvas.getContext('2d');
+        const padL = 8, padR = 46, padT = 8, padB = 46;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+        const volTop = height - 38;
+        const volH = 30;
+
+        let minP = Infinity, maxP = -Infinity, maxV = 1;
+        for (const c of data) {
+          if (c.low < minP && c.low > 0) minP = c.low;
+          if (c.high > maxP) maxP = c.high;
+          if (c.volume > maxV) maxV = c.volume;
+        }
+        if (!(maxP > minP)) { maxP = minP + 10; }
+        const pRange = maxP - minP;
+        const yOfP = p => padT + plotH - ((p - minP) / pRange) * plotH;
+        const xOfI = i => data.length <= 1 ? padL + plotW / 2 : padL + (i / (data.length - 1)) * plotW;
+
+        const isDark = state.theme === 'dark';
+        const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+        const textColor = isDark ? 'rgba(255,255,255,0.58)' : 'rgba(29,29,31,0.58)';
+
+        const render = (hoverIdx = -1) => {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          // Grid lines & right price labels
+          ctx.strokeStyle = gridColor;
+          ctx.lineWidth = 1;
+          ctx.fillStyle = textColor;
+          ctx.font = '600 9px system-ui, -apple-system, sans-serif';
+          ctx.textAlign = 'left';
+          for (let g = 0; g <= 3; g++) {
+            const val = minP + (pRange * g) / 3;
+            const y = yOfP(val);
+            ctx.beginPath();
+            ctx.moveTo(padL, y);
+            ctx.lineTo(width - padR, y);
+            ctx.stroke();
+            ctx.fillText(fmtPrice(val), width - padR + 4, y + 3);
+          }
+
+          // Volume bars
+          const stepW = plotW / Math.max(1, data.length);
+          const barW = Math.max(1.5, Math.min(7, stepW * 0.65));
+          for (let i = 0; i < data.length; i++) {
+            const c = data[i];
+            const x = xOfI(i);
+            const h = (c.volume / maxV) * volH;
+            ctx.fillStyle = c.close >= c.open ? 'rgba(22,163,74,0.38)' : 'rgba(220,38,38,0.38)';
+            ctx.fillRect(x - barW / 2, volTop + volH - h, barW, h);
+          }
+
+          if (state.detailChartMode === 'line') {
+            ctx.beginPath();
+            for (let i = 0; i < data.length; i++) {
+              const x = xOfI(i), y = yOfP(data[i].close);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = '#007AFF';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.lineTo(xOfI(data.length - 1), padT + plotH);
+            ctx.lineTo(xOfI(0), padT + plotH);
+            ctx.closePath();
+            const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+            grad.addColorStop(0, 'rgba(0,122,255,0.22)');
+            grad.addColorStop(1, 'rgba(0,122,255,0.0)');
+            ctx.fillStyle = grad;
+            ctx.fill();
+          } else {
+            for (let i = 0; i < data.length; i++) {
+              const c = data[i];
+              const x = xOfI(i);
+              const up = c.close >= c.open;
+              ctx.strokeStyle = up ? '#16A34A' : '#DC2626';
+              ctx.fillStyle = up ? '#16A34A' : '#DC2626';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(x, yOfP(c.high));
+              ctx.lineTo(x, yOfP(c.low));
+              ctx.stroke();
+              const yO = yOfP(c.open), yC = yOfP(c.close);
+              const yTop = Math.min(yO, yC);
+              const bh = Math.max(1.5, Math.abs(yC - yO));
+              ctx.fillRect(x - barW / 2, yTop, barW, bh);
+            }
+          }
+
+          if (hoverIdx >= 0 && hoverIdx < data.length) {
+            const c = data[hoverIdx];
+            const prev = hoverIdx > 0 ? data[hoverIdx - 1].close : c.open;
+            const chg = prev > 0 ? ((c.close - prev) / prev) * 100 : 0;
+            const x = xOfI(hoverIdx), y = yOfP(c.close);
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.35)';
+            ctx.beginPath();
+            ctx.moveTo(x, padT); ctx.lineTo(x, volTop + volH);
+            ctx.moveTo(padL, y); ctx.lineTo(width - padR, y);
+            ctx.stroke();
+            ctx.restore();
+            ctx.beginPath();
+            ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#007AFF';
+            ctx.fill();
+            if (readout) {
+              const dt = c.date || `روز ${hoverIdx + 1}`;
+              readout.innerHTML = `<span dir="ltr" style="unicode-bidi:isolate;">${escapeHtml(dt)}</span><span class="num" dir="ltr" style="unicode-bidi:isolate;">${fmtPrice(c.close)} (${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%) • ح ${fmtVol(c.volume)}</span>`;
+            }
+          }
+        };
+
+        render(-1);
+        const onMove = e => {
+          const rect = canvas.getBoundingClientRect();
+          const x = Math.max(padL, Math.min(width - padR, e.clientX - rect.left));
+          const ratio = (x - padL) / Math.max(1, plotW);
+          const idx = Math.round(ratio * (data.length - 1));
+          render(Math.max(0, Math.min(data.length - 1, idx)));
+        };
+        canvas.addEventListener('pointerdown', onMove);
+        canvas.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'mouse' || e.pointerType === 'touch') onMove(e); });
+        canvas.addEventListener('pointerleave', () => {
+          render(-1);
+          if (readout) readout.innerHTML = '<span>برای مشاهده جزئیات انگشت خود را روی نمودار بکشید</span>';
+        });
+      }
+
+      async function loadFundNav(s) {
+        const navEl = $('detailNavVal');
+        const bubEl = $('detailBubbleVal');
+        if (!navEl || !bubEl) return;
+        const applyNav = (navRial, bubblePct) => {
+          if (state.selectedSymbolId !== s.l18) return;
+          navEl.textContent = navRial > 0 ? fmtPrice(navRial) : '-';
+          if (bubblePct !== null && bubblePct !== undefined && Number.isFinite(bubblePct)) {
+            bubEl.textContent = fmtPct(bubblePct);
+            bubEl.className = 'nav-metric-val num ' + (bubblePct < 0 ? 'pos' : (bubblePct > 0 ? 'neg' : ''));
+          } else {
+            bubEl.textContent = '-';
+          }
+        };
+
+        if (s.fundBubblePct !== null && s.fundBubblePct !== undefined) {
+          const estNav = s.pc > 0 ? s.pc / (1 + s.fundBubblePct / 100) : 0;
+          applyNav(estNav, s.fundBubblePct);
+          return;
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        const cache = store.getJson(STORAGE_KEYS.navCache, { date: today, items: {} });
+        const items = (cache && cache.date === today && cache.items) ? cache.items : {};
+        if (items[s.l18]) {
+          applyNav(items[s.l18].nav, items[s.l18].bubble);
+          return;
+        }
+
+        if (state.mode === 'live' && state.apiKey) {
+          try {
+            const url = `https://Api.BrsApi.ir/Tsetmc/Nav.php?key=${encodeURIComponent(state.apiKey.trim())}`;
+            const res = await techRateLimitedFetch(url, 12000);
+            if (res.ok) {
+              const raw = await res.json();
+              const arr = extractApiList(raw);
+              for (const row of arr) {
+                const symName = String(row.l18 ?? row.symbol ?? '').trim();
+                const navVal = toNum(row.nav ?? row.cancel_nav ?? row.ebtal ?? 0);
+                if (symName && navVal > 0) {
+                  const found = state.symbols.find(x => x.l18 === symName);
+                  const refPrice = found ? (found.pl || found.pc) : toNum(row.pl ?? row.pc ?? 0);
+                  const bub = refPrice > 0 ? ((refPrice - navVal) / navVal) * 100 : null;
+                  items[symName] = { nav: navVal, bubble: bub };
+                }
+              }
+              store.setJson(STORAGE_KEYS.navCache, { date: today, items });
+              if (items[s.l18]) {
+                applyNav(items[s.l18].nav, items[s.l18].bubble);
+                return;
+              }
+            }
+          } catch (_) {}
+        }
+        if (state.mode !== 'live') {
+          const fakeBubble = s.l18 === 'اهرم' ? 1.85 : (s.l18 === 'عیار' ? -0.92 : -0.45);
+          const fakeNav = s.pc > 0 ? s.pc / (1 + fakeBubble / 100) : 0;
+          applyNav(fakeNav, fakeBubble);
+          return;
+        }
+        applyNav(0, null);
+      }
+
       function openDetail(symbolId) {
         const s = state.symbols.find(x => x.l18 === symbolId);
         if (!s) return;
         state.selectedSymbolId = symbolId;
         renderDetailSheet(s);
         openSheet('detailSheet');
+        bindDetailChartControls(s);
+        loadDetailCandles(s);
+        if (s.isFund) loadFundNav(s);
       }
 
       function attachDragToDismiss(sheetId, grabId) {
@@ -3460,6 +6909,7 @@
       function normalizeCandles(raw) {
         const arr = extractApiList(raw);
         const out = arr.map(r => ({
+          date: String(r.date ?? r.d ?? r.dt ?? r.jdate ?? '').trim(),
           open: toNum(r.open ?? r.pf ?? r.o ?? r.first),
           high: toNum(r.high ?? r.pmax ?? r.h ?? r.max),
           low: toNum(r.low ?? r.pmin ?? r.l ?? r.min),
@@ -3722,7 +7172,27 @@
           tags.push({ text: patternLabel, cls: patternCls });
         }
 
-        return { rsi, volRatio, flags, tags };
+        // Annual low distance (%) over up to 242 trading days
+        let distFromYearLow = null;
+        if (candles.length >= 5) {
+          const slice = candles.length > 242 ? candles.slice(-242) : candles;
+          let yrLow = Infinity;
+          for (const c of slice) {
+            if (c && c.low > 0 && c.low < yrLow) yrLow = c.low;
+          }
+          if (Number.isFinite(yrLow) && yrLow > 0 && last.close > 0) {
+            distFromYearLow = ((last.close - yrLow) / yrLow) * 100;
+            if (distFromYearLow <= 10) flags.near_year_low = true;
+            if (distFromYearLow >= 40) flags.strong_from_low = true;
+            tags.push({
+              text: `کف سال: ${distFromYearLow >= 0 ? '+' : ''}${distFromYearLow.toFixed(0)}%`,
+              html: `<span>کف سال:</span> <span dir="ltr" style="unicode-bidi:isolate;">${distFromYearLow >= 0 ? '+' : ''}${distFromYearLow.toFixed(0)}%</span>`,
+              cls: distFromYearLow <= 10 ? 'sig-bull' : (distFromYearLow >= 40 ? 'sig-warn' : 'sig-info')
+            });
+          }
+        }
+
+        return { rsi, volRatio, distFromYearLow, flags, tags };
       }
 
       function populateTechSectorSelect() {
@@ -3907,10 +7377,243 @@
         });
         $('settingsCloseBtn').addEventListener('click', closeAllSheets);
         $('detailCloseBtn').addEventListener('click', closeAllSheets);
+        $('pulseCloseBtn').addEventListener('click', closeAllSheets);
+        $('heatmapCloseBtn').addEventListener('click', closeAllSheets);
         $('sheetBackdrop').addEventListener('click', closeAllSheets);
+
+
+        // Desktop Glass Drawer wiring (>=768px)
+        const syncDrawerUI = () => {
+          document.querySelectorAll('[data-drawer-tab]').forEach(b => {
+            b.classList.toggle('active', b.dataset.drawerTab === state.activeTab);
+          });
+          const ub = $('drawerUnitBadge');
+          if (ub) ub.textContent = state.unit === 'toman' ? 'تومان' : 'ریال';
+        };
+        const openDrawer = () => {
+          syncDrawerUI();
+          $('drawerBackdrop')?.classList.add('open');
+          $('desktopDrawer')?.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          document.documentElement.style.overflow = 'hidden';
+        };
+        const closeDrawer = () => {
+          $('drawerBackdrop')?.classList.remove('open');
+          $('desktopDrawer')?.classList.remove('open');
+          if (!activeSheetId) {
+            document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
+          }
+        };
+        $('desktopMenuBtn')?.addEventListener('click', openDrawer);
+        $('drawerCloseBtn')?.addEventListener('click', closeDrawer);
+        $('drawerBackdrop')?.addEventListener('click', closeDrawer);
+        document.querySelectorAll('[data-drawer-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            switchTab(btn.dataset.drawerTab);
+            closeDrawer();
+          });
+        });
+        $('drawerPulseBtn')?.addEventListener('click', () => {
+          closeDrawer();
+          renderPulseSheet();
+          openSheet('pulseSheet');
+        });
+        $('drawerHeatmapBtn')?.addEventListener('click', () => {
+          closeDrawer();
+          openSheet('heatmapSheet');
+          requestAnimationFrame(() => renderHeatmapSheet());
+        });
+        $('drawerRefreshBtn')?.addEventListener('click', () => {
+          closeDrawer();
+          $('refreshBtn')?.click();
+        });
+        $('drawerUnitBtn')?.addEventListener('click', () => {
+          state.unit = state.unit === 'toman' ? 'rial' : 'toman';
+          store.set(STORAGE_KEYS.unit, state.unit);
+          syncDrawerUI();
+          syncSettingsButtons();
+          renderAll();
+          showToast(state.unit === 'toman' ? 'واحد نمایش: تومان' : 'واحد نمایش: ریال');
+        });
+        $('drawerSettingsBtn')?.addEventListener('click', () => {
+          closeDrawer();
+          openSheet('settingsSheet');
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            if ($('desktopDrawer')?.classList.contains('open')) closeDrawer();
+            else if (activeSheetId === 'heatmapSheet' && state.hmSector !== 'all') {
+              state.hmSector = 'all';
+              renderHeatmapSheet();
+            } else if (activeSheetId) {
+              closeAllSheets();
+            }
+            return;
+          }
+          // Desktop-only safe 'M' shortcut to toggle Market Heatmap when not typing in an input
+          if (window.innerWidth >= 768 && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'm' || e.key === 'M')) {
+            const tag = (document.activeElement?.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable) return;
+            e.preventDefault();
+            if (activeSheetId === 'heatmapSheet') closeAllSheets();
+            else {
+              openSheet('heatmapSheet');
+              requestAnimationFrame(() => renderHeatmapSheet());
+            }
+          }
+        });
+
+        $('openPulseBtn').addEventListener('click', () => {
+          renderPulseSheet();
+          openSheet('pulseSheet');
+        });
+        $('openHeatmapBtn').addEventListener('click', () => {
+          openSheet('heatmapSheet');
+          requestAnimationFrame(() => renderHeatmapSheet());
+        });
+
+        $('hmPresetsBar').addEventListener('click', e => {
+          const btn = e.target.closest('[data-hm-preset]');
+          if (!btn) return;
+          applyHmPreset(btn.dataset.hmPreset);
+        });
+        $('hmQuickMarketSelect')?.addEventListener('change', e => {
+          state.hmCat = e.target.value;
+          state.hmPreset = 'custom';
+          renderHeatmapSheet();
+        });
+        $('hmCustomToggleBtn').addEventListener('click', () => {
+          const open = $('hmCustomPanel').classList.toggle('open');
+          $('hmCustomToggleBtn').classList.toggle('open', open);
+          if (open) syncHmControlsUI();
+        });
+        ['hmSizeSelect', 'hmColorSelect', 'hmValueSelect', 'hmValue2Select', 'hmMarketSelect', 'hmSectorSelect'].forEach(id => {
+          $(id).addEventListener('change', () => {
+            state.hmSize = $('hmSizeSelect').value;
+            state.hmColor = $('hmColorSelect').value;
+            state.hmValue = $('hmValueSelect').value;
+            state.hmValue2 = $('hmValue2Select').value;
+            state.hmCat = $('hmMarketSelect').value;
+            state.hmSector = $('hmSectorSelect').value;
+            state.hmPreset = 'custom';
+            if (state.hmColor === 'bubble' || state.hmValue === 'bubble' || state.hmValue2 === 'bubble') ensureAllFundNavLoaded();
+            renderHeatmapSheet();
+          });
+        });
+        const addHmBlacklist = () => {
+          const inp = $('hmBlacklistInput');
+          const sym = String(inp?.value || '').trim();
+          if (!sym) return;
+          state.hmBlacklist.add(sym);
+          store.setJson(STORAGE_KEYS.hmBlacklist, Array.from(state.hmBlacklist));
+          inp.value = '';
+          renderHeatmapSheet();
+        };
+        $('hmBlacklistAddBtn').addEventListener('click', addHmBlacklist);
+        $('hmBlacklistInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); addHmBlacklist(); }
+        });
+        $('hmBlacklistChips').addEventListener('click', e => {
+          const btn = e.target.closest('[data-bl-remove]');
+          if (!btn) return;
+          state.hmBlacklist.delete(btn.dataset.blRemove);
+          store.setJson(STORAGE_KEYS.hmBlacklist, Array.from(state.hmBlacklist));
+          renderHeatmapSheet();
+        });
+        $('hmApplyBtn').addEventListener('click', () => {
+          state.hmSize = $('hmSizeSelect').value;
+          state.hmColor = $('hmColorSelect').value;
+          state.hmValue = $('hmValueSelect').value;
+          state.hmValue2 = $('hmValue2Select').value;
+          state.hmCat = $('hmMarketSelect').value;
+          state.hmSector = $('hmSectorSelect').value;
+          if ($('hmDampToggle')) state.hmDamp = $('hmDampToggle').checked;
+          $('hmCustomPanel').classList.remove('open');
+          $('hmCustomToggleBtn').classList.remove('open');
+          renderHeatmapSheet();
+        });
+        $('treemapCanvas').addEventListener('click', e => {
+          const hdr = e.target.closest('[data-hm-zoom-sector]');
+          if (hdr) {
+            state.hmSector = hdr.dataset.hmZoomSector;
+            renderHeatmapSheet();
+            return;
+          }
+          const tile = e.target.closest('[data-tm-symbol]');
+          if (!tile) return;
+          $('hmTooltip')?.classList.remove('show');
+          openDetail(tile.dataset.tmSymbol);
+        });
+        $('hmDampToggle')?.addEventListener('change', e => {
+          state.hmDamp = !!e.target.checked;
+          renderHeatmapSheet();
+        });
+        $('hmScopeSeg')?.addEventListener('click', e => {
+          const btn = e.target.closest('[data-hm-scope]');
+          if (!btn) return;
+          state.hmScope = btn.dataset.hmScope;
+          renderHeatmapSheet();
+        });
+        $('hmBackAllBtn')?.addEventListener('click', () => {
+          state.hmSector = 'all';
+          renderHeatmapSheet();
+        });
+        // Desktop live hover tooltip
+        const hmTip = $('hmTooltip');
+        $('treemapCanvas').addEventListener('pointermove', e => {
+          if (e.pointerType !== 'mouse' || !hmTip) return;
+          const tile = e.target.closest('[data-tm-symbol]');
+          if (!tile) { hmTip.classList.remove('show'); return; }
+          const sym = state.symbols.find(x => x.l18 === tile.dataset.tmSymbol);
+          if (!sym) { hmTip.classList.remove('show'); return; }
+          const pctColor = sym.plp >= 0 ? '#4ADE80' : '#F87171';
+          hmTip.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; font-size:12px;">
+              <span>${escapeHtml(sym.l18)}</span>
+              <span dir="ltr" style="unicode-bidi:isolate; color:${pctColor};">${fmtPct(sym.plp)}</span>
+            </div>
+            <div style="font-size:9.8px; color:rgba(203,213,225,0.78); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(sym.l30)}</div>
+            <div class="hm-tt-row"><span>قیمت آخرین:</span><span class="num">${fmtPrice(sym.pl)} ${state.unit === 'toman' ? 'ت' : 'ر'}</span></div>
+            <div class="hm-tt-row"><span>ارزش معاملات:</span><span>${fmtCompactMoney(sym.tval)}</span></div>
+            <div class="hm-tt-row"><span>پول حقیقی:</span><span style="color:${sym.netRealFlowRial >= 0 ? '#4ADE80' : '#F87171'};">${fmtFlowShort(sym.netRealFlowRial)}</span></div>
+            <div class="hm-tt-row"><span>اختلاف سفارش‌ها:</span><span dir="ltr" style="unicode-bidi:isolate;">${fmtImbalanceShort(sym.orderImbalanceBestRial)}</span></div>
+          `;
+          const tipW = hmTip.offsetWidth || 225;
+          const tipH = hmTip.offsetHeight || 148;
+          let tx = e.clientX + 14;
+          let ty = e.clientY + 14;
+          if (tx + tipW > window.innerWidth - 10) tx = e.clientX - tipW - 14;
+          if (ty + tipH > window.innerHeight - 10) ty = e.clientY - tipH - 14;
+          hmTip.style.left = Math.max(8, Math.min(window.innerWidth - tipW - 8, tx)) + 'px';
+          hmTip.style.top = Math.max(8, Math.min(window.innerHeight - tipH - 8, ty)) + 'px';
+          hmTip.classList.add('show');
+        });
+        $('treemapCanvas').addEventListener('pointerleave', () => {
+          hmTip?.classList.remove('show');
+        });
+        let _hmResizeObs = null;
+        if (typeof ResizeObserver === 'function' && $('treemapCanvas')) {
+          let _lastCW = 0, _lastCH = 0;
+          _hmResizeObs = new ResizeObserver(entries => {
+            if (activeSheetId !== 'heatmapSheet') return;
+            const rect = entries[0]?.contentRect;
+            if (!rect || rect.width < 100 || rect.height < 100) return;
+            if (Math.abs(rect.width - _lastCW) < 4 && Math.abs(rect.height - _lastCH) < 4) return;
+            _lastCW = rect.width;
+            _lastCH = rect.height;
+            renderHeatmapSheet();
+          });
+          _hmResizeObs.observe($('treemapCanvas'));
+        }
+        window.addEventListener('resize', () => {
+          if (activeSheetId === 'heatmapSheet') renderHeatmapSheet();
+        });
 
         attachDragToDismiss('detailSheet', 'detailGrabZone');
         attachDragToDismiss('settingsSheet', 'settingsGrabZone');
+        attachDragToDismiss('pulseSheet', 'pulseGrabZone');
+        attachDragToDismiss('heatmapSheet', 'heatmapGrabZone');
 
         $('detailStarBtn').addEventListener('click', () => {
           if (state.selectedSymbolId) toggleWatchlist(state.selectedSymbolId);
