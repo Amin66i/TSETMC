@@ -13449,62 +13449,131 @@
         } catch {}
       }
 
+      async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw new Error(`زمان پاسخ سرور تمام شد (${Math.round(timeoutMs / 1000)} ثانیه)`);
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function getActiveSwRegistration(timeoutMs = 5000) {
+        if (!('serviceWorker' in navigator)) {
+          throw new Error('مرورگر از سرویس‌ورکر پشتیبانی نمی‌کند.');
+        }
+        let reg;
+        try {
+          reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        } catch (err) {
+          throw new Error(`فایل sw.js ثبت نشد یا در دسترس نیست (${err?.message || '404/خطای شبکه'})`);
+        }
+        if (reg && reg.active) return reg;
+
+        const stateHint = reg?.installing ? 'installing' : (reg?.waiting ? 'waiting' : 'unknown');
+        const readyPromise = navigator.serviceWorker.ready;
+        const timeoutPromise = new Promise((_, reject) => {
+          setTimeout(() => reject(new Error(`سرویس‌ورکر در زمان مجاز آماده نشد (وضعیت: ${stateHint}). اپ را یک بار کامل ببند و دوباره باز کن.`)), timeoutMs);
+        });
+        return await Promise.race([readyPromise, timeoutPromise]);
+      }
+
       async function toggleWebPushSubscription() {
         const box = $('pushTestResult');
+        const btn = $('pushToggleBtn');
+        const isUnsubscribing = btn && btn.textContent.includes('غیرفعال');
+
+        // 1. iOS WebKit CRITICAL: Request permission FIRST directly in tap gesture before ANY await!
+        let permPromise = null;
+        if (!isUnsubscribing) {
+          renderTestDiagnostic(box, true, 'در حال بررسی مجوز اعلان...', '', '');
+          if (typeof Notification === 'undefined') {
+            renderTestDiagnostic(box, false, 'اعلان در این مرورگر پشتیبانی نمی‌شود. روی آیفون اپ را از آیکون صفحه اصلی باز کن.', '', '');
+            return;
+          }
+          if (Notification.permission === 'denied') {
+            renderTestDiagnostic(box, false, 'مجوز اعلان مسدود شده است. از Settings آیفون اجازه Notifications را برای myTSE روشن کن.', '', '');
+            return;
+          }
+          if (Notification.permission === 'default') {
+            permPromise = Notification.requestPermission();
+          }
+        } else {
+          renderTestDiagnostic(box, true, 'در حال غیرفعال‌سازی اعلان...', '', '');
+        }
+
         const base = getWorkerBaseUrl();
         const headers = { 'Content-Type': 'application/json', ...buildWorkerHeaders(`${base}/api/push/subscribe`) };
+
         try {
-          const reg = (await registerAppServiceWorker()) || (await navigator.serviceWorker.ready);
+          if (permPromise) {
+            const perm = await permPromise;
+            if (perm !== 'granted') {
+              renderTestDiagnostic(box, false, `اجازه نمایش نوتیفیکیشن داده نشد (${perm}).`, '', '');
+              return;
+            }
+          }
+
+          renderTestDiagnostic(box, true, 'در حال ثبت سرویس‌ورکر...', '', './sw.js');
+          const reg = await getActiveSwRegistration(5000);
           if (!reg || !reg.pushManager) {
             renderTestDiagnostic(box, false, 'مرورگر از Web Push پشتیبانی نمی‌کند (روی آیفون از آیکون Home Screen باز کن).', '', '');
             return;
           }
+
           const existing = await reg.pushManager.getSubscription();
-          if (existing) {
+          if (existing && isUnsubscribing) {
             const ep = existing.endpoint;
             await existing.unsubscribe();
-            await fetch(`${base}/api/push/unsubscribe`, {
+            await fetchWithTimeout(`${base}/api/push/unsubscribe`, {
               method: 'POST',
               headers,
               body: JSON.stringify({ endpoint: ep }),
-            }).catch(() => {});
+            }, 10000).catch(() => {});
             renderTestDiagnostic(box, true, 'اعلان صفحه قفل غیرفعال شد.', '', '');
             await refreshPushUI();
             return;
           }
 
-          if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
-            const perm = await Notification.requestPermission();
-            if (perm !== 'granted') {
-              renderTestDiagnostic(box, false, 'اجازه نمایش نوتیفیکیشن داده نشد.', '', '');
+          let sub = existing;
+          if (!sub) {
+            renderTestDiagnostic(box, true, 'در حال دریافت کلید VAPID...', '', `${base}/api/push/public-key`);
+            const pkRes = await fetchWithTimeout(`${base}/api/push/public-key`, {
+              headers: buildWorkerHeaders(`${base}/api/push/public-key`),
+            }, 10000);
+            const pkJson = await pkRes.json().catch(() => ({}));
+            if (!pkRes.ok || !pkJson.publicKey) {
+              renderTestDiagnostic(box, false, pkJson.error || `خطا در دریافت کلید VAPID (HTTP ${pkRes.status})`, '', `${base}/api/push/public-key`);
               return;
             }
+
+            sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(pkJson.publicKey),
+            });
           }
 
-          const pkRes = await fetch(`${base}/api/push/public-key`, { headers: buildWorkerHeaders(`${base}/api/push/public-key`) });
-          const pkJson = await pkRes.json();
-          if (!pkRes.ok || !pkJson.publicKey) {
-            renderTestDiagnostic(box, false, pkJson.error || 'کلید عمومی VAPID روی Worker تنظیم نشده است.', '', `${base}/api/push/public-key`);
-            return;
-          }
-
-          const sub = await reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(pkJson.publicKey),
-          });
-
-          const saveRes = await fetch(`${base}/api/push/subscribe`, {
+          renderTestDiagnostic(box, true, 'در حال ثبت اشتراک در سرور...', '', `${base}/api/push/subscribe`);
+          const saveRes = await fetchWithTimeout(`${base}/api/push/subscribe`, {
             method: 'POST',
             headers,
             body: JSON.stringify({ subscription: sub.toJSON() }),
-          });
-          if (!saveRes.ok) {
-            throw new Error(`HTTP ${saveRes.status}`);
+          }, 10000);
+          const saveJson = await saveRes.json().catch(() => ({}));
+          if (!saveRes.ok || saveJson.ok === false) {
+            throw new Error(saveJson.error || `HTTP ${saveRes.status}`);
           }
-          renderTestDiagnostic(box, true, 'اعلان صفحه قفل با موفقیت فعال شد!', 'حالا می‌توانی دکمه «ارسال اعلان تست» را بزنی.', '');
+
+          renderTestDiagnostic(box, true, 'فعال شد! اعلان صفحه قفل آماده است.', 'حالا می‌توانی دکمه «ارسال اعلان تست» را بزنی.', '');
           await refreshPushUI();
         } catch (err) {
-          renderTestDiagnostic(box, false, 'خطا در فعال‌سازی اعلان', err?.message || '', '');
+          renderTestDiagnostic(box, false, 'خطا در فعال‌سازی اعلان', err?.message || String(err), '');
         }
       }
 
@@ -13516,23 +13585,31 @@
         try {
           let endpoint = null;
           if ('serviceWorker' in navigator) {
-            const reg = await navigator.serviceWorker.ready;
-            const sub = await reg.pushManager.getSubscription();
-            if (sub) endpoint = sub.endpoint;
+            try {
+              const reg = await Promise.race([
+                navigator.serviceWorker.getRegistration('./'),
+                new Promise(resolve => setTimeout(() => resolve(null), 1500)),
+              ]);
+              if (reg && reg.pushManager) {
+                const sub = await reg.pushManager.getSubscription();
+                if (sub) endpoint = sub.endpoint;
+              }
+            } catch {}
           }
-          const res = await fetch(`${base}/api/push/test`, {
+          const res = await fetchWithTimeout(`${base}/api/push/test`, {
             method: 'POST',
             headers,
             body: JSON.stringify(endpoint ? { endpoint } : {}),
-          });
-          const data = await res.json();
+          }, 10000);
+          const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok && data.sent > 0) {
             renderTestDiagnostic(box, true, `اعلان تست ارسال شد (${data.sent} دستگاه).`, 'چند لحظه صبر کن و صفحه قفل را چک کن.', '');
           } else {
-            renderTestDiagnostic(box, false, data.error || 'اشتراکی برای ارسال تست یافت نشد.', `sent=${data.sent || 0}, failed=${data.failed || 0}`, '');
+            const msg = data.error || (res.ok ? 'اشتراکی برای ارسال تست ثبت نشده است. ابتدا «فعال‌سازی اعلان» را بزن.' : `خطای سرور (HTTP ${res.status})`);
+            renderTestDiagnostic(box, false, msg, `sent=${data.sent || 0}, failed=${data.failed || 0}, pruned=${data.pruned || 0}`, '');
           }
         } catch (err) {
-          renderTestDiagnostic(box, false, 'خطا در ارسال اعلان تست', err?.message || '', '');
+          renderTestDiagnostic(box, false, 'خطا در ارسال اعلان تست', err?.message || String(err), '');
         }
       }
 
