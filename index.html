@@ -534,12 +534,88 @@
     .clear-search.show { display: grid; }
 
     /* Filter Chips Carousel */
+    .filter-unified-row .popover-menu {
+      top: calc(100% - 6px);
+      right: 0;
+      left: auto;
+    }
+    .refresh-btn.spinning svg {
+      animation: mytseSpin 0.85s linear infinite;
+    }
+    @keyframes mytseSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .filter-unified-row {
+      position: relative;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 -4px;
+    }
+    .filter-icon-cluster {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0 14px;
+    }
+    .filter-icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-chip);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .filter-icon-btn:active { transform: scale(0.94); }
+    [data-theme="dark"] .filter-icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text);
+    }
+    .filter-icon-dot {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0A84FF;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+      display: none;
+    }
+    [data-theme="dark"] .filter-icon-dot {
+      box-shadow: 0 0 0 1.5px rgba(28, 22, 19, 0.9);
+    }
+    .filter-icon-btn.filtered .filter-icon-dot { display: block; }
+    .filter-hairline-divider {
+      flex: 0 0 auto;
+      width: 1px;
+      height: 22px;
+      background: var(--divider);
+      opacity: 0.75;
+      margin-bottom: 8px;
+    }
     .chips-scroll {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 7px;
       overflow-x: auto;
-      padding: 2px 1px 8px;
+      padding: 6px 2px 14px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
@@ -567,18 +643,39 @@
       background: var(--chip-active-bg);
       border-color: transparent;
       color: var(--chip-active-text);
-      box-shadow: 0 6px 16px rgba(10, 132, 255, 0.28);
+      box-shadow: 0 6px 16px -4px rgba(0, 122, 255, 0.28);
     }
 
     /* Sub-toolbar: Result count + Sector & Sort Popover */
     .meta-toolbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 2px 0 10px;
+      justify-content: flex-start;
+      gap: 6px;
+      margin: 0 0 10px;
       position: relative;
       z-index: 20;
+      min-height: 20px;
+      flex-wrap: wrap;
+    }
+    .count-enrich-note {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+    .count-active-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #0A84FF;
+      background: rgba(10, 132, 255, 0.09);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .count-active-tag {
+      color: #60A5FA;
+      background: rgba(96, 165, 250, 0.16);
     }
     .count-badge {
       font-size: 11.5px;
@@ -4756,22 +4853,39 @@
         </div>
       </div>
 
-      <!-- Filter Chips -->
-      <div class="chips-scroll" id="filterChips" role="tablist" aria-label="فیلترهای تابلوخوانی"></div>
-      <div class="susp-subbar" id="suspiciousSubBar" aria-label="زیرفیلترهای تحرکات مشکوک"></div>
-
-      <!-- Result Count + Sector & Sort Popover -->
-      <div class="meta-toolbar">
-        <div class="count-badge" id="resultCount">0 نماد منطبق</div>
-        <div class="dropdown-triggers">
-          <button class="pop-trigger" id="sectorDropBtn" type="button">گروه صنعت ▾</button>
-          <button class="pop-trigger" id="sortDropBtn" type="button">مرتب‌سازی ▾</button>
+      <!-- Unified Filter Row: Sector & Sort circular glass icons + hairline divider + Filter Chips -->
+      <div class="filter-unified-row" id="filterUnifiedRow">
+        <div class="filter-icon-cluster" aria-label="فیلتر صنعت و مرتب‌سازی">
+          <button class="filter-icon-btn" id="sectorDropBtn" type="button" aria-label="گروه صنعت" title="گروه صنعت: همه صنایع">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span class="filter-icon-dot" aria-hidden="true"></span>
+          </button>
+          <button class="filter-icon-btn" id="sortDropBtn" type="button" aria-label="مرتب‌سازی" title="مرتب‌سازی: ارزش معاملات">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 15l5 5 5-5"></path>
+              <path d="M7 9l5-5 5 5"></path>
+            </svg>
+            <span class="filter-icon-dot" aria-hidden="true"></span>
+          </button>
         </div>
+        <div class="filter-hairline-divider" aria-hidden="true"></div>
+        <div class="chips-scroll" id="filterChips" role="tablist" aria-label="فیلترهای تابلوخوانی"></div>
         <div class="popover-menu" id="sectorPopover" role="menu"></div>
         <div class="popover-menu" id="sortPopover" role="menu"></div>
       </div>
+      <div class="susp-subbar" id="suspiciousSubBar" aria-label="زیرفیلترهای تحرکات مشکوک"></div>
 
-      <div class="radar-enrich-bar" id="radarEnrichBar" aria-live="polite"></div>
+      <!-- Subtle single-line result count -->
+      <div class="meta-toolbar">
+        <div class="count-badge" id="resultCount">0 نماد منطبق</div>
+        <span id="countMetaTags" style="display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap;"></span>
+        <span id="countEnrichNote" class="count-enrich-note" aria-live="polite"></span>
+      </div>
       <div class="cards-grid" id="screenerGrid"></div>
     </main>
 
@@ -6457,36 +6571,22 @@
       }
 
       function renderRadarEnrichBar() {
-        const bar = $('radarEnrichBar');
-        if (!bar) return;
-        if (state.activeFilter === 'suspicious') {
-          bar.classList.remove('open');
-          bar.innerHTML = '';
-          return;
-        }
+        const noteEl = $('countEnrichNote');
         const fe = state.filterEnrich || { status: 'idle', done: 0, total: 0, isDemo: false };
-        bar.classList.add('open');
-        let statusText = 'آماده تحلیل عمیق با API زنده (میانگین ماه، پول درشت، عمق و NAV)';
-        let statusCls = '';
-        if (fe.status === 'running') {
-          statusText = `تحلیل عمیق با API زنده... (${fmtInt(fe.done)}/${fmtInt(fe.total)})`;
-          statusCls = 'running';
-        } else if (fe.status === 'done' && fe.isDemo) {
-          statusText = 'تحلیل عمیق نمونه (Demo) • میانگین ماه، پول درشت و عمق شبیه‌سازی‌شده';
-          statusCls = 'done';
-        } else if (fe.status === 'done' && fe.total > 0) {
-          statusText = 'تأییدشده با API زنده • میانگین ماه، پول درشت، عمق و NAV';
-          statusCls = 'done';
+        if (noteEl) {
+          if (fe.status === 'running' && fe.total > 0) {
+            noteEl.textContent = `• در حال تحلیل ${fmtInt(fe.done)}/${fmtInt(fe.total)}`;
+          } else if (fe.status === 'stopped') {
+            noteEl.textContent = '• توقف ایمن سهمیه (4,500)';
+          } else {
+            noteEl.textContent = '';
+          }
         }
-        if (fe.status === 'stopped') {
-          statusText = 'توقف ایمن سهمیه (4,500 / 5,000) برای حفظ ارتباط اصلی بازار';
-          statusCls = 'running';
+        const refBtn = $('refreshBtn');
+        if (refBtn) {
+          refBtn.classList.toggle('spinning', fe.status === 'running' || Boolean(state.loading));
         }
-        bar.innerHTML = `
-          <span class="susp-status-text ${statusCls}">${statusText}</span>
-          <span class="api-usage-pill ${getApiUsageClass()}">${formatApiUsageText()}</span>
-          <button class="susp-refresh-btn" id="radarDeepRefreshBtn" type="button" ${fe.status === 'running' ? 'disabled' : ''}>بروزرسانی عمیق</button>
-        `;
+        if (typeof updateApiUsageUI === 'function') updateApiUsageUI();
       }
 
       const API_DAILY_LIMIT = 5000;
@@ -7041,7 +7141,6 @@
           </div>
           <div class="susp-status-row">
             <span class="susp-status-text ${statusCls}">${en.status === 'stopped' ? 'توقف ایمن سهمیه (4,500 / 5,000) برای حفظ ارتباط اصلی بازار' : statusText}</span>
-            <span class="api-usage-pill ${getApiUsageClass()}">${formatApiUsageText()}</span>
             <button class="susp-refresh-btn" id="suspRefreshBtn" type="button" ${en.status === 'running' ? 'disabled' : ''}>بروزرسانی تحلیل</button>
           </div>
         `;
@@ -7205,16 +7304,31 @@
         $('resultCount').textContent = `${fmtInt(list.length)} نماد منطبق`;
 
         const sBtn = $('sectorDropBtn');
-        if (state.activeSector !== 'all') {
-          sBtn.textContent = `${state.activeSector} ▾`;
-          sBtn.classList.add('filtered');
-        } else {
-          sBtn.textContent = 'گروه صنعت ▾';
-          sBtn.classList.remove('filtered');
-        }
-
+        const sortBtn = $('sortDropBtn');
         const sortObj = SORT_DEFS.find(x => x.id === state.activeSort);
-        $('sortDropBtn').textContent = `${sortObj ? sortObj.label : 'مرتب‌سازی'} ▾`;
+        const sortLabel = sortObj ? sortObj.label : 'مرتب‌سازی';
+        const isSectorActive = state.activeSector !== 'all';
+        const isSortActive = state.activeSort !== 'tval';
+
+        if (sBtn) {
+          sBtn.classList.toggle('filtered', isSectorActive);
+          const sTitle = isSectorActive ? `گروه صنعت: ${state.activeSector}` : 'گروه صنعت: همه صنایع';
+          sBtn.setAttribute('title', sTitle);
+          sBtn.setAttribute('aria-label', sTitle);
+        }
+        if (sortBtn) {
+          sortBtn.classList.toggle('filtered', isSortActive);
+          const oTitle = `مرتب‌سازی: ${sortLabel}`;
+          sortBtn.setAttribute('title', oTitle);
+          sortBtn.setAttribute('aria-label', oTitle);
+        }
+        const metaTags = $('countMetaTags');
+        if (metaTags) {
+          const tags = [];
+          if (isSectorActive) tags.push(`<span class="count-active-tag">${escapeHtml(state.activeSector)}</span>`);
+          if (isSortActive) tags.push(`<span class="count-active-tag">${escapeHtml(sortLabel)}</span>`);
+          metaTags.innerHTML = tags.join('');
+        }
 
         const grid = $('screenerGrid');
         if (!list.length) {
@@ -11972,9 +12086,15 @@
           if (state.selectedSymbolId) toggleWatchlist(state.selectedSymbolId);
         });
 
-        $('refreshBtn').addEventListener('click', () => {
-          if (state.mode === 'live' && state.apiKey) fetchLiveData(true);
-          else loadDemoData(false);
+        $('refreshBtn').addEventListener('click', async () => {
+          if (state.mode === 'live' && state.apiKey) {
+            await fetchLiveData(true);
+          } else {
+            loadDemoData(false);
+          }
+          if (typeof enrichActiveFilterSymbols === 'function') {
+            enrichActiveFilterSymbols(true);
+          }
         });
 
         $('errorUseDemoBtn').addEventListener('click', () => loadDemoData(false));
@@ -12129,7 +12249,7 @@
           renderScreener();
         });
         document.addEventListener('click', e => {
-          if (!e.target.closest('.meta-toolbar')) closePopovers();
+          if (!e.target.closest('.filter-unified-row')) closePopovers();
         });
 
         // Delegated clicks on stock cards & stars
