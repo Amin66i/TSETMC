@@ -4991,6 +4991,7 @@
       }
     }
   </style>
+  <link rel="manifest" href="./manifest.json" />
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
@@ -5511,6 +5512,10 @@
         <button class="action-btn" id="alertDemoBtn" type="button" style="font-size:11px; padding:6px 10px;">هشدار نمونه</button>
         <button class="action-btn" id="alertClearBtn" type="button" style="font-size:11px; padding:6px 10px;">پاک کردن</button>
       </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:7px 10px;border-radius:12px;background:var(--glass-chip);border:1px solid var(--glass-border);font-size:11px;">
+        <span style="color:var(--text-secondary);font-weight:600;">اعلان صفحه قفل آیفون (Web Push)</span>
+        <button class="action-btn" id="openPushSettingsBtn" type="button" style="height:26px;padding:0 10px;font-size:10.5px;">تنظیمات</button>
+      </div>
       <div class="alert-list" id="alertList"></div>
     </div>
   </aside>
@@ -5603,6 +5608,21 @@
           <button class="seg-btn" id="modeDemoBtn" type="button">دیتای نمونه واقعی</button>
           <button class="seg-btn" id="modeLiveBtn" type="button">اتصال زنده BrsApi</button>
         </div>
+      </div>
+
+      <div class="field-group" id="webPushSettingsGroup">
+        <div class="field-label">
+          <span>اعلان صفحه قفل آیفون (Web Push)</span>
+          <span id="pushStatusChip" style="font-size:10.5px; color:var(--text-muted);">غیرفعال</span>
+        </div>
+        <div class="field-hint" id="pushIosHint">
+          دریافت هشدار واقعی ورود/خروج پول هوشمند حتی وقتی اپ بسته است (سازگار با iOS 16.4+ در حالت صفحه اصلی).
+        </div>
+        <div class="btn-row">
+          <button class="action-btn primary" id="pushToggleBtn" type="button">فعال‌سازی اعلان</button>
+          <button class="action-btn" id="pushTestBtn" type="button">ارسال اعلان تست</button>
+        </div>
+        <div class="test-result" id="pushTestResult"></div>
       </div>
 
       <div class="field-group">
@@ -13369,17 +13389,185 @@
         });
       }
 
+      // === Web Push (iOS 16.4+ / PWA) Integration ===
+      function urlBase64ToUint8Array(base64String) {
+        const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const rawData = atob(base64);
+        const out = new Uint8Array(rawData.length);
+        for (let i = 0; i < rawData.length; ++i) out[i] = rawData.charCodeAt(i);
+        return out;
+      }
+
+      function isIosSafariNotStandalone() {
+        const ua = navigator.userAgent || '';
+        const isIos = /iPhone|iPad|iPod/i.test(ua);
+        const isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        return isIos && !isStandalone;
+      }
+
+      async function registerAppServiceWorker() {
+        if (!('serviceWorker' in navigator)) return null;
+        try {
+          return await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        } catch {
+          return null;
+        }
+      }
+
+      async function refreshPushUI() {
+        const chip = $('pushStatusChip');
+        const btn = $('pushToggleBtn');
+        const hint = $('pushIosHint');
+        if (!chip || !btn) return;
+
+        if (isIosSafariNotStandalone() && hint) {
+          hint.textContent = 'برای دریافت نوتیفیکیشن صفحه قفل روی آیفون، ابتدا با Share → Add to Home Screen اپ را به صفحه اصلی اضافه کن و از آنجا باز کن.';
+        }
+
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+          chip.textContent = 'پشتیبانی نمی‌شود';
+          chip.style.color = 'var(--text-muted)';
+          btn.disabled = true;
+          return;
+        }
+
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          const sub = await reg.pushManager.getSubscription();
+          if (sub) {
+            chip.textContent = 'فعال';
+            chip.style.color = 'var(--green)';
+            btn.textContent = 'غیرفعال‌سازی اعلان';
+            btn.className = 'action-btn danger';
+          } else {
+            chip.textContent = 'غیرفعال';
+            chip.style.color = 'var(--text-muted)';
+            btn.textContent = 'فعال‌سازی اعلان';
+            btn.className = 'action-btn primary';
+          }
+        } catch {}
+      }
+
+      async function toggleWebPushSubscription() {
+        const box = $('pushTestResult');
+        const base = getWorkerBaseUrl();
+        const headers = { 'Content-Type': 'application/json', ...buildWorkerHeaders(`${base}/api/push/subscribe`) };
+        try {
+          const reg = (await registerAppServiceWorker()) || (await navigator.serviceWorker.ready);
+          if (!reg || !reg.pushManager) {
+            renderTestDiagnostic(box, false, 'مرورگر از Web Push پشتیبانی نمی‌کند (روی آیفون از آیکون Home Screen باز کن).', '', '');
+            return;
+          }
+          const existing = await reg.pushManager.getSubscription();
+          if (existing) {
+            const ep = existing.endpoint;
+            await existing.unsubscribe();
+            await fetch(`${base}/api/push/unsubscribe`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ endpoint: ep }),
+            }).catch(() => {});
+            renderTestDiagnostic(box, true, 'اعلان صفحه قفل غیرفعال شد.', '', '');
+            await refreshPushUI();
+            return;
+          }
+
+          if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+            const perm = await Notification.requestPermission();
+            if (perm !== 'granted') {
+              renderTestDiagnostic(box, false, 'اجازه نمایش نوتیفیکیشن داده نشد.', '', '');
+              return;
+            }
+          }
+
+          const pkRes = await fetch(`${base}/api/push/public-key`, { headers: buildWorkerHeaders(`${base}/api/push/public-key`) });
+          const pkJson = await pkRes.json();
+          if (!pkRes.ok || !pkJson.publicKey) {
+            renderTestDiagnostic(box, false, pkJson.error || 'کلید عمومی VAPID روی Worker تنظیم نشده است.', '', `${base}/api/push/public-key`);
+            return;
+          }
+
+          const sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(pkJson.publicKey),
+          });
+
+          const saveRes = await fetch(`${base}/api/push/subscribe`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ subscription: sub.toJSON() }),
+          });
+          if (!saveRes.ok) {
+            throw new Error(`HTTP ${saveRes.status}`);
+          }
+          renderTestDiagnostic(box, true, 'اعلان صفحه قفل با موفقیت فعال شد!', 'حالا می‌توانی دکمه «ارسال اعلان تست» را بزنی.', '');
+          await refreshPushUI();
+        } catch (err) {
+          renderTestDiagnostic(box, false, 'خطا در فعال‌سازی اعلان', err?.message || '', '');
+        }
+      }
+
+      async function sendTestWebPush() {
+        const box = $('pushTestResult');
+        const base = getWorkerBaseUrl();
+        const headers = { 'Content-Type': 'application/json', ...buildWorkerHeaders(`${base}/api/push/test`) };
+        renderTestDiagnostic(box, true, 'در حال ارسال اعلان تست...', '', `${base}/api/push/test`);
+        try {
+          let endpoint = null;
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.ready;
+            const sub = await reg.pushManager.getSubscription();
+            if (sub) endpoint = sub.endpoint;
+          }
+          const res = await fetch(`${base}/api/push/test`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(endpoint ? { endpoint } : {}),
+          });
+          const data = await res.json();
+          if (res.ok && data.ok && data.sent > 0) {
+            renderTestDiagnostic(box, true, `اعلان تست ارسال شد (${data.sent} دستگاه).`, 'چند لحظه صبر کن و صفحه قفل را چک کن.', '');
+          } else {
+            renderTestDiagnostic(box, false, data.error || 'اشتراکی برای ارسال تست یافت نشد.', `sent=${data.sent || 0}, failed=${data.failed || 0}`, '');
+          }
+        } catch (err) {
+          renderTestDiagnostic(box, false, 'خطا در ارسال اعلان تست', err?.message || '', '');
+        }
+      }
+
+      function handleUrlSymbolDeepLink() {
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          const symName = (sp.get('symbol') || '').trim();
+          if (!symName || !state.symbols.length) return;
+          const match = state.symbols.find(x => x.l18 === symName);
+          if (match && typeof openDetail === 'function') {
+            setTimeout(() => openDetail(match.l18), 250);
+          }
+        } catch {}
+      }
+
       // Initialize App
       function init() {
         applyTheme(state.theme);
         loadTechCache();
         bindEvents();
-        setupAutoRefresh();
-        if (state.mode === 'live' && hasLiveAccess()) {
-          fetchLiveData(false);
-        } else {
-          loadDemoData(true);
+        if ($('openPushSettingsBtn')) {
+          $('openPushSettingsBtn').addEventListener('click', () => {
+            closeAllSheets();
+            openSheet('settingsSheet');
+            setTimeout(() => $('webPushSettingsGroup')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220);
+          });
         }
+        if ($('pushToggleBtn')) $('pushToggleBtn').addEventListener('click', toggleWebPushSubscription);
+        if ($('pushTestBtn')) $('pushTestBtn').addEventListener('click', sendTestWebPush);
+        registerAppServiceWorker().then(() => refreshPushUI());
+        setupAutoRefresh();
+        const bootPromise = (state.mode === 'live' && hasLiveAccess())
+          ? fetchLiveData(false)
+          : Promise.resolve(loadDemoData(true));
+        Promise.resolve(bootPromise).finally(() => handleUrlSymbolDeepLink());
       }
 
       init();
