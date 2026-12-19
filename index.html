@@ -5545,6 +5545,38 @@
       </div>
 
       <div class="field-group">
+        <div class="field-label"><span>روش اتصال به بازار</span></div>
+        <div class="field-hint">در حالت اشتراکی Worker نیاز به وارد کردن کلید نیست و همه کاربران از کش مشترک کلودفلر استفاده می‌کنند.</div>
+        <div class="seg-control two">
+          <button class="seg-btn" id="srcWorkerBtn" type="button">اشتراکی Worker (پیشنهادی)</button>
+          <button class="seg-btn" id="srcDirectBtn" type="button">کلید شخصی BrsApi</button>
+        </div>
+      </div>
+
+      <div class="field-group" id="workerSettingsGroup">
+        <div class="field-label">
+          <span>اتصال Cloudflare Worker</span>
+          <span id="workerStatusChip" style="font-size:10.5px; color:var(--green);">mytse-api</span>
+        </div>
+        <div class="field-hint">
+          آدرس سرور واسط اشتراکی و رمز دعوت اختیاری (در صورت فعال‌سازی در کلودفلر، هدر <code>x-mytse-token</code> ارسال می‌شود).
+        </div>
+        <div class="text-input-row" style="margin-bottom:6px;">
+          <input id="workerUrlInput" class="text-input" type="url" dir="ltr" placeholder="https://mytse-api.aminmhr87.workers.dev" autocomplete="off" />
+        </div>
+        <div class="text-input-row">
+          <input id="workerTokenInput" class="text-input" type="password" dir="ltr" placeholder="رمز دعوت اختیاری (x-mytse-token)" autocomplete="off" />
+          <button class="action-btn" id="toggleWorkerTokenBtn" type="button">نمایش</button>
+        </div>
+        <div class="btn-row">
+          <button class="action-btn primary" id="saveWorkerBtn" type="button">ذخیره</button>
+          <button class="action-btn" id="testWorkerBtn" type="button">تست سلامت</button>
+          <button class="action-btn" id="resetWorkerBtn" type="button">بازنشانی آدرس</button>
+        </div>
+        <div class="test-result" id="workerTestResult"></div>
+      </div>
+
+      <div class="field-group" id="directKeySettingsGroup">
         <div class="field-label">
           <span>کلید API سایت BrsApi.ir</span>
           <span id="keyStatusChip" style="font-size:10.5px; color:var(--text-muted);">ثبت نشده</span>
@@ -5610,7 +5642,11 @@
     (() => {
       'use strict';
 
+      const DEFAULT_WORKER_URL = 'https://mytse-api.aminmhr87.workers.dev';
       const STORAGE_KEYS = {
+        apiSource: 'mytse_api_source_v1',
+        workerUrl: 'mytse_worker_url_v1',
+        workerToken: 'mytse_worker_token_v1',
         apiKey: 'sb_brsapi_key_v1',
         theme: 'sb_theme_v1',
         watchlist: 'sb_watchlist_v1',
@@ -5872,11 +5908,15 @@
       // App State
       const state = {
         theme: store.get(STORAGE_KEYS.theme, 'light'),
+        apiSource: store.get(STORAGE_KEYS.apiSource, 'worker'), // 'worker' | 'direct'
+        workerUrl: store.get(STORAGE_KEYS.workerUrl, DEFAULT_WORKER_URL) || DEFAULT_WORKER_URL,
+        workerToken: store.get(STORAGE_KEYS.workerToken, ''),
         apiKey: store.get(STORAGE_KEYS.apiKey, ''),
         unit: store.get(STORAGE_KEYS.unit, 'toman'), // 'toman' | 'rial'
         autoRefreshSec: (() => { const v = store.get(STORAGE_KEYS.autoRefresh, null); return v === null ? 180 : (parseInt(v, 10) || 0); })(),
         cacheTtlSec: parseInt(store.get(STORAGE_KEYS.cacheTtl, '180'), 10) || 180,
-        mode: store.get(STORAGE_KEYS.mode, store.get(STORAGE_KEYS.apiKey, '') ? 'live' : 'demo'),
+        mode: store.get(STORAGE_KEYS.mode, 'live'),
+        workerMarketOpen: null,
         watchlist: new Set(store.getJson(STORAGE_KEYS.watchlist, ['فولاد', 'فملی', 'وبملت', 'اهرم'])),
         activeTab: 'screener',
         activeFilter: 'all',
@@ -6202,6 +6242,47 @@
         return fmtInt(v);
       }
 
+      function isWorkerMode() {
+        return state.apiSource !== 'direct';
+      }
+
+      function getWorkerBaseUrl() {
+        const raw = (state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
+        return raw || DEFAULT_WORKER_URL;
+      }
+
+      function hasLiveAccess() {
+        return isWorkerMode() ? Boolean(getWorkerBaseUrl()) : Boolean(state.apiKey && state.apiKey.trim());
+      }
+
+      function buildWorkerHeaders(targetUrl) {
+        if (!isWorkerMode()) return {};
+        const base = getWorkerBaseUrl();
+        const tok = (state.workerToken || '').trim();
+        if (tok && String(targetUrl).startsWith(base)) {
+          return { 'x-mytse-token': tok };
+        }
+        return {};
+      }
+
+      function buildBrsProxyUrl(path, params = {}) {
+        const cleanPath = path.startsWith('/') ? path : '/' + path;
+        if (isWorkerMode()) {
+          const sp = new URLSearchParams();
+          sp.set('path', cleanPath);
+          for (const [k, v] of Object.entries(params)) {
+            if (v !== undefined && v !== null && String(v) !== '') sp.set(k, String(v));
+          }
+          return `${getWorkerBaseUrl()}/api/brs?${sp.toString()}`;
+        }
+        const sp = new URLSearchParams();
+        sp.set('key', (state.apiKey || '').trim());
+        for (const [k, v] of Object.entries(params)) {
+          if (v !== undefined && v !== null && String(v) !== '') sp.set(k, String(v));
+        }
+        return `https://Api.BrsApi.ir${cleanPath}?${sp.toString()}`;
+      }
+
       // Rate-limited fetch (>= 300ms spacing between sequential requests)
       async function rateLimitedFetch(url, timeoutMs = 15000) {
         const now = Date.now();
@@ -6214,7 +6295,10 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-          const res = await fetch(url, { method: 'GET', signal: controller.signal, cache: 'no-store' });
+          const headers = buildWorkerHeaders(url);
+          const fetchOpts = { method: 'GET', signal: controller.signal, cache: 'no-store' };
+          if (Object.keys(headers).length) fetchOpts.headers = headers;
+          const res = await fetch(url, fetchOpts);
           clearTimeout(timer);
           return res;
         } catch (err) {
@@ -6326,11 +6410,13 @@
       }
 
       async function fetchLiveData(force = false) {
-        if (!state.apiKey) {
-          state.lastError = 'برای دریافت داده زنده، ابتدا کلید BrsApi.ir را در تنظیمات وارد کنید.';
-          updateStatusUI();
-          openSheet('settingsSheet');
-          return;
+        if (!hasLiveAccess()) {
+          if (!isWorkerMode()) {
+            state.lastError = 'برای دریافت داده زنده، ابتدا کلید BrsApi.ir را در تنظیمات وارد کنید یا حالت اشتراکی Worker را انتخاب کنید.';
+            updateStatusUI();
+            openSheet('settingsSheet');
+            return;
+          }
         }
 
         // Check lightweight local cache first
@@ -6354,43 +6440,68 @@
         updateStatusUI();
 
         try {
-          const encodedKey = encodeURIComponent(state.apiKey.trim());
-          // 1) AllSymbols
-          const symUrl = `https://Api.BrsApi.ir/Tsetmc/AllSymbols.php?key=${encodedKey}&type=1`;
-          const symRes = await rateLimitedFetch(symUrl);
-          if (!symRes.ok) {
-            throw { status: symRes.status };
-          }
-          const symJson = await symRes.json();
-          const symArr = extractApiList(symJson);
-          const normalized = symArr.map(normalizeSymbol).filter(Boolean);
-          if (!normalized.length) {
-            throw { customMsg: 'پاسخ سرور خالی بود یا کلید API نامعتبر است.' };
-          }
-
-          // 2) Indices: TSE (type=1) and Farabourse (type=2), sequential with >=320ms gap
+          let normalized = [];
           let indices = DEMO_INDICES;
-          try {
-            let tseJson = null;
-            let ifbJson = null;
-            const idxUrl1 = `https://Api.BrsApi.ir/Tsetmc/Index.php?key=${encodedKey}&type=1`;
-            const idxRes1 = await rateLimitedFetch(idxUrl1);
-            if (idxRes1.ok) {
-              tseJson = await idxRes1.json();
+          let updatedAtDate = new Date();
+
+          if (isWorkerMode()) {
+            const snapUrl = `${getWorkerBaseUrl()}/api/snapshot`;
+            const snapRes = await rateLimitedFetch(snapUrl, 18000);
+            if (!snapRes.ok) {
+              if (snapRes.status === 401) {
+                throw { customMsg: 'برای دسترسی به سرور اشتراکی، رمز دعوت (x-mytse-token) را در تنظیمات وارد کنید.' };
+              }
+              throw { status: snapRes.status };
             }
-            const idxUrl2 = `https://Api.BrsApi.ir/Tsetmc/Index.php?key=${encodedKey}&type=2`;
-            const idxRes2 = await rateLimitedFetch(idxUrl2);
-            if (idxRes2.ok) {
-              ifbJson = await idxRes2.json();
+            const snap = await snapRes.json();
+            const symArr = extractApiList(snap && snap.symbols !== undefined ? snap.symbols : snap);
+            normalized = symArr.map(normalizeSymbol).filter(Boolean);
+            if (!normalized.length) {
+              throw { customMsg: 'پاسخ اسنپ‌شات Worker خالی بود.' };
             }
-            indices = normalizeIndices(tseJson, ifbJson);
-          } catch (_) {
-            // Non-blocking fallback for indices
+            try {
+              const tseJson = snap ? (snap.indexType1 ?? null) : null;
+              const ifbJson = snap ? (snap.indexType2 ?? null) : null;
+              if (tseJson || ifbJson) {
+                indices = normalizeIndices(tseJson, ifbJson);
+              }
+            } catch (_) {
+              // Non-blocking fallback for indices
+            }
+            if (snap && Number.isFinite(Number(snap.updatedAt)) && Number(snap.updatedAt) > 0) {
+              updatedAtDate = new Date(Number(snap.updatedAt));
+            }
+            if (snap && typeof snap.marketOpen === 'boolean') {
+              state.workerMarketOpen = snap.marketOpen;
+            }
+          } else {
+            const symUrl = buildBrsProxyUrl('/Tsetmc/AllSymbols.php', { type: 1 });
+            const symRes = await rateLimitedFetch(symUrl);
+            if (!symRes.ok) {
+              throw { status: symRes.status };
+            }
+            const symJson = await symRes.json();
+            const symArr = extractApiList(symJson);
+            normalized = symArr.map(normalizeSymbol).filter(Boolean);
+            if (!normalized.length) {
+              throw { customMsg: 'پاسخ سرور خالی بود یا کلید API نامعتبر است.' };
+            }
+            try {
+              let tseJson = null;
+              let ifbJson = null;
+              const idxRes1 = await rateLimitedFetch(buildBrsProxyUrl('/Tsetmc/Index.php', { type: 1 }));
+              if (idxRes1.ok) tseJson = await idxRes1.json();
+              const idxRes2 = await rateLimitedFetch(buildBrsProxyUrl('/Tsetmc/Index.php', { type: 2 }));
+              if (idxRes2.ok) ifbJson = await idxRes2.json();
+              indices = normalizeIndices(tseJson, ifbJson);
+            } catch (_) {
+              // Non-blocking fallback for indices
+            }
           }
 
           state.symbols = normalized.filter(x => !isBlockOrWholesaleSymbol(x));
           state.indices = indices;
-          state.lastUpdated = new Date();
+          state.lastUpdated = updatedAtDate;
           state.mode = 'live';
           state.lastError = '';
           store.set(STORAGE_KEYS.mode, 'live');
@@ -6399,12 +6510,19 @@
             symbols: normalized,
             indices
           });
-          showToast(`${fmtInt(normalized.length)} نماد زنده بروزرسانی شد`);
+          showToast(`${fmtInt(state.symbols.length)} نماد زنده بروزرسانی شد`);
         } catch (err) {
           state.lastError = err?.customMsg || mapFriendlyFetchError(err, err?.status);
           if (!state.symbols.length) {
-            state.symbols = DEMO_RAW_SYMBOLS.map(normalizeSymbol).filter(Boolean);
-            state.indices = DEMO_INDICES;
+            const fallbackCache = store.getJson(STORAGE_KEYS.cacheData, null);
+            if (fallbackCache && Array.isArray(fallbackCache.symbols) && fallbackCache.symbols.length) {
+              state.symbols = fallbackCache.symbols.filter(x => !isBlockOrWholesaleSymbol(x));
+              state.indices = fallbackCache.indices || DEMO_INDICES;
+              state.lastUpdated = fallbackCache.ts ? new Date(fallbackCache.ts) : new Date();
+            } else {
+              state.symbols = DEMO_RAW_SYMBOLS.map(normalizeSymbol).filter(Boolean);
+              state.indices = DEMO_INDICES;
+            }
           }
         } finally {
           state.loading = false;
@@ -6539,9 +6657,11 @@
           errBan.classList.add('show');
         } else {
           errBan.classList.remove('show');
-          if (state.mode === 'live' && state.apiKey) {
+          if (state.mode === 'live' && hasLiveAccess()) {
             dot.className = 'status-dot dot-live';
-            txt.textContent = 'متصل به BrsApi.ir • داده زنده';
+            txt.textContent = isWorkerMode()
+              ? 'متصل به Worker اشتراکی • داده زنده'
+              : 'متصل به BrsApi.ir • داده زنده';
           } else {
             dot.className = 'status-dot dot-demo';
             txt.textContent = 'حالت دیتای نمونه واقعی • آماده تست';
@@ -7009,7 +7129,11 @@
 
       function updateApiUsageUI() {
         const el = $('settingsApiUsageLabel');
-        if (el) {
+        if (!el) return;
+        if (isWorkerMode()) {
+          el.textContent = 'کش اشتراکی Worker (حفظ سهمیه)';
+          el.className = 'api-usage-pill';
+        } else {
           el.textContent = formatApiUsageText();
           el.className = 'api-usage-pill ' + getApiUsageClass();
         }
@@ -7295,7 +7419,7 @@
           try {
             let candles = validHist[s.l18];
             if (!Array.isArray(candles) || candles.length < 10) {
-              const hUrl = `https://Api.BrsApi.ir/Tsetmc/History.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}&type=1`;
+              const hUrl = buildBrsProxyUrl('/Tsetmc/History.php', { l18: s.l18, type: 1 });
               const hRes = await techRateLimitedFetch(hUrl, 12000);
               fetchedAny = true;
               if (hRes && hRes.ok) {
@@ -7321,7 +7445,7 @@
             if (!force && cachedTx && (Date.now() - (cachedTx.ts || 0) < TX_TTL_MS)) {
               txInfo = cachedTx;
             } else {
-              const tUrl = `https://Api.BrsApi.ir/Tsetmc/Transaction.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+              const tUrl = buildBrsProxyUrl('/Tsetmc/Transaction.php', { l18: s.l18 });
               const tRes = await techRateLimitedFetch(tUrl, 12000);
               fetchedAny = true;
               if (tRes && tRes.ok) {
@@ -7343,7 +7467,7 @@
               if (!force && cachedD && (Date.now() - (cachedD.ts || 0) < DEPTH_TTL_MS)) {
                 hasDepth5 = Boolean(cachedD.hasDepth5);
               } else {
-                const dUrl = `https://Api.BrsApi.ir/Tsetmc/Symbol.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+                const dUrl = buildBrsProxyUrl('/Tsetmc/Symbol.php', { l18: s.l18 });
                 const dRes = await techRateLimitedFetch(dUrl, 12000);
                 fetchedAny = true;
                 if (dRes && dRes.ok) {
@@ -7452,7 +7576,7 @@
           try {
             let candles = validHist[s.l18];
             if (!Array.isArray(candles) || candles.length < 10) {
-              const hUrl = `https://Api.BrsApi.ir/Tsetmc/History.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}&type=1`;
+              const hUrl = buildBrsProxyUrl('/Tsetmc/History.php', { l18: s.l18, type: 1 });
               const hRes = await techRateLimitedFetch(hUrl, 12000);
               fetchedAny = true;
               if (hRes && hRes.ok) {
@@ -7478,7 +7602,7 @@
             if (!force && cachedTx && (Date.now() - (cachedTx.ts || 0) < TX_TTL_MS)) {
               txInfo = cachedTx;
             } else {
-              const tUrl = `https://Api.BrsApi.ir/Tsetmc/Transaction.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+              const tUrl = buildBrsProxyUrl('/Tsetmc/Transaction.php', { l18: s.l18 });
               const tRes = await techRateLimitedFetch(tUrl, 12000);
               fetchedAny = true;
               if (tRes && tRes.ok) {
@@ -8181,7 +8305,7 @@
       async function loadPulseCommodities(force) {
         const wrap = $('cmdGridWrap');
         if (!wrap) return;
-        if (state.mode !== 'live' || !state.apiKey) {
+        if (state.mode !== 'live' || !hasLiveAccess()) {
           renderCommodityCards(generateDemoCommodities(), true);
           return;
         }
@@ -8195,8 +8319,8 @@
         wrap.innerHTML = '<div class="detail-empty-msg" style="padding:12px;">در حال دریافت کامودیتی‌های جهانی...</div>';
         const key = encodeURIComponent(state.apiKey.trim());
         const urls = [
-          `https://Api.BrsApi.ir/Market/Commodity.php?key=${key}`,
-          `https://Api.BrsApi.ir/Market/Gold_Currency.php?key=${key}`
+          buildBrsProxyUrl('/Market/Commodity.php'),
+          buildBrsProxyUrl('/Market/Gold_Currency.php')
         ];
         for (let i = 0; i < urls.length; i++) {
           try {
@@ -9669,7 +9793,7 @@
       }
 
       async function ensureAllFundNavLoaded() {
-        if (state.navFetching || state.mode !== 'live' || !state.apiKey) return;
+        if (state.navFetching || state.mode !== 'live' || !hasLiveAccess()) return;
         const today = new Date().toISOString().slice(0, 10);
         const cache = store.getJson(STORAGE_KEYS.navCache, null);
         if (cache && cache.date === today && cache.items && Object.keys(cache.items).length >= 5) return;
@@ -9677,7 +9801,7 @@
         const noteEl = $('hmLegendNote');
         if (noteEl) noteEl.textContent = 'در حال دریافت خودکار NAV ابطال صندوق‌ها...';
         try {
-          const url = `https://Api.BrsApi.ir/Tsetmc/Nav.php?key=${encodeURIComponent(state.apiKey.trim())}`;
+          const url = buildBrsProxyUrl('/Tsetmc/Nav.php');
           const res = await techRateLimitedFetch(url, 12000);
           if (res.ok) {
             const raw = await res.json();
@@ -10982,9 +11106,9 @@
         }
 
         let candles = null;
-        if (state.mode === 'live' && state.apiKey) {
+        if (state.mode === 'live' && hasLiveAccess()) {
           try {
-            const url = `https://Api.BrsApi.ir/Tsetmc/History.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}&type=1`;
+            const url = buildBrsProxyUrl('/Tsetmc/History.php', { l18: s.l18, type: 1 });
             const res = await techRateLimitedFetch(url, 12000);
             if (res.ok) {
               const raw = await res.json();
@@ -11231,9 +11355,9 @@
           return;
         }
 
-        if (state.mode === 'live' && state.apiKey) {
+        if (state.mode === 'live' && hasLiveAccess()) {
           try {
-            const url = `https://Api.BrsApi.ir/Tsetmc/Nav.php?key=${encodeURIComponent(state.apiKey.trim())}`;
+            const url = buildBrsProxyUrl('/Tsetmc/Nav.php');
             const res = await techRateLimitedFetch(url, 12000);
             if (res.ok) {
               const raw = await res.json();
@@ -11555,7 +11679,7 @@
       async function loadDetailTransactions(s) {
         const pane = $('detailPaneTx');
         if (!pane) return;
-        if (state.mode !== 'live' || !state.apiKey) {
+        if (state.mode !== 'live' || !hasLiveAccess()) {
           renderDetailTransactionsPane(s, generateDemoTransactions(s), true);
           return;
         }
@@ -11566,7 +11690,7 @@
         }
         pane.innerHTML = '<div class="detail-empty-msg">در حال دریافت ریزمعاملات از BrsApi.ir...</div>';
         try {
-          const url = `https://Api.BrsApi.ir/Tsetmc/Transaction.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+          const url = buildBrsProxyUrl('/Tsetmc/Transaction.php', { l18: s.l18 });
           const res = await rateLimitedFetch(url, 14000);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const json = await res.json();
@@ -11628,7 +11752,7 @@
       async function loadDetailShareholders(s) {
         const pane = $('detailPaneSh');
         if (!pane) return;
-        if (state.mode !== 'live' || !state.apiKey) {
+        if (state.mode !== 'live' || !hasLiveAccess()) {
           renderDetailShareholdersPane(s, generateDemoShareholders(s), true);
           return;
         }
@@ -11640,7 +11764,7 @@
         }
         pane.innerHTML = '<div class="detail-empty-msg">در حال دریافت سهامداران عمده از BrsApi.ir...</div>';
         try {
-          const url = `https://Api.BrsApi.ir/Tsetmc/Shareholder.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+          const url = buildBrsProxyUrl('/Tsetmc/Shareholder.php', { l18: s.l18 });
           const res = await rateLimitedFetch(url, 14000);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const json = await res.json();
@@ -11656,14 +11780,14 @@
       }
 
       async function loadDetailSymbolExtra(s) {
-        if (state.mode !== 'live' || !state.apiKey) return;
+        if (state.mode !== 'live' || !hasLiveAccess()) return;
         const cached = _symDetailCache[s.l18];
         if (cached && (Date.now() - cached.ts) < DETAIL_LIVE_CACHE_MS) {
           Object.assign(s, cached.patch);
           return;
         }
         try {
-          const url = `https://Api.BrsApi.ir/Tsetmc/Symbol.php?key=${encodeURIComponent(state.apiKey.trim())}&l18=${encodeURIComponent(s.l18)}`;
+          const url = buildBrsProxyUrl('/Tsetmc/Symbol.php', { l18: s.l18 });
           const res = await rateLimitedFetch(url, 12000);
           if (!res.ok) return;
           const json = await res.json();
@@ -11765,7 +11889,7 @@
       async function loadDetailCodal(s) {
         const pane = $('detailPaneCodal');
         if (!pane) return;
-        if (state.mode !== 'live' || !state.apiKey) {
+        if (state.mode !== 'live' || !hasLiveAccess()) {
           renderDetailCodalPane(s, generateDemoCodal(s), true);
           return;
         }
@@ -11779,8 +11903,8 @@
         const key = encodeURIComponent(state.apiKey.trim());
         const l18 = encodeURIComponent(s.l18);
         const urls = [
-          `https://Api.BrsApi.ir/Codal/Announcement.php?key=${key}&l18=${l18}`,
-          `https://Api.BrsApi.ir/Codal.php?key=${key}&l18=${l18}`
+          buildBrsProxyUrl('/Codal/Announcement.php', { l18: s.l18 }),
+          buildBrsProxyUrl('/Codal.php', { l18: s.l18 })
         ];
         for (let i = 0; i < urls.length; i++) {
           try {
@@ -11870,8 +11994,16 @@
       }
 
       function syncSettingsButtons() {
+        const wMode = isWorkerMode();
+        if ($('srcWorkerBtn')) $('srcWorkerBtn').classList.toggle('active', wMode);
+        if ($('srcDirectBtn')) $('srcDirectBtn').classList.toggle('active', !wMode);
+        if ($('workerSettingsGroup')) $('workerSettingsGroup').style.display = wMode ? '' : 'none';
+        if ($('directKeySettingsGroup')) $('directKeySettingsGroup').style.display = wMode ? 'none' : '';
+        if ($('workerUrlInput')) $('workerUrlInput').value = getWorkerBaseUrl();
+        if ($('workerTokenInput')) $('workerTokenInput').value = state.workerToken || '';
         $('apiKeyInput').value = state.apiKey;
         $('modeDemoBtn').classList.toggle('active', state.mode === 'demo');
+        updateApiUsageUI();
         $('modeLiveBtn').classList.toggle('active', state.mode === 'live');
         $('unitTomanBtn').classList.toggle('active', state.unit === 'toman');
         $('unitRialBtn').classList.toggle('active', state.unit === 'rial');
@@ -11901,7 +12033,10 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-          const res = await fetch(url, { method: 'GET', signal: controller.signal, cache: 'no-store' });
+          const headers = buildWorkerHeaders(url);
+          const fetchOpts = { method: 'GET', signal: controller.signal, cache: 'no-store' };
+          if (Object.keys(headers).length) fetchOpts.headers = headers;
+          const res = await fetch(url, fetchOpts);
           clearTimeout(timer);
           return res;
         } catch (err) {
@@ -12331,7 +12466,7 @@
           try {
             let candles = null;
             if (useLive) {
-              const url = `https://Api.BrsApi.ir/Tsetmc/History.php?key=${encodeURIComponent(state.apiKey)}&l18=${encodeURIComponent(sym.l18)}&type=1`;
+              const url = buildBrsProxyUrl('/Tsetmc/History.php', { l18: sym.l18, type: 1 });
               const res = await techRateLimitedFetch(url, 12000);
               if (res.ok) {
                 const raw = await res.json();
@@ -12755,7 +12890,7 @@
         });
 
         $('refreshBtn').addEventListener('click', async () => {
-          if (state.mode === 'live' && state.apiKey) {
+          if (state.mode === 'live' && hasLiveAccess()) {
             await fetchLiveData(true);
           } else {
             loadDemoData(false);
@@ -13092,6 +13227,88 @@
           loadDemoData(false);
           syncSettingsButtons();
         });
+        if ($('srcWorkerBtn')) {
+          $('srcWorkerBtn').addEventListener('click', () => {
+            state.apiSource = 'worker';
+            state.mode = 'live';
+            store.set(STORAGE_KEYS.apiSource, 'worker');
+            store.set(STORAGE_KEYS.mode, 'live');
+            syncSettingsButtons();
+            updateStatusUI();
+            fetchLiveData(true);
+          });
+        }
+        if ($('srcDirectBtn')) {
+          $('srcDirectBtn').addEventListener('click', () => {
+            state.apiSource = 'direct';
+            store.set(STORAGE_KEYS.apiSource, 'direct');
+            syncSettingsButtons();
+            updateStatusUI();
+          });
+        }
+        if ($('toggleWorkerTokenBtn')) {
+          $('toggleWorkerTokenBtn').addEventListener('click', () => {
+            const inp = $('workerTokenInput');
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            $('toggleWorkerTokenBtn').textContent = show ? 'مخفی' : 'نمایش';
+          });
+        }
+        if ($('saveWorkerBtn')) {
+          $('saveWorkerBtn').addEventListener('click', () => {
+            const u = ($('workerUrlInput').value || '').trim().replace(/\/+$/, '') || DEFAULT_WORKER_URL;
+            const tok = ($('workerTokenInput').value || '').trim();
+            state.workerUrl = u;
+            state.workerToken = tok;
+            store.set(STORAGE_KEYS.workerUrl, u);
+            store.set(STORAGE_KEYS.workerToken, tok);
+            syncSettingsButtons();
+            updateStatusUI();
+            showToast('تنظیمات Worker ذخیره شد');
+            fetchLiveData(true);
+          });
+        }
+        if ($('resetWorkerBtn')) {
+          $('resetWorkerBtn').addEventListener('click', () => {
+            state.workerUrl = DEFAULT_WORKER_URL;
+            state.workerToken = '';
+            store.set(STORAGE_KEYS.workerUrl, DEFAULT_WORKER_URL);
+            store.remove(STORAGE_KEYS.workerToken);
+            syncSettingsButtons();
+            showToast('آدرس Worker به پیش‌فرض بازنشانی شد');
+          });
+        }
+        if ($('testWorkerBtn')) {
+          $('testWorkerBtn').addEventListener('click', async () => {
+            const box = $('workerTestResult');
+            const chip = $('workerStatusChip');
+            const healthUrl = `${getWorkerBaseUrl()}/api/health`;
+            renderTestDiagnostic(box, true, 'در حال بررسی سلامت Worker...', '', healthUrl);
+            try {
+              const res = await rateLimitedFetch(healthUrl, 10000);
+              if (!res.ok) {
+                if (chip) { chip.textContent = 'خطا'; chip.style.color = 'var(--red)'; }
+                renderTestDiagnostic(box, false, `پاسخ غیرمنتظره HTTP ${res.status}`, '', healthUrl);
+                return;
+              }
+              const h = await res.json();
+              if (h && h.ok) {
+                if (chip) { chip.textContent = h.service || 'متصل'; chip.style.color = 'var(--green)'; }
+                const snapInfo = h.snapshot
+                  ? `آپدیت: ${h.snapshot.tehranTime} • سن: ${h.snapshot.ageSec}ثانیه`
+                  : 'هنوز اسنپ‌شاتی ذخیره نشده (با اولین فراخوانی ساخته می‌شود)';
+                const detail = `بازار: ${h.marketOpen ? 'باز' : 'بسته'} | KV: ${h.hasKv ? '✓' : '✗'} | کلید: ${h.hasKey ? '✓' : '✗'} | رمز دعوت: ${h.authEnabled ? 'فعال' : 'غیرفعال'} | ${snapInfo}`;
+                renderTestDiagnostic(box, true, 'اتصال به Worker اشتراکی برقرار است', detail, healthUrl);
+              } else {
+                if (chip) { chip.textContent = 'خطا'; chip.style.color = 'var(--red)'; }
+                renderTestDiagnostic(box, false, 'پاسخ سلامت نامعتبر است', '', healthUrl);
+              }
+            } catch (e) {
+              if (chip) { chip.textContent = 'قطع'; chip.style.color = 'var(--red)'; }
+              renderTestDiagnostic(box, false, mapFriendlyFetchError(e), e?.message || '', healthUrl);
+            }
+          });
+        }
         $('modeLiveBtn').addEventListener('click', () => {
           state.mode = 'live';
           store.set(STORAGE_KEYS.mode, 'live');
@@ -13140,7 +13357,7 @@
         loadTechCache();
         bindEvents();
         setupAutoRefresh();
-        if (state.mode === 'live' && state.apiKey) {
+        if (state.mode === 'live' && hasLiveAccess()) {
           fetchLiveData(false);
         } else {
           loadDemoData(true);
