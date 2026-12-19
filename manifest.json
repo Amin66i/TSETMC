@@ -1,0 +1,26 @@
+{
+  "name": "myTSE",
+  "short_name": "myTSE",
+  "description": "تابلوخوانی و اسکرینر هوشمند بورس ایران",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#f5f0ea",
+  "theme_color": "#f5f0ea",
+  "icons": [
+    {
+      "src": "./icon.JPEG",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.JPEG",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
