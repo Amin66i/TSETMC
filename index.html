@@ -1728,16 +1728,16 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin: -2px 0 10px;
-      padding-bottom: 4px;
+      margin: -2px 0 12px;
       overflow: visible;
     }
     .quick-action-btn {
       height: 38px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(35, 25, 18, 0.09);
-      box-shadow: 0 3px 10px rgba(35, 25, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: var(--glass-chip);
+      border: 1px solid var(--glass-border);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(20px) saturate(145%);
       -webkit-backdrop-filter: blur(20px) saturate(145%);
       color: var(--text);
@@ -4219,6 +4219,47 @@
       text-align: center;
       font-size: 12px;
       color: var(--text-muted);
+    }
+
+    /* Fix flickering/vanishing native scroll indicator on iOS WebKit inside glass sheets (mobile only) */
+    @media (max-width: 767px) {
+      .bottom-sheet,
+      .bottom-sheet .sheet-body,
+      #detailSheet,
+      #detailSheet .sheet-body,
+      #pulseSheet,
+      #pulseSheet .sheet-body,
+      #settingsSheet,
+      #settingsSheet .sheet-body,
+      #heatmapSheet,
+      #heatmapSheet .sheet-body,
+      .bottom-sheet .ptbl-wrap,
+      #heatmapSheet .hm-custom-panel {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .bottom-sheet::-webkit-scrollbar,
+      .bottom-sheet .sheet-body::-webkit-scrollbar,
+      #detailSheet::-webkit-scrollbar,
+      #detailSheet .sheet-body::-webkit-scrollbar,
+      #pulseSheet::-webkit-scrollbar,
+      #pulseSheet .sheet-body::-webkit-scrollbar,
+      #settingsSheet::-webkit-scrollbar,
+      #settingsSheet .sheet-body::-webkit-scrollbar,
+      #heatmapSheet::-webkit-scrollbar,
+      #heatmapSheet .sheet-body::-webkit-scrollbar,
+      .bottom-sheet .ptbl-wrap::-webkit-scrollbar,
+      #heatmapSheet .hm-custom-panel::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      .bottom-sheet .sheet-body,
+      .bottom-sheet .ptbl-wrap {
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        isolation: isolate;
+      }
     }
   </style>
 </head>
