@@ -5328,7 +5328,7 @@
 
       <div class="field-group">
         <div class="field-label"><span>بروزرسانی خودکار در ساعات بازار</span></div>
-        <div class="field-hint">شنبه تا چهارشنبه، ساعت ۰۹:۰۰ تا ۱۲:۳۰ به وقت تهران (با کش سبک ۶۰ ثانیه‌ای برای حفظ سهمیه API).</div>
+        <div class="field-hint">شنبه تا چهارشنبه، ساعت ۰۹:۰۰ تا ۱۲:۳۰ به وقت تهران (با کش سبک ۳ دقیقه‌ای برای حفظ سهمیه API).</div>
         <div class="seg-control">
           <button class="seg-btn" data-autorefresh="0" type="button">خاموش</button>
           <button class="seg-btn" data-autorefresh="60" type="button">هر ۱ دقیقه</button>
@@ -5619,8 +5619,8 @@
         theme: store.get(STORAGE_KEYS.theme, 'light'),
         apiKey: store.get(STORAGE_KEYS.apiKey, ''),
         unit: store.get(STORAGE_KEYS.unit, 'toman'), // 'toman' | 'rial'
-        autoRefreshSec: parseInt(store.get(STORAGE_KEYS.autoRefresh, '0'), 10) || 0,
-        cacheTtlSec: parseInt(store.get(STORAGE_KEYS.cacheTtl, '60'), 10) || 60,
+        autoRefreshSec: (() => { const v = store.get(STORAGE_KEYS.autoRefresh, null); return v === null ? 180 : (parseInt(v, 10) || 0); })(),
+        cacheTtlSec: parseInt(store.get(STORAGE_KEYS.cacheTtl, '180'), 10) || 180,
         mode: store.get(STORAGE_KEYS.mode, store.get(STORAGE_KEYS.apiKey, '') ? 'live' : 'demo'),
         watchlist: new Set(store.getJson(STORAGE_KEYS.watchlist, ['فولاد', 'فملی', 'وبملت', 'اهرم'])),
         activeTab: 'screener',
