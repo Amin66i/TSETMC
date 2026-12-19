@@ -1555,7 +1555,7 @@
     .range-track {
       height: 7px;
       border-radius: 99px;
-      background: linear-gradient(90deg, rgba(225,29,72,0.34), rgba(148,163,184,0.20), rgba(16,185,129,0.38));
+      background: linear-gradient(90deg, rgba(220, 68, 78, 0.80) 0%, rgba(220, 224, 232, 0.45) 50%, rgba(22, 163, 74, 0.82) 100%);
       position: relative;
     }
     .range-caliper-track {
@@ -1590,6 +1590,138 @@
     [data-theme="dark"] .range-caliper-line::after {
       background: rgba(203, 213, 225, 0.58);
     }
+    .ai-spark-btn {
+      appearance: none;
+      border: 1px solid rgba(120, 128, 160, 0.16);
+      background: rgba(120, 128, 160, 0.08);
+      color: #18181b;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .ai-spark-btn:active { transform: scale(0.91); }
+    .ai-spark-btn.active {
+      background: rgba(120, 128, 160, 0.15);
+      border-color: rgba(129, 140, 248, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 6px rgba(99, 102, 241, 0.12);
+    }
+    [data-theme="dark"] .ai-spark-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: rgba(249, 244, 236, 0.92);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    [data-theme="dark"] .ai-spark-btn.active {
+      background: rgba(167, 139, 250, 0.18);
+      border-color: rgba(167, 139, 250, 0.36);
+    }
+    .ai-accordion {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-bottom: 0;
+      transition: grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-bottom 0.22s ease;
+    }
+    .ai-accordion.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 10px;
+    }
+    .ai-accordion-inner {
+      overflow: hidden;
+    }
+    .ai-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 12px 13px;
+      box-shadow: 0 6px 20px rgba(35, 25, 18, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+    }
+    [data-theme="dark"] .ai-card {
+      background: rgba(28, 28, 34, 0.72);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .ai-card-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ai-card-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.2px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .ai-card-title svg { color: #18181b; }
+    [data-theme="dark"] .ai-card-title svg { color: rgba(249, 244, 236, 0.92); }
+    .ai-hdr-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ai-mini-btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-chip);
+      color: var(--text-muted);
+      height: 24px;
+      min-width: 24px;
+      border-radius: 999px;
+      padding: 0 7px;
+      font-family: var(--font-fa);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ai-sec-block {
+      padding: 7px 0;
+      border-top: 1px dashed var(--divider);
+    }
+    .ai-sec-block:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+    .ai-sec-lbl {
+      font-size: 10.8px;
+      font-weight: 800;
+      color: #4F46E5;
+      margin-bottom: 3px;
+    }
+    [data-theme="dark"] .ai-sec-lbl { color: #A5B4FC; }
+    .ai-sec-txt {
+      font-size: 11.4px;
+      line-height: 1.72;
+      color: var(--text-primary);
+      opacity: 0.94;
+    }
+    .ai-loading-pulse {
+      font-size: 11.3px;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 8px 0 4px;
+      animation: aiPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes aiPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
     .sector-pill-btn {
       appearance: none;
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -5297,6 +5429,11 @@
       <div style="min-width:0">
         <div class="ticker-row">
           <h2 id="detailTicker" class="ticker" style="font-size:20px;">-</h2>
+          <button id="detailAiBtn" class="ai-spark-btn" type="button" aria-label="شناخت و تحلیل نماد" aria-expanded="false" title="شناخت و تحلیل نماد">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.5C12.5 7.6 16.4 11.5 21.5 12C16.4 12.5 12.5 16.4 12 21.5C11.5 16.4 7.6 12.5 2.5 12C7.6 11.5 11.5 7.6 12 2.5Z"/>
+            </svg>
+          </button>
           <span id="detailQueueBadge"></span>
         </div>
         <div id="detailCompany" class="company-name" style="max-width:none; font-size:12.5px;"></div>
@@ -7693,13 +7830,13 @@
         let statusText = 'محاسبه بر اساس اسنپ‌شات لحظه‌ای تابلو • برچسب «کدبه‌کد احتمالی» تخمینی است';
         let statusCls = '';
         if (en.status === 'running') {
-          statusText = `در حال تحلیل عمیق ${fmtInt(en.total)} نماد برتر... (${fmtInt(en.done)}/${fmtInt(en.total)})`;
+          statusText = `در حال شناخت و تحلیل نماد ${fmtInt(en.total)} نماد برتر... (${fmtInt(en.done)}/${fmtInt(en.total)})`;
           statusCls = 'running';
         } else if (en.status === 'done' && en.isDemo) {
-          statusText = 'تحلیل عمیق نمونه (Demo) • میانگین ماهانه و ریزمعاملات شبیه‌سازی‌شده';
+          statusText = 'شناخت و تحلیل نماد نمونه (Demo) • میانگین ماهانه و ریزمعاملات شبیه‌سازی‌شده';
           statusCls = 'done';
         } else if (en.status === 'done' && en.total > 0) {
-          statusText = 'تحلیل عمیق کامل شد • میانگین ماهانه و ریزمعاملات واقعی';
+          statusText = 'شناخت و تحلیل نماد کامل شد • میانگین ماهانه و ریزمعاملات واقعی';
           statusCls = 'done';
         }
         bar.innerHTML = `
@@ -10624,6 +10761,12 @@
 
           ${navBoxHtml}
 
+          <div class="ai-accordion" id="detailAiAccordion" aria-hidden="true">
+            <div class="ai-accordion-inner">
+              <div class="ai-card" id="detailAiCard"></div>
+            </div>
+          </div>
+
           <div class="sheet-price-box">
             <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px;">
               <div>
@@ -11986,6 +12129,11 @@
       function openDetail(symbolId) {
         const s = state.symbols.find(x => x.l18 === symbolId);
         if (!s) return;
+        aiOpenSymbol = null;
+        if ($('detailAiBtn')) {
+          $('detailAiBtn').classList.remove('active');
+          $('detailAiBtn').setAttribute('aria-expanded', 'false');
+        }
         state.selectedSymbolId = symbolId;
         state.detailTab = 'overview';
         renderDetailSheet(s);
@@ -13625,6 +13773,169 @@
         } catch {}
       }
 
+      // === Deep AI Analysis (Gemini via Cloudflare Worker) ===
+      const AI_LOCAL_CACHE_KEY = 'mytse_ai_analysis_v1';
+      const AI_LOCAL_TTL_MS = 24 * 3600 * 1000;
+      const aiSessionCache = new Map();
+      let aiOpenSymbol = null;
+
+      function readAiCache(symName) {
+        const mem = aiSessionCache.get(symName);
+        if (mem && (Date.now() - mem.savedAt) < AI_LOCAL_TTL_MS) return mem.data;
+        try {
+          const all = store.getJson(AI_LOCAL_CACHE_KEY, {}) || {};
+          const entry = all[symName];
+          if (entry && (Date.now() - entry.savedAt) < AI_LOCAL_TTL_MS) {
+            aiSessionCache.set(symName, entry);
+            return entry.data;
+          }
+        } catch {}
+        return null;
+      }
+
+      function writeAiCache(symName, data) {
+        const entry = { savedAt: Date.now(), data };
+        aiSessionCache.set(symName, entry);
+        try {
+          const all = store.getJson(AI_LOCAL_CACHE_KEY, {}) || {};
+          const keys = Object.keys(all);
+          if (keys.length > 40) delete all[keys[0]];
+          all[symName] = entry;
+          store.setJson(AI_LOCAL_CACHE_KEY, all);
+        } catch {}
+      }
+
+      function renderAiCardShell(bodyHtml, isBusy = false) {
+        const card = $('detailAiCard');
+        if (!card) return;
+        card.innerHTML = `
+          <div class="ai-card-hdr">
+            <span class="ai-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5C12.5 7.6 16.4 11.5 21.5 12C16.4 12.5 12.5 16.4 12 21.5C11.5 16.4 7.6 12.5 2.5 12C7.6 11.5 11.5 7.6 12 2.5Z"/>
+              </svg>
+              شناخت و تحلیل نماد
+            </span>
+            <span class="ai-hdr-actions">
+              <button type="button" class="ai-mini-btn" id="aiRefreshBtn" title="بروزرسانی مجدد" ${isBusy ? 'disabled' : ''}>↻</button>
+              <button type="button" class="ai-mini-btn" id="aiCollapseBtn" title="بستن">بستن</button>
+            </span>
+          </div>
+          ${bodyHtml}
+        `;
+        $('aiCollapseBtn')?.addEventListener('click', () => setAiAccordionOpen(false));
+        $('aiRefreshBtn')?.addEventListener('click', () => {
+          const s = state.symbols.find(x => x.l18 === state.selectedSymbolId);
+          if (s) loadSymbolDeepAnalysis(s, true);
+        });
+      }
+
+      function renderAiAnalysisResult(data) {
+        const a = data?.analysis || {};
+        const blocks = [
+          ['معرفی و دارایی‌های اصلی', a.intro],
+          ['وضعیت بنیادی و ارزش‌گذاری', a.fundamental],
+          ['محرک‌های اقتصادی و ریسک‌ها', a.macro],
+          ['جمع‌بندی کوتاه', a.verdict],
+        ].filter(([, txt]) => txt && String(txt).trim());
+
+        if (!blocks.length) {
+          renderAiCardShell('<div class="ai-sec-txt" style="color:var(--text-muted);">متنی برای نمایش دریافت نشد.</div>');
+          return;
+        }
+        const html = blocks.map(([lbl, txt]) => `
+          <div class="ai-sec-block">
+            <div class="ai-sec-lbl">${escapeHtml(lbl)}</div>
+            <div class="ai-sec-txt">${escapeHtml(txt)}</div>
+          </div>
+        `).join('');
+        renderAiCardShell(html);
+      }
+
+      function setAiAccordionOpen(open) {
+        const acc = $('detailAiAccordion');
+        const btn = $('detailAiBtn');
+        if (acc) {
+          acc.classList.toggle('open', Boolean(open));
+          acc.setAttribute('aria-hidden', open ? 'false' : 'true');
+        }
+        if (btn) {
+          btn.classList.toggle('active', Boolean(open));
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (!open) aiOpenSymbol = null;
+      }
+
+      async function loadSymbolDeepAnalysis(s, forceRefresh = false) {
+        if (!s) return;
+        aiOpenSymbol = s.l18;
+        setAiAccordionOpen(true);
+
+        if (!isWorkerMode()) {
+          renderAiCardShell('<div class="ai-sec-txt" style="color:var(--text-muted);">شناخت و تحلیل نماد در حالت اشتراکی Worker فعال است. از تنظیمات، روش اتصال را روی «اشتراکی Worker» بگذار.</div>');
+          return;
+        }
+        if (state.mode !== 'live') {
+          renderAiCardShell('<div class="ai-sec-txt" style="color:var(--text-muted);">در حالت دیتای نمونه، تحلیل زنده غیرفعال است.</div>');
+          return;
+        }
+
+        if (!forceRefresh) {
+          const cached = readAiCache(s.l18);
+          if (cached) {
+            renderAiAnalysisResult(cached);
+            return;
+          }
+        }
+
+        renderAiCardShell('<div class="ai-loading-pulse" id="aiLoadingMsg">در حال آماده‌سازی شناخت و تحلیل نماد...</div>', true);
+        const slowHintTimer = setTimeout(() => {
+          const msgEl = $('aiLoadingMsg');
+          if (msgEl && state.selectedSymbolId === s.l18 && aiOpenSymbol === s.l18) {
+            msgEl.textContent = 'در حال تحلیل داده‌های زنده و تولید گزارش...';
+          }
+        }, 8000);
+
+        const base = getWorkerBaseUrl();
+        const params = new URLSearchParams({
+          symbol: s.l18,
+          l30: s.l30 || '',
+          cs: s.cs || '',
+          pl: Number.isFinite(s.pl) ? String(s.pl) : '',
+          pc: Number.isFinite(s.pc) ? String(s.pc) : '',
+          plp: Number.isFinite(s.plp) ? String(s.plp) : '',
+          eps: Number.isFinite(s.eps) ? String(s.eps) : '',
+          pe: Number.isFinite(s.pe) ? String(s.pe) : '',
+        });
+        if (forceRefresh) params.set('refresh', '1');
+        const url = `${base}/api/ai/analyze?${params.toString()}`;
+
+        try {
+          const authHdr = buildWorkerHeaders(url);
+          const fetchOpts = Object.keys(authHdr).length ? { headers: authHdr } : {};
+          const res = await fetchWithTimeout(url, fetchOpts, 55000);
+          clearTimeout(slowHintTimer);
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || !json.ok) {
+            renderAiCardShell(`<div class="ai-sec-txt" style="color:var(--red);">${escapeHtml(json.error || `خطای سرور (HTTP ${res.status})`)}</div>`);
+            return;
+          }
+          writeAiCache(s.l18, json);
+          if (state.selectedSymbolId === s.l18 && aiOpenSymbol === s.l18) {
+            renderAiAnalysisResult(json);
+          }
+        } catch (err) {
+          clearTimeout(slowHintTimer);
+          if (state.selectedSymbolId === s.l18 && aiOpenSymbol === s.l18) {
+            const rawMsg = String(err?.message || '');
+            const friendly = /load failed|failed to fetch|networkerror/i.test(rawMsg)
+              ? 'ارتباط با سرور تحلیل برقرار نشد (احتمالاً محدودیت CORS پیش‌نمایش یا قطع بودن موقت شبکه/Worker). لطفاً از آدرس اصلی گیت‌هاب تست کن یا پس از Deploy نسخه جدید Worker دوباره امتحان کن.'
+              : (rawMsg || 'خطا در ارتباط با سرور تحلیل.');
+            renderAiCardShell(`<div class="ai-sec-txt" style="color:var(--red);">${escapeHtml(friendly)}</div>`);
+          }
+        }
+      }
+
       // Initialize App
       function init() {
         applyTheme(state.theme);
@@ -13639,6 +13950,21 @@
         }
         if ($('pushToggleBtn')) $('pushToggleBtn').addEventListener('click', toggleWebPushSubscription);
         if ($('pushTestBtn')) $('pushTestBtn').addEventListener('click', sendTestWebPush);
+        if ($('detailAiBtn')) {
+          $('detailAiBtn').addEventListener('click', () => {
+            const s = state.symbols.find(x => x.l18 === state.selectedSymbolId);
+            if (!s) return;
+            // Ensure Overview tab is visible when opening Deep Analysis
+            const ovBtn = $('detailTabsBar')?.querySelector('[data-dtab="overview"]');
+            if (ovBtn && !ovBtn.classList.contains('active')) ovBtn.click();
+            const isOpen = $('detailAiAccordion')?.classList.contains('open') && aiOpenSymbol === s.l18;
+            if (isOpen) {
+              setAiAccordionOpen(false);
+            } else {
+              loadSymbolDeepAnalysis(s, false);
+            }
+          });
+        }
         registerAppServiceWorker().then(() => refreshPushUI());
         setupAutoRefresh();
         const bootPromise = (state.mode === 'live' && hasLiveAccess())
