@@ -281,6 +281,24 @@
       gap: 5px;
       flex-shrink: 0;
     }
+    @media (max-width: 430px) {
+      .brand-sub {
+        font-size: 8.3px;
+        letter-spacing: -0.025em;
+      }
+      .header-actions {
+        gap: 4px;
+      }
+      #openSettingsBtn {
+        padding: 0 8.5px;
+        font-size: 11px;
+        gap: 4px;
+      }
+      .header-actions .icon-btn {
+        width: 31px;
+        height: 31px;
+      }
+    }
     .glass-btn {
       appearance: none;
       border: 1px solid var(--glass-border);
@@ -615,9 +633,11 @@
       align-items: center;
       gap: 7px;
       overflow-x: auto;
-      padding: 6px 2px 14px;
+      padding: 6px 2px 14px 18px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 26px), transparent 100%);
+      mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 26px), transparent 100%);
     }
     .chips-scroll::-webkit-scrollbar { display: none; }
     .chip {
@@ -727,17 +747,113 @@
       max-width: min(300px, calc(100vw - 28px));
       max-height: 290px;
       overflow-y: auto;
-      background: var(--sheet-bg);
-      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.60);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       border-radius: 18px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: 0 12px 32px rgba(35, 25, 18, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
       padding: 6px;
       display: none;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top left;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+      will-change: transform, opacity;
       z-index: 50;
+      -webkit-overflow-scrolling: touch;
     }
-    .popover-menu.open { display: block; }
+    [data-theme="dark"] .popover-menu {
+      background: rgba(28, 24, 22, 0.66);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .popover-menu.open {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    /* Shared portal popover for Pulse / Tech / Heatmap dropdowns */
+    .popover-menu.global-portal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      min-width: 196px;
+      max-width: min(280px, calc(100vw - 24px));
+      max-height: min(320px, 56vh);
+      transform-origin: top center;
+      pointer-events: none;
+    }
+    .popover-menu.global-portal.open {
+      pointer-events: auto;
+    }
+    .glass-select-trigger {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.64);
+      color: var(--text-primary);
+      font-family: var(--font-fa);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px 7px 10px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      cursor: pointer;
+      min-height: 34px;
+      max-width: 100%;
+      box-shadow: 0 3px 10px rgba(35, 25, 18, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      transition: transform 0.14s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .glass-select-trigger:active { transform: scale(0.97); }
+    .glass-select-trigger .gst-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .glass-select-trigger .gst-chev {
+      flex-shrink: 0;
+      opacity: 0.65;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-select-trigger[aria-expanded="true"] .gst-chev {
+      transform: rotate(180deg);
+    }
+    [data-theme="dark"] .glass-select-trigger {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      color: var(--text-primary);
+    }
+    .hm-field .glass-select-trigger,
+    .tech-controls-row .glass-select-trigger {
+      width: 100%;
+    }
+    .sync-toolbar .glass-select-trigger {
+      min-width: 122px;
+      max-width: 170px;
+    }
+    select.glass-select-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
     .pop-item {
       width: 100%;
       border: none;
@@ -1439,16 +1555,118 @@
     .range-track {
       height: 7px;
       border-radius: 99px;
-      background: linear-gradient(90deg, rgba(220,38,38,0.28), rgba(148,163,184,0.22), rgba(22,163,74,0.32));
+      background: linear-gradient(90deg, rgba(225,29,72,0.34), rgba(148,163,184,0.20), rgba(16,185,129,0.38));
       position: relative;
     }
+    .range-caliper-track {
+      position: relative;
+      height: 6px;
+      margin-top: 5px;
+      pointer-events: none;
+    }
+    .range-caliper-line {
+      position: absolute;
+      top: 2px;
+      height: 1.5px;
+      border-radius: 99px;
+      background: rgba(71, 85, 105, 0.55);
+    }
+    .range-caliper-line::before,
+    .range-caliper-line::after {
+      content: "";
+      position: absolute;
+      top: -1.5px;
+      width: 1.5px;
+      height: 4.5px;
+      border-radius: 99px;
+      background: rgba(71, 85, 105, 0.65);
+    }
+    .range-caliper-line::before { left: 0; }
+    .range-caliper-line::after { right: 0; }
+    [data-theme="dark"] .range-caliper-line {
+      background: rgba(203, 213, 225, 0.46);
+    }
+    [data-theme="dark"] .range-caliper-line::before,
+    [data-theme="dark"] .range-caliper-line::after {
+      background: rgba(203, 213, 225, 0.58);
+    }
+    .sector-pill-btn {
+      appearance: none;
+      border: 1px solid rgba(0, 122, 255, 0.18);
+      background: rgba(0, 122, 255, 0.08);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-family: var(--font-fa);
+      font-size: 10.8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .sector-pill-btn:active { transform: scale(0.96); }
+    .detail-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+    .detail-upd-time { font-size: 10.2px; color: var(--text-muted); font-weight: 600; }
+    .alert-fixed-tag {
+      display: inline-flex; align-items: center;
+      font-size: 9px; font-weight: 700;
+      padding: 1px 6px; border-radius: 999px;
+      background: rgba(100, 116, 139, 0.14);
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .card-status-pill {
+      display: inline-flex; align-items: center;
+      font-size: 9.8px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(100, 116, 139, 0.11);
+      color: var(--text-muted);
+      border: 1px solid rgba(100, 116, 139, 0.14);
+      white-space: nowrap;
+    }
+    .card-status-pill.pos { background: rgba(5, 150, 105, 0.12); color: #047857; border-color: rgba(5, 150, 105, 0.22); }
+    .card-status-pill.neg { background: rgba(225, 29, 72, 0.11); color: #BE123C; border-color: rgba(225, 29, 72, 0.20); }
+    [data-theme="dark"] .card-status-pill.pos { color: #6EE7B7; }
+    [data-theme="dark"] .card-status-pill.neg { color: #FDA4AF; }
+    .ptbl-controls {
+      display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px;
+    }
+    .ptbl-search {
+      width: 100%; border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.56);
+      color: var(--text); border-radius: 12px;
+      padding: 7px 11px; font-family: var(--font-fa); font-size: 12px;
+      outline: none;
+    }
+    [data-theme="dark"] .ptbl-search { background: rgba(255, 255, 255, 0.08); }
+    .ptbl-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+    .ptbl-chips::-webkit-scrollbar { display: none; }
+    .ptbl-chip {
+      flex: 0 0 auto; border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.55); color: var(--text-muted);
+      border-radius: 999px; padding: 4px 10px; font-family: var(--font-fa);
+      font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .ptbl-chip.active {
+      background: var(--blue); color: #fff; border-color: transparent;
+    }
+    [data-theme="dark"] .ptbl-chip { background: rgba(255,255,255,0.08); color: rgba(249,244,236,0.72); }
+    .ptbl-more-btn {
+      width: 100%; margin-top: 8px; border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.65); color: var(--text);
+      border-radius: 12px; padding: 9px 12px; font-family: var(--font-fa);
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    [data-theme="dark"] .ptbl-more-btn { background: rgba(255,255,255,0.08); }
     .range-dot {
       position: absolute;
       top: 50%;
       width: 13px;
       height: 13px;
       border-radius: 50%;
-      transform: translate(50%, -50%);
+      transform: translate(-50%, -50%);
       border: 2px solid #fff;
       box-shadow: 0 2px 6px rgba(0,0,0,0.28);
     }
@@ -2083,15 +2301,15 @@
     .ptbl-wrap {
       width: 100%;
       overflow-x: auto;
+      overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      padding: 0;
       border-radius: 16px;
       border: 1px solid rgba(35, 25, 18, 0.09);
-      background: rgba(255, 255, 255, 0.64);
-      box-shadow: 0 4px 16px rgba(35, 25, 18, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: 0 6px 20px rgba(35, 25, 18, 0.06);
+      background: rgba(255, 252, 247, 0.88);
       max-height: 62vh;
-      overflow-y: auto;
+      contain: layout style;
     }
     [data-theme="dark"] .ptbl-wrap {
       background: rgba(26, 22, 20, 0.68);
@@ -2157,9 +2375,7 @@
       z-index: 4;
     }
     .ptbl tbody td.sticky-col {
-      background: rgba(255, 252, 247, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 252, 247, 0.97);
       font-weight: 800;
       color: var(--text);
     }
@@ -4662,6 +4878,8 @@
       top: max(14px, env(safe-area-inset-top, 14px));
       left: 50%;
       transform: translate(-50%, -130%);
+      touch-action: none;
+      will-change: transform, opacity;
       z-index: 260;
       max-width: min(92vw, 420px);
       width: calc(100% - 28px);
@@ -5046,7 +5264,10 @@
           <span id="detailQueueBadge"></span>
         </div>
         <div id="detailCompany" class="company-name" style="max-width:none; font-size:12.5px;"></div>
-        <span id="detailSector" class="sector-tag" style="max-width:none;"></span>
+        <div class="detail-meta-row">
+          <button id="detailSectorBtn" class="sector-pill-btn" type="button" title="مشاهده این صنعت در جدول رصد لحظه‌ای"><span id="detailSectorName">-</span><span aria-hidden="true">←</span></button>
+          <span id="detailUpdatedTime" class="detail-upd-time"></span>
+        </div>
       </div>
       <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
         <button class="star-btn" id="detailStarBtn" type="button" aria-label="افزودن به دیده‌بان" style="width:34px; height:34px;"></button>
@@ -5246,7 +5467,7 @@
     <div class="sheet-header">
       <div>
         <h2 id="alertSheetTitle" style="font-size:17px; font-weight:800;">هشدارهای زنده بازار</h2>
-        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">ذخیره‌شده روی دستگاه • تا ۱۵۰ هشدار آخر (بدون تکرار ۱۵ دقیقه‌ای)</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">ذخیره‌شده روی دستگاه • تا ۱۵۰ هشدار آخر (هوشمند بدون تکرار)</div>
       </div>
       <button class="glass-btn icon-btn" id="alertCloseBtn" type="button" aria-label="بستن" style="width:34px; height:34px; font-size:18px;">×</button>
     </div>
@@ -5488,7 +5709,7 @@
           const po1 = isSellQ ? pmin : Math.min(pmax, pl + 10);
           return Object.assign({
             l18, l30, cs, time:'12:29:54',
-            py, pf, pl, pc, pmin, pmax, tvol, tval, tno: Math.max(500, Math.round(tvalB * 85)), bvol,
+            py, pf, pl, pc, pmin, pmax, tmin: pmin, tmax: pmax, tvol, tval, tno: Math.max(500, Math.round(tvalB * 85)), bvol,
             pe, eps: pe > 0 ? Math.round(pc / pe) : -Math.round(pc * 0.05),
             Buy_CountI: buyCountI, Sell_CountI: sellCountI, Buy_CountN: 12, Sell_CountN: 15,
             Buy_I_Volume: buyIVol, Sell_I_Volume: sellIVol, Buy_N_Volume: buyNVol, Sell_N_Volume: sellNVol,
@@ -5662,6 +5883,9 @@
         pulseScope: 'all',
         pulseView: 'summary',
         pulseTableSortKey: 'tval',
+        pulseTableLimit: 80,
+        pulseTableFilter: 'all',
+        pulseTableSearch: '',
         pulseTableSortDir: 'desc',
         txThresholdToman: 300e6,
         hmPreset: 'tval',
@@ -5749,8 +5973,11 @@
         const pc = toNum(raw.pc ?? raw.close_price ?? raw.final_price ?? py);
         const pl = toNum(raw.pl ?? raw.last_price ?? pc);
         const pf = toNum(raw.pf ?? raw.first_price ?? pc);
-        const pmin = toNum(raw.pmin ?? raw.low_allowed ?? raw.tmin ?? 0);
-        const pmax = toNum(raw.pmax ?? raw.high_allowed ?? raw.tmax ?? 0);
+        const allowedMin = toNum(raw.tmin ?? raw.low_allowed ?? 0);
+        const allowedMax = toNum(raw.tmax ?? raw.high_allowed ?? 0);
+        const pminIsAllowed = allowedMin > 0 && allowedMax > allowedMin;
+        const pmin = pminIsAllowed ? allowedMin : toNum(raw.pmin ?? raw.low ?? 0);
+        const pmax = pminIsAllowed ? allowedMax : toNum(raw.pmax ?? raw.high ?? 0);
 
         const tvol = toNum(raw.tvol ?? raw.volume);
         const tval = toNum(raw.tval ?? raw.value);
@@ -5860,7 +6087,7 @@
 
         return {
           l18, l30, cs, time,
-          py, pc, pl, pf, pmin, pmax,
+          py, pc, pl, pf, pmin, pmax, pminIsAllowed,
           lowDay, highDay, pfp, pminp, pmaxp,
           plp, pcp, rangeDiffPct, distToMaxPct,
           tvol, tval, tno, bvol, volToBase,
@@ -6074,7 +6301,7 @@
         if (!force) {
           const cached = store.getJson(STORAGE_KEYS.cacheData, null);
           if (cached && cached.ts && (Date.now() - cached.ts) < state.cacheTtlSec * 1000 && Array.isArray(cached.symbols) && cached.symbols.length) {
-            state.symbols = cached.symbols;
+            state.symbols = cached.symbols.filter(x => !isBlockOrWholesaleSymbol(x));
             state.indices = cached.indices || DEMO_INDICES;
             state.lastUpdated = new Date(cached.ts);
             state.lastError = '';
@@ -6125,7 +6352,7 @@
             // Non-blocking fallback for indices
           }
 
-          state.symbols = normalized;
+          state.symbols = normalized.filter(x => !isBlockOrWholesaleSymbol(x));
           state.indices = indices;
           state.lastUpdated = new Date();
           state.mode = 'live';
@@ -6456,13 +6683,13 @@
               rawScore += 12;
               strongSignal = true;
               if (!reasons.some(r => r.id === 'smart_flow')) {
-                reasons.push({ id: 'smart_flow', label: 'پول درشت واقعی', pts: 12 });
+                reasons.push({ id: 'smart_flow', label: 'پول درشت', pts: 12 });
               }
             }
             const sign = bigNetTomanB > 0 ? '+' : '';
-            const lbl = enrich.isDemo ? 'پول درشت (نمونه)' : 'پول درشت واقعی';
+            const lbl = enrich.isDemo ? 'پول درشت (نمونه)' : 'پول درشت';
             detailBadges.push({
-              text: `${lbl}: ${sign}${bigNetTomanB.toFixed(1)}B ت`,
+              text: `${lbl}: ${formatMoneyBidiPlain(bigNetTomanB, true)}`,
               cls: bigNetTomanB > 0 ? 'pos' : 'neg'
             });
           }
@@ -6551,8 +6778,8 @@
           const bigB = en.netBigFlowRial / 1e10;
           if (Math.abs(bigB) >= 0.8) {
             const sign = bigB > 0 ? '+' : '';
-            const lbl = en.isDemo ? 'پول درشت (نمونه)' : 'پول درشت واقعی';
-            badges.push({ text: `${lbl}: ${sign}${bigB.toFixed(1)}B ت`, cls: bigB > 0 ? 'pos' : 'neg' });
+            const lbl = en.isDemo ? 'پول درشت (نمونه)' : 'پول درشت';
+            badges.push({ text: `${lbl}: ${formatMoneyBidiPlain(bigB, true)}`, cls: bigB > 0 ? 'pos' : 'neg' });
           }
         }
         if (en && Number.isFinite(en.distFromYearLow) && en.distFromYearLow >= 0 && en.distFromYearLow <= 12) {
@@ -6564,8 +6791,19 @@
             badges.push({ text: `حباب: ${bub >= 0 ? '+' : ''}${bub.toFixed(1)}٪`, cls: bub <= 0 ? 'pos' : 'neg' });
           }
         }
-        if (en && en.hasDepth5 && !en.isDemo) {
-          badges.push({ text: 'عمق ۵خط', cls: '' });
+        if (s.isBuyQueue) {
+          const qv = (s.bids && s.bids[0] ? (s.bids[0].qd * s.bids[0].pd) : 0) / 1e10;
+          badges.push({ text: qv > 0 ? `صف خرید: ${formatMoneyBidiPlain(qv, false)}` : 'صف خرید', cls: 'pos' });
+        } else if (s.isSellQueue) {
+          const qv = (s.asks && s.asks[0] ? (s.asks[0].qo * s.asks[0].po) : 0) / 1e10;
+          badges.push({ text: qv > 0 ? `صف فروش: ${formatMoneyBidiPlain(qv, false)}` : 'صف فروش', cls: 'neg' });
+        } else {
+          const imbB = (Number(s.orderImbalanceRial) || 0) / 1e10;
+          if (Math.abs(imbB) >= 0.3) {
+            badges.push({ text: `جهت: ${formatMoneyBidiPlain(imbB, true)}`, cls: imbB > 0 ? 'pos' : 'neg' });
+          } else {
+            badges.push({ text: 'متعادل', cls: '' });
+          }
         }
         return badges.slice(0, 3);
       }
@@ -6587,6 +6825,72 @@
           refBtn.classList.toggle('spinning', fe.status === 'running' || Boolean(state.loading));
         }
         if (typeof updateApiUsageUI === 'function') updateApiUsageUI();
+      }
+
+
+      // === GLOBAL HELPERS: Bidi Money, Wholesale Filter, Persian Key Norm ===
+      function formatMoneyBidi(billionVal, showSign = true) {
+        const v = Number(billionVal);
+        if (!Number.isFinite(v)) return '<bdi dir="ltr" style="unicode-bidi:isolate;">—</bdi>';
+        const abs = Math.abs(v);
+        const sign = v < 0 ? '-' : (showSign && v > 0 ? '+' : '');
+        let txt;
+        if (abs >= 1000) {
+          const hemat = abs / 1000;
+          const dec = hemat >= 10 ? 1 : 2;
+          txt = `${sign}${hemat.toFixed(dec)} همت`;
+        } else if (abs >= 1) {
+          txt = `${sign}${abs.toFixed(1)}B ت`;
+        } else if (abs > 0) {
+          txt = `${sign}${Math.round(abs * 1000)}M ت`;
+        } else {
+          txt = '0';
+        }
+        return `<bdi dir="ltr" style="unicode-bidi:isolate;">${txt}</bdi>`;
+      }
+
+      function formatMoneyBidiPlain(billionVal, showSign = true) {
+        const v = Number(billionVal);
+        if (!Number.isFinite(v)) return '—';
+        const abs = Math.abs(v);
+        const sign = v < 0 ? '-' : (showSign && v > 0 ? '+' : '');
+        if (abs >= 1000) {
+          const hemat = abs / 1000;
+          return `\u2066${sign}${hemat.toFixed(hemat >= 10 ? 1 : 2)} همت\u2069`;
+        }
+        if (abs >= 1) return `\u2066${sign}${abs.toFixed(1)}B ت\u2069`;
+        if (abs > 0) return `\u2066${sign}${Math.round(abs * 1000)}M ت\u2069`;
+        return '0';
+      }
+
+      function isBlockOrWholesaleSymbol(sym) {
+        if (!sym) return true;
+        const name = String(sym.l18 ?? sym.ticker ?? sym ?? '').trim();
+        if (!name) return true;
+        // Wholesale/block suffixes like یوتیلیتی2, یاقوت2, یاس2, اعتماد4, مارون2, خساپا3
+        if (/[234۲۳۴]$/.test(name)) return true;
+        // Anomalous -100% / -99.99% placeholders with meaningless price/value
+        if (typeof sym === 'object') {
+          const plp = Number(sym.plp);
+          const pcp = Number(sym.pcp);
+          const tval = Number(sym.tval) || 0;
+          if ((Number.isFinite(plp) && plp <= -99) || (Number.isFinite(pcp) && pcp <= -99)) {
+            if (tval <= 1e8 || Number(sym.pl) <= 1) return true;
+          }
+        }
+        return false;
+      }
+
+      function normalizeFaKey(str) {
+        return String(str || '')
+          .replace(/\u200c/g, '')
+          .replace(/[\s_\-]+/g, '')
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/ة/g, 'ه')
+          .trim()
+          .toLowerCase();
       }
 
       const API_DAILY_LIMIT = 5000;
@@ -6678,10 +6982,10 @@
       }
 
       function savePersistedAlerts() {
-        const now = Date.now();
+        const dKey = todayKey();
         const dedupObj = {};
         for (const [k, v] of alertDedupMap.entries()) {
-          if (now - v < ALERT_DEDUP_MS) dedupObj[k] = v;
+          if (k.startsWith(dKey + ':')) dedupObj[k] = v;
         }
         store.setJson(STORAGE_KEYS.liveAlerts, {
           alerts: (state.alerts || []).slice(0, MAX_PERSISTED_ALERTS),
@@ -6703,14 +7007,21 @@
         }
         alertDedupMap.clear();
         const now = Date.now();
+        const dKey = todayKey();
         if (saved.dedup && typeof saved.dedup === 'object') {
           for (const [k, v] of Object.entries(saved.dedup)) {
-            if (Number.isFinite(v) && (now - v) < ALERT_DEDUP_MS) {
+            if (k.startsWith(dKey + ':') && v && (typeof v === 'object' || Number.isFinite(v))) {
               alertDedupMap.set(k, v);
             }
           }
         }
         updateAlertBadgeUI();
+      }
+
+      function isLiveMarketCurrentlyOpen() {
+        if (state.mode !== 'live') return true;
+        if (typeof isIranMarketHours === 'function' && !isIranMarketHours()) return false;
+        return true;
       }
 
       function renderAlertSheet() {
@@ -6734,7 +7045,7 @@
           <div class="alert-item" data-alert-sym="${escapeHtml(a.symbol)}">
             <div class="alert-item-main">
               <div class="alert-item-top">
-                <span class="alert-sym">${escapeHtml(a.symbol)}</span>
+                <span class="alert-sym">${escapeHtml(a.symbol)}</span>${a.isFixed ? '<span class="alert-fixed-tag">درآمد ثابت</span>' : ''}
                 <span class="alert-badge ${a.cls || ''}">${escapeHtml(a.label)}</span>
               </div>
               <div class="alert-desc">${escapeHtml(a.desc)}</div>
@@ -6746,12 +7057,27 @@
 
       function pushMarketAlert(symbol, type, label, desc, cls, options) {
         const now = (options && options.now) || Date.now();
-        const key = `${symbol}:${type}`;
-        const prevTs = alertDedupMap.get(key) || 0;
-        if (!options || !options.skipDedup) {
-          if (now - prevTs < ALERT_DEDUP_MS) return false;
+        const dKey = todayKey();
+        const isLive = state.mode === 'live';
+        if (isLive && (!options || !options.allowClosed) && !isLiveMarketCurrentlyOpen()) {
+          return false;
         }
-        alertDedupMap.set(key, now);
+        const key = `${dKey}:${symbol}:${type}`;
+        const metricVal = (options && Number.isFinite(options.metricVal)) ? Number(options.metricVal) : null;
+        const prevEntry = alertDedupMap.get(key);
+        if (!options || !options.skipDedup) {
+          if (prevEntry && typeof prevEntry === 'object') {
+            if (metricVal !== null && Number.isFinite(prevEntry.val) && Math.abs(prevEntry.val) > 0) {
+              const changePct = Math.abs(metricVal - prevEntry.val) / Math.abs(prevEntry.val);
+              if (changePct < 0.20) return false;
+            } else {
+              return false;
+            }
+          } else if (typeof prevEntry === 'number' && prevEntry > 0) {
+            return false;
+          }
+        }
+        alertDedupMap.set(key, { ts: now, val: metricVal });
         const dt = new Date(now);
         const timeStr = dt.toTimeString().slice(0, 8);
         const isUnread = activeSheetId !== 'alertSheet';
@@ -6761,8 +7087,10 @@
           label,
           desc,
           cls: cls || '',
+          isFixed: Boolean(options && options.isFixed),
+          metricVal,
           time: timeStr,
-          dateKey: todayKey(),
+          dateKey: dKey,
           ts: now,
           read: !isUnread
         };
@@ -6784,22 +7112,27 @@
       }
 
       function checkAndRecordAlertsForSymbol(s, sig, enrich) {
-        if (!s || !sig) return;
+        if (!s || !sig || isBlockOrWholesaleSymbol(s)) return 0;
+        const isFixed = s.fundType === 'fixed';
         let fired = 0;
         if (sig.score >= 55) {
-          if (pushMarketAlert(s.l18, 'strong_susp', 'تحرک مشکوک قوی', `امتیاز ${Math.round(sig.score)} از ۱۰۰`, 'pos')) fired++;
+          if (pushMarketAlert(s.l18, 'strong_susp', 'تحرک مشکوک قوی', `امتیاز ${Math.round(sig.score)} از ۱۰۰`, 'pos', { isFixed, metricVal: sig.score })) fired++;
         }
         if (enrich && !enrich.isDemo && Number(enrich.bigTradeCount) >= 2 && Number.isFinite(enrich.netBigFlowRial)) {
           const bigB = enrich.netBigFlowRial / 1e10;
-          if (bigB >= 2.0) {
-            if (pushMarketAlert(s.l18, 'big_money', 'پول درشت واقعی', `خالص خرید درشت +${bigB.toFixed(1)}B تومان`, 'pos')) fired++;
+          if (Math.abs(bigB) >= 2.0) {
+            const isBuy = bigB > 0;
+            const title = isBuy ? 'پول درشت' : 'خروج پول درشت';
+            const desc = `${isBuy ? 'خالص خرید درشت' : 'خالص فروش درشت'} ${formatMoneyBidiPlain(bigB, true)}`;
+            if (pushMarketAlert(s.l18, 'big_money', title, desc, isBuy ? 'pos' : 'neg', { isFixed, metricVal: bigB })) fired++;
           }
         }
         if (sig.reasonIds && sig.reasonIds.includes('suspicious_sell_queue')) {
-          if (pushMarketAlert(s.l18, 'sell_queue', 'صف فروش مشکوک', 'فشار صف فروش سنگین با سرانه فروش بالا', 'neg')) fired++;
+          const qValB = (s.asks && s.asks[0] ? (s.asks[0].qo * s.asks[0].po) : 0) / 1e10;
+          if (pushMarketAlert(s.l18, 'sell_queue', 'صف فروش مشکوک', 'فشار صف فروش سنگین با سرانه فروش بالا', 'neg', { isFixed, metricVal: qValB || 1 })) fired++;
         }
         if (enrich && Number.isFinite(enrich.distFromYearLow) && enrich.distFromYearLow >= 0 && enrich.distFromYearLow <= 10 && Number(s.buyPower) >= 1.5) {
-          if (pushMarketAlert(s.l18, 'near_low', 'نزدیک کف سال', `فاصله ${enrich.distFromYearLow.toFixed(1)}٪ از کف سال با قدرت ${Number(s.buyPower).toFixed(2)}x`, '')) fired++;
+          if (pushMarketAlert(s.l18, 'near_low', 'نزدیک کف سال', `فاصله ${enrich.distFromYearLow.toFixed(1)}٪ از کف سال با قدرت ${Number(s.buyPower).toFixed(2)}x`, '', { isFixed, metricVal: enrich.distFromYearLow })) fired++;
         }
         return fired;
       }
@@ -7159,6 +7492,7 @@
       function getFilteredSymbols() {
         const q = state.searchQuery.trim().toLowerCase();
         let list = state.symbols.filter(s => {
+          if (isBlockOrWholesaleSymbol(s)) return false;
           if (state.activeSector !== 'all' && s.cs !== state.activeSector) return false;
           if (q) {
             const hay = `${s.l18} ${s.l30} ${s.cs}`.toLowerCase();
@@ -8295,7 +8629,7 @@
           ctx.clearRect(0, 0, w, h);
 
           const pal = getThemePalette();
-          const pad = { top: 10, right: 8, bottom: 22, left: 44 };
+          const pad = { top: 10, right: 24, bottom: 22, left: 54 };
           const pw = Math.max(40, w - pad.left - pad.right);
           const ph = Math.max(40, h - pad.top - pad.bottom);
           const n = cfg.labels.length;
@@ -8332,7 +8666,9 @@
             ctx.setLineDash([]);
             ctx.beginPath(); ctx.moveTo(pad.left, yy); ctx.lineTo(w - pad.right, yy); ctx.stroke();
             ctx.fillStyle = pal.axisText;
-            ctx.fillText(cfg.yFmt ? cfg.yFmt(val) : val.toFixed(1), pad.left - 5, yy);
+            const rawLbl = String(cfg.yFmt ? cfg.yFmt(val) : val.toFixed(1));
+            const yLbl = '\u2066' + rawLbl + '\u2069';
+            ctx.fillText(yLbl, pad.left - 6, yy);
           }
 
           ctx.textAlign = 'center';
@@ -8341,7 +8677,7 @@
           const xTicks = Math.min(4, n);
           for (let ti = 0; ti < xTicks; ti++) {
             const idx = xTicks === 1 ? 0 : Math.round((ti / (xTicks - 1)) * (n - 1));
-            ctx.fillText(cfg.labels[idx], xAt(idx), pad.top + ph + 6);
+            ctx.fillText('\u2066' + String(cfg.labels[idx]) + '\u2069', xAt(idx), pad.top + ph + 6);
           }
 
           if (cfg.bars && cfg.bars.values && cfg.bars.values.length) {
@@ -8549,8 +8885,8 @@
 
             <div class="sync-card">
               <div class="sync-card-hdr">
-                <span class="sync-card-title">جهت سفارشات (میلیارد ت)</span>
-                <span class="sync-card-badge ${last.chT >= 0 ? 'pos' : 'neg'}" dir="ltr">${last.chT >= 0 ? '+' : ''}${last.chT.toFixed(0)}B</span>
+                <span class="sync-card-title">جهت سفارشات</span>
+                <span class="sync-card-badge ${last.chT >= 0 ? 'pos' : 'neg'}">${formatMoneyBidi(last.chT, true)}</span>
               </div>
               <div class="sync-canvas-box"><canvas id="pulseSyncChorb"></canvas></div>
               <div class="sync-legend">
@@ -8586,7 +8922,7 @@
             <div class="sync-card">
               <div class="sync-card-hdr">
                 <span class="sync-card-title">برآیند ورود پول حقیقی و درشت</span>
-                <span class="sync-card-badge ${last.nf >= 0 ? 'pos' : 'neg'}" dir="ltr">${last.nf >= 0 ? '+' : ''}${last.nf.toFixed(1)}B</span>
+                <span class="sync-card-badge ${last.nf >= 0 ? 'pos' : 'neg'}">${formatMoneyBidi(last.nf, true)}</span>
               </div>
               <div class="sync-canvas-box"><canvas id="pulseSyncMoney"></canvas></div>
               <div class="sync-legend">
@@ -8847,32 +9183,46 @@
       }
 
       function renderPulseTableHtml(rows) {
-        if (rows && rows.some(x => x && x.isFund) && typeof ensureAllFundNavLoaded === 'function' && state.mode === 'live' && state.apiKey) {
+        if (typeof ensureAllFundNavLoaded === 'function' && state.mode === 'live' && state.apiKey) {
           ensureAllFundNavLoaded().catch(() => {});
         }
         const sortKey = state.pulseTableSortKey || 'tval';
         const sortDir = state.pulseTableSortDir || 'desc';
-        const sorted = sortPulseTableRows(rows, sortKey, sortDir);
+        const pFilter = state.pulseTableFilter || 'all';
+        const pQuery = normalizeFaKey(state.pulseTableSearch || '');
+        const limit = state.pulseTableLimit || 80;
 
-        const fmtOrderShort = v => {
-          if (v === null || !Number.isFinite(v)) return '—';
-          const abs = Math.abs(v);
-          const sign = v > 0 ? '+' : (v < 0 ? '-' : '');
-          return abs >= 1 ? `${sign}${abs.toFixed(1)}B` : `${sign}${(abs * 1000).toFixed(0)}M`;
-        };
+        let filtered = (rows || []).filter(s => {
+          if (isBlockOrWholesaleSymbol(s)) return false;
+          if (pFilter === 'buy_q' && !s.isBuyQueue) return false;
+          if (pFilter === 'sell_q' && !s.isSellQueue) return false;
+          if (pFilter === 'inflow' && !(Number(s.netRealFlowRial) > 0)) return false;
+          if (pFilter === 'funds' && !s.isFund) return false;
+          if (pQuery) {
+            if (!normalizeFaKey(s.l18).includes(pQuery) && !normalizeFaKey(s.l30).includes(pQuery) && !normalizeFaKey(s.cs).includes(pQuery)) return false;
+          }
+          return true;
+        });
+
+        const sorted = sortPulseTableRows(filtered, sortKey, sortDir);
+        const visible = sorted.slice(0, limit);
+        const remaining = Math.max(0, sorted.length - visible.length);
+
         const fmtPctCell = (v, invertColor = false) => {
           if (v === null || !Number.isFinite(v)) return '<span style="color:var(--text-muted);">—</span>';
           const isGood = invertColor ? (v <= 0) : (v >= 0);
-          return `<span class="ptbl-pill ${Math.abs(v) < 0.05 ? 'neu' : (isGood ? 'pos' : 'neg')}">${v >= 0 ? '+' : ''}${v.toFixed(2)}%</span>`;
+          return `<span class="ptbl-pill ${Math.abs(v) < 0.05 ? 'neu' : (isGood ? 'pos' : 'neg')}"><bdi dir="ltr" style="unicode-bidi:isolate;">${v >= 0 ? '+' : ''}${v.toFixed(2)}%</bdi></span>`;
         };
+
+        const svgArrow = dir => `<svg width="8" height="8" viewBox="0 0 10 10" style="margin-right:3px;vertical-align:middle;fill:currentColor;" aria-hidden="true">${dir === 'asc' ? '<path d="M5 2L9 7H1z"/>' : '<path d="M5 8L1 3h8z"/>'}</svg>`;
 
         const ths = PULSE_TABLE_COLS.map(c => {
           const isSorted = c.key === sortKey;
-          const arrow = isSorted ? (sortDir === 'asc' ? '▲' : '▼') : '↕';
-          return `<th data-tsort="${c.key}" class="${c.sticky ? 'sticky-col' : ''} ${isSorted ? 'sorted' : ''}">${escapeHtml(c.label)}<span class="sort-arrow">${arrow}</span></th>`;
+          const arrow = isSorted ? svgArrow(sortDir) : '';
+          return `<th data-tsort="${c.key}" class="${c.sticky ? 'sticky-col' : ''} ${isSorted ? 'sorted' : ''}">${escapeHtml(c.label)}${arrow}</th>`;
         }).join('');
 
-        const trs = sorted.map(s => {
+        const trs = visible.map(s => {
           const imb = PULSE_TABLE_COLS[4].get(s);
           const bp = PULSE_TABLE_COLS[5].get(s);
           const rb = PULSE_TABLE_COLS[6].get(s);
@@ -8881,29 +9231,42 @@
           const vb = PULSE_TABLE_COLS[9].get(s);
           const tv = PULSE_TABLE_COLS[10].get(s);
           const bub = PULSE_TABLE_COLS[3].get(s);
-          return `<tr data-ptbl-sym="${escapeHtml(s.l18)}" title="${escapeHtml((typeof getEnrichBadgesForSymbol === 'function' ? getEnrichBadgesForSymbol(s).map(b => b.text).join(' • ') : ''))}">
+          return `<tr data-ptbl-sym="${escapeHtml(s.l18)}">
             <td class="sticky-col">${escapeHtml(s.l18)}</td>
             <td dir="ltr">${fmtPctCell(s.plp)}</td>
             <td dir="ltr">${fmtPctCell(s.pcp)}</td>
             <td dir="ltr">${fmtPctCell(bub, true)}</td>
-            <td dir="ltr" class="${imb !== null ? (imb >= 0 ? 'pos' : 'neg') : ''}" style="font-weight:700;">${fmtOrderShort(imb)}</td>
+            <td dir="ltr" class="${imb !== null ? (imb >= 0 ? 'pos' : 'neg') : ''}" style="font-weight:700;">${imb !== null ? formatMoneyBidi(imb, true) : '—'}</td>
             <td dir="ltr" class="${bp !== null ? (bp >= 1.2 ? 'pos' : (bp < 0.85 ? 'neg' : '')) : ''}" style="font-weight:700;">${bp !== null ? bp.toFixed(2) + 'x' : '—'}</td>
             <td dir="ltr">${rb !== null ? rb.toFixed(1) + 'M' : '—'}</td>
             <td dir="ltr">${rs !== null ? rs.toFixed(1) + 'M' : '—'}</td>
-            <td dir="ltr" class="${nf !== null ? (nf >= 0 ? 'pos' : 'neg') : ''}" style="font-weight:700;">${nf !== null ? (nf >= 0 ? '+' : '') + nf.toFixed(1) + 'B' : '—'}</td>
+            <td dir="ltr" class="${nf !== null ? (nf >= 0 ? 'pos' : 'neg') : ''}" style="font-weight:700;">${nf !== null ? formatMoneyBidi(nf, true) : '—'}</td>
             <td dir="ltr">${vb !== null ? vb.toFixed(2) + 'x' : '—'}</td>
-            <td dir="ltr" style="font-weight:700;">${tv !== null ? tv.toFixed(1) + 'B' : '—'}</td>
+            <td dir="ltr" style="font-weight:700;">${tv !== null ? formatMoneyBidi(tv, false) : '—'}</td>
           </tr>`;
         }).join('');
 
+        const chips = [
+          ['all', 'همه'],
+          ['buy_q', 'صف خرید'],
+          ['sell_q', 'صف فروش'],
+          ['inflow', 'ورود پول'],
+          ['funds', 'صندوق‌ها']
+        ].map(([k, lbl]) => `<button type="button" class="ptbl-chip ${pFilter === k ? 'active' : ''}" data-pfilter="${k}">${lbl}</button>`).join('');
+
         return `
-          <div class="sync-source-pill"><span class="sync-source-dot"></span><span>${fmtInt(sorted.length)} نماد • برای مرتب‌سازی روی عنوان ستون و برای رصد نماد روی ردیف بزنید</span></div>
-          <div class="ptbl-wrap">
+          <div class="ptbl-controls">
+            <input id="pulseTableSearchInput" class="ptbl-search" type="search" placeholder="جست‌وجوی سریع نماد، نام شرکت یا صنعت..." value="${escapeHtml(state.pulseTableSearch || '')}" autocomplete="off">
+            <div class="ptbl-chips" id="pulseTableFilterChips">${chips}</div>
+          </div>
+          <div class="sync-source-pill"><span class="sync-source-dot"></span><span>نمایش ${fmtInt(visible.length)} از ${fmtInt(sorted.length)} نماد • مرتب‌سازی روی عنوان ستون</span></div>
+          <div class="ptbl-wrap" id="pulseTableScrollWrap">
             <table class="ptbl">
               <thead><tr>${ths}</tr></thead>
-              <tbody>${trs || '<tr><td colspan="11" style="padding:20px;color:var(--text-muted);">نمادی در این گروه یافت نشد</td></tr>'}</tbody>
+              <tbody>${trs || '<tr><td colspan="11" style="padding:20px;color:var(--text-muted);">نمادی با این فیلتر یافت نشد</td></tr>'}</tbody>
             </table>
           </div>
+          ${remaining > 0 ? `<button type="button" id="pulseTableMoreBtn" class="ptbl-more-btn">نمایش ${fmtInt(Math.min(50, remaining))} ردیف بعدی (${fmtInt(remaining)} باقی‌مانده)</button>` : ''}
         `;
       }
 
@@ -8923,9 +9286,10 @@
         $('pulseSubTitle').textContent = `${scopeLabel} • محاسبه‌شده از ${fmtInt(m.count)} نماد • واحد: ${uShort}`;
         const pulseToolbarHtml = `
           <div class="sync-toolbar">
-            <select id="pulseScopeSelect" class="sync-select" aria-label="انتخاب صنعت یا گروه">
-              ${scopeOpts.map(o => `<option value="${escapeHtml(o.value)}" ${o.value === scope ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}
-            </select>
+            <button id="pulseScopeDropBtn" class="glass-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="انتخاب صنعت یا گروه">
+              <span class="gst-label">${escapeHtml(scopeLabel)}</span>
+              <svg class="gst-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
             <div class="sync-seg" id="pulseViewSeg" role="group" aria-label="نمای رصد لحظه‌ای">
               <button class="sync-seg-btn ${state.pulseView === 'summary' ? 'active' : ''}" data-pview="summary" type="button">خلاصه</button>
               <button class="sync-seg-btn ${state.pulseView === 'charts' ? 'active' : ''}" data-pview="charts" type="button">نمودارها (۷ چارت)</button>
@@ -8936,7 +9300,7 @@
         if (state.pulseView === 'charts') {
           const { html, pts } = renderPulseSyncChartsHtml(m);
           $('pulseBody').innerHTML = pulseToolbarHtml + html;
-          $('pulseScopeSelect')?.addEventListener('change', e => { state.pulseScope = e.target.value; renderPulseSheet(); });
+          bindPulseScopePopover(scopeOpts, scope);
           $('pulseViewSeg')?.addEventListener('click', e => {
             const btn = e.target.closest('[data-pview]');
             if (!btn) return;
@@ -8948,7 +9312,7 @@
         }
         if (state.pulseView === 'table') {
           $('pulseBody').innerHTML = pulseToolbarHtml + renderPulseTableHtml(scopedSyms.length ? scopedSyms : state.symbols);
-          $('pulseScopeSelect')?.addEventListener('change', e => { state.pulseScope = e.target.value; renderPulseSheet(); });
+          bindPulseScopePopover(scopeOpts, scope);
           $('pulseViewSeg')?.addEventListener('click', e => {
             const btn = e.target.closest('[data-pview]');
             if (!btn) return;
@@ -8968,6 +9332,24 @@
               const id = tr.dataset.ptblSym;
               if (id && typeof openDetail === 'function') openDetail(id);
             });
+          });
+          $('pulseTableFilterChips')?.addEventListener('click', e => {
+            const btn = e.target.closest('[data-pfilter]');
+            if (!btn) return;
+            state.pulseTableFilter = btn.dataset.pfilter;
+            state.pulseTableLimit = 80;
+            renderPulseSheet();
+          });
+          $('pulseTableSearchInput')?.addEventListener('input', e => {
+            state.pulseTableSearch = e.target.value;
+            state.pulseTableLimit = 80;
+            renderPulseSheet();
+            const inp = $('pulseTableSearchInput');
+            if (inp) { inp.focus(); const len = inp.value.length; try { inp.setSelectionRange(len, len); } catch (_) {} }
+          });
+          $('pulseTableMoreBtn')?.addEventListener('click', () => {
+            state.pulseTableLimit = (state.pulseTableLimit || 80) + 50;
+            renderPulseSheet();
           });
           return;
         }
@@ -9122,7 +9504,7 @@
             </div>
           </section>
         `;
-        $('pulseScopeSelect')?.addEventListener('change', e => { state.pulseScope = e.target.value; renderPulseSheet(); });
+        bindPulseScopePopover(scopeOpts, scope);
         $('pulseViewSeg')?.addEventListener('click', e => {
           const btn = e.target.closest('[data-pview]');
           if (!btn) return;
@@ -9203,8 +9585,11 @@
         if (s.fundBubblePct !== null && s.fundBubblePct !== undefined && Number.isFinite(s.fundBubblePct)) return s.fundBubblePct;
         const today = new Date().toISOString().slice(0, 10);
         const cache = store.getJson(STORAGE_KEYS.navCache, null);
-        if (cache && cache.date === today && cache.items && cache.items[s.l18] && Number.isFinite(cache.items[s.l18].bubble)) {
-          return cache.items[s.l18].bubble;
+        if (!cache || cache.date !== today || !cache.items) return null;
+        if (cache.items[s.l18] && Number.isFinite(cache.items[s.l18].bubble)) return cache.items[s.l18].bubble;
+        const nKey = normalizeFaKey(s.l18);
+        for (const [k, v] of Object.entries(cache.items)) {
+          if (normalizeFaKey(k) === nKey && v && Number.isFinite(v.bubble)) return v.bubble;
         }
         return null;
       }
@@ -9228,7 +9613,8 @@
               const symName = String(row.l18 ?? row.symbol ?? '').trim();
               const navVal = toNum(row.nav ?? row.cancel_nav ?? row.ebtal ?? 0);
               if (symName && navVal > 0) {
-                const found = state.symbols.find(x => x.l18 === symName);
+                const normSym = normalizeFaKey(symName);
+                const found = state.symbols.find(x => normalizeFaKey(x.l18) === normSym);
                 const refPrice = found ? (found.pl || found.pc) : toNum(row.pl ?? row.pc ?? 0);
                 const bub = refPrice > 0 ? ((refPrice - navVal) / navVal) * 100 : null;
                 items[symName] = { nav: navVal, bubble: bub };
@@ -9938,7 +10324,9 @@
       function renderDetailSheet(s) {
         $('detailTicker').textContent = s.l18;
         $('detailCompany').textContent = s.l30;
-        $('detailSector').textContent = `${s.cs} • بروزرسانی ${s.time}`;
+        if ($('detailSectorName')) $('detailSectorName').textContent = s.cs;
+        if ($('detailUpdatedTime')) $('detailUpdatedTime').textContent = `بروزرسانی ${s.time}`;
+        if ($('detailSectorBtn')) $('detailSectorBtn').dataset.sector = s.cs;
 
         const qb = $('detailQueueBadge');
         qb.innerHTML = s.isBuyQueue
@@ -9953,6 +10341,10 @@
         const span = s.pmax - s.pmin;
         const plPos = span > 0 ? Math.min(100, Math.max(0, ((s.pl - s.pmin) / span) * 100)) : 50;
         const pcPos = span > 0 ? Math.min(100, Math.max(0, ((s.pc - s.pmin) / span) * 100)) : 50;
+        const hasIntra = s.pminIsAllowed && s.lowDay > 0 && s.highDay >= s.lowDay && span > 0;
+        const intraL = hasIntra ? Math.min(100, Math.max(0, ((s.lowDay - s.pmin) / span) * 100)) : 0;
+        const intraR = hasIntra ? Math.min(100, Math.max(intraL, ((s.highDay - s.pmin) / span) * 100)) : 0;
+        const intraW = Math.max(1.5, intraR - intraL);
 
         const maxVol = Math.max(1, ...s.bids.map(b => b.qd), ...s.asks.map(a => a.qo));
 
@@ -10012,19 +10404,21 @@
               </div>
             </div>
 
-            <div class="range-wrap">
+            <div class="range-wrap" dir="ltr">
               <div class="range-labels">
-                <span>کف مجاز: <span class="num">${fmtPrice(s.pmin)}</span></span>
-                <span>بازه مجاز روز</span>
-                <span>سقف مجاز: <span class="num">${fmtPrice(s.pmax)}</span></span>
+                <span dir="rtl" class="neg">${s.pminIsAllowed ? 'کف مجاز' : 'کمترین'}: <span class="num">${fmtPrice(s.pmin)}</span></span>
+                <span dir="rtl">${s.pminIsAllowed ? 'بازه مجاز روز' : 'بازه معاملات امروز'}</span>
+                <span dir="rtl" class="pos">${s.pminIsAllowed ? 'سقف مجاز' : 'بیشترین'}: <span class="num">${fmtPrice(s.pmax)}</span></span>
               </div>
               <div class="range-track">
-                <div class="range-dot range-dot-pc" style="right:clamp(6px, ${pcPos.toFixed(1)}%, calc(100% - 6px))" title="پایانی"></div>
-                <div class="range-dot range-dot-pl" style="right:clamp(7px, ${plPos.toFixed(1)}%, calc(100% - 7px))" title="آخرین"></div>
+                <div class="range-dot range-dot-pc" style="left:clamp(6px, ${pcPos.toFixed(2)}%, calc(100% - 6px))" title="پایانی"></div>
+                <div class="range-dot range-dot-pl" style="left:clamp(7px, ${plPos.toFixed(2)}%, calc(100% - 7px))" title="آخرین"></div>
               </div>
-              <div class="range-legend">
+              ${hasIntra ? `<div class="range-caliper-track" title="بازه معاملات امروز: ${fmtPrice(s.lowDay)} تا ${fmtPrice(s.highDay)}"><div class="range-caliper-line" style="left:${intraL.toFixed(2)}%; width:${intraW.toFixed(2)}%;"></div></div>` : ''}
+              <div class="range-legend" dir="rtl">
                 <span class="range-legend-item"><i class="range-legend-dot rl-pl"></i>آخرین</span>
                 <span class="range-legend-item"><i class="range-legend-dot rl-pc"></i>پایانی</span>
+                ${hasIntra ? `<span class="range-legend-item" style="color:var(--text-muted);"><span class="num">${fmtPrice(s.lowDay)} – ${fmtPrice(s.highDay)}</span> معامله شده</span>` : ''}
               </div>
             </div>
           </div>
@@ -10247,7 +10641,182 @@
         document.body.style.overflow = 'hidden';
         document.documentElement.style.overflow = 'hidden';
       }
+
+      // === UNIFIED FROSTED GLASS POPOVER PORTAL (1-tap, zero double-tap iOS bug) ===
+      let _globalPopEl = null;
+      let _globalPopAnchor = null;
+      let _globalPopOnPick = null;
+
+      function ensureGlobalPopoverEl() {
+        if (_globalPopEl && document.body.contains(_globalPopEl)) return _globalPopEl;
+        const el = document.createElement('div');
+        el.id = 'globalGlassPopover';
+        el.className = 'popover-menu global-portal';
+        el.setAttribute('role', 'listbox');
+        el.addEventListener('click', e => {
+          const item = e.target.closest('.pop-item');
+          if (!item) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const val = item.dataset.val;
+          const cb = _globalPopOnPick;
+          closeGlobalGlassPopover();
+          if (typeof cb === 'function') cb(val);
+        });
+        document.body.appendChild(el);
+        _globalPopEl = el;
+        return el;
+      }
+
+      function isGlobalPopoverOpenFor(anchorEl) {
+        return Boolean(_globalPopEl && _globalPopEl.classList.contains('open') && _globalPopAnchor === anchorEl);
+      }
+
+      function closeGlobalGlassPopover() {
+        if (_globalPopAnchor) {
+          _globalPopAnchor.setAttribute('aria-expanded', 'false');
+        }
+        if (_globalPopEl) {
+          _globalPopEl.classList.remove('open');
+        }
+        _globalPopAnchor = null;
+        _globalPopOnPick = null;
+      }
+
+      function openGlobalGlassPopover(anchorEl, options, activeVal, onPick) {
+        const pop = ensureGlobalPopoverEl();
+        if (typeof closePopovers === 'function') closePopovers();
+        if (_globalPopAnchor && _globalPopAnchor !== anchorEl) {
+          _globalPopAnchor.setAttribute('aria-expanded', 'false');
+        }
+        _globalPopAnchor = anchorEl;
+        _globalPopOnPick = onPick;
+        anchorEl.setAttribute('aria-expanded', 'true');
+
+        pop.innerHTML = (options || []).map(o => {
+          const isAct = String(o.value) === String(activeVal);
+          const rightHtml = o.meta !== undefined
+            ? `<span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;"><span class="num" style="font-size:11px;opacity:0.7;">${escapeHtml(String(o.meta))}</span>${isAct ? '<span style="color:var(--blue);font-weight:900;">✓</span>' : ''}</span>`
+            : (isAct ? '<span style="color:var(--blue);font-weight:900;">✓</span>' : '');
+          return `<button type="button" class="pop-item ${isAct ? 'active' : ''}" role="option" aria-selected="${isAct}" data-val="${escapeHtml(String(o.value))}">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(o.label)}</span>
+            ${rightHtml}
+          </button>`;
+        }).join('');
+
+        // Position cleanly relative to anchor (never clipped by sheet overflow/z-index)
+        pop.style.display = 'block';
+        pop.style.visibility = 'hidden';
+        const r = anchorEl.getBoundingClientRect();
+        const popW = Math.min(280, Math.max(196, r.width + 24));
+        pop.style.width = popW + 'px';
+        const popH = Math.min(320, Math.round(window.innerHeight * 0.56), pop.scrollHeight || 240);
+        let left = r.right - popW;
+        if (left < 12) left = 12;
+        if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+        const spaceBelow = window.innerHeight - r.bottom - 16;
+        const placeAbove = spaceBelow < 160 && r.top > spaceBelow;
+        const top = placeAbove ? Math.max(12, r.top - popH - 6) : Math.min(window.innerHeight - popH - 12, r.bottom + 6);
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.top = Math.round(top) + 'px';
+        pop.style.transformOrigin = placeAbove ? 'bottom center' : 'top center';
+        pop.style.visibility = 'visible';
+        requestAnimationFrame(() => {
+          if (_globalPopAnchor === anchorEl) pop.classList.add('open');
+        });
+      }
+
+      function bindPulseScopePopover(scopeOpts, currentScope) {
+        const btn = $('pulseScopeDropBtn');
+        if (!btn) return;
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (isGlobalPopoverOpenFor(btn)) {
+            closeGlobalGlassPopover();
+            return;
+          }
+          openGlobalGlassPopover(btn, scopeOpts, currentScope, val => {
+            state.pulseScope = val;
+            renderPulseSheet();
+          });
+        });
+      }
+
+      function syncEnhancedSelectButton(sel) {
+        if (!sel || !sel._glassBtn) return;
+        const opt = sel.options[sel.selectedIndex] || sel.options[0];
+        const lbl = sel._glassBtn.querySelector('.gst-label');
+        if (lbl) lbl.textContent = opt ? opt.textContent : 'انتخاب...';
+        const hiddenByStyle = sel.style.display === 'none';
+        sel._glassBtn.style.display = hiddenByStyle ? 'none' : '';
+      }
+
+      function enhanceNativeSelectToGlassPopover(sel) {
+        if (!sel || sel._glassBtn || sel.dataset.noGlass === '1') return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'glass-select-trigger';
+        btn.setAttribute('aria-haspopup', 'listbox');
+        btn.setAttribute('aria-expanded', 'false');
+        if (sel.getAttribute('aria-label')) btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+        btn.innerHTML = `<span class="gst-label"></span><svg class="gst-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+        sel.classList.add('glass-select-hidden');
+        sel.tabIndex = -1;
+        sel.parentNode.insertBefore(btn, sel.nextSibling);
+        sel._glassBtn = btn;
+        syncEnhancedSelectButton(sel);
+
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (isGlobalPopoverOpenFor(btn)) {
+            closeGlobalGlassPopover();
+            return;
+          }
+          const opts = Array.from(sel.options).map(o => ({ value: o.value, label: o.textContent }));
+          openGlobalGlassPopover(btn, opts, sel.value, val => {
+            if (sel.value !== val) {
+              sel.value = val;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            syncEnhancedSelectButton(sel);
+          });
+        });
+        sel.addEventListener('change', () => syncEnhancedSelectButton(sel));
+        // Keep visibility & dynamic options synced via lightweight MutationObserver
+        if (typeof MutationObserver !== 'undefined') {
+          const mo = new MutationObserver(() => syncEnhancedSelectButton(sel));
+          mo.observe(sel, { attributes: true, attributeFilter: ['style', 'disabled'], childList: true });
+        }
+      }
+
+      function enhanceAllRemainingNativeSelects() {
+        document.querySelectorAll('select').forEach(sel => enhanceNativeSelectToGlassPopover(sel));
+      }
+
+      // Close portal cleanly on outside tap, outside scroll, or Esc
+      document.addEventListener('click', e => {
+        if (!_globalPopEl || !_globalPopEl.classList.contains('open')) return;
+        if (_globalPopEl.contains(e.target)) return;
+        if (_globalPopAnchor && _globalPopAnchor.contains(e.target)) return;
+        closeGlobalGlassPopover();
+      }, true);
+
+      document.addEventListener('scroll', e => {
+        if (!_globalPopEl || !_globalPopEl.classList.contains('open')) return;
+        if (_globalPopEl.contains(e.target)) return;
+        closeGlobalGlassPopover();
+      }, true);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && _globalPopEl && _globalPopEl.classList.contains('open')) {
+          closeGlobalGlassPopover();
+        }
+      });
+
       function closeAllSheets() {
+        if (typeof closeGlobalGlassPopover === 'function') closeGlobalGlassPopover();
         if (!activeSheetId) return;
         const el = $(activeSheetId);
         el.classList.remove('open', 'dragging');
@@ -11813,7 +12382,24 @@
           openSheet('settingsSheet');
         });
         $('settingsCloseBtn').addEventListener('click', closeAllSheets);
-        $('detailCloseBtn').addEventListener('click', closeAllSheets);
+        if ($('detailCloseBtn')) $('detailCloseBtn').addEventListener('click', closeAllSheets);
+        if ($('detailSectorBtn')) {
+          $('detailSectorBtn').addEventListener('click', () => {
+            const sec = $('detailSectorBtn').dataset.sector;
+            if (!sec) return;
+            state.pulseScope = 'sec:' + sec;
+            state.pulseView = 'table';
+            state.pulseTableLimit = 80;
+            state.pulseTableFilter = 'all';
+            state.pulseTableSearch = '';
+            closeAllSheets();
+            if (typeof openPulseSheet === 'function') openPulseSheet();
+            else {
+              const ps = $('pulseSheet');
+              if (ps) { ps.classList.add('open'); activeSheetId = 'pulseSheet'; $('sheetBackdrop')?.classList.add('show'); renderPulseSheet(); }
+            }
+          });
+        }
         $('pulseCloseBtn').addEventListener('click', closeAllSheets);
         $('heatmapCloseBtn').addEventListener('click', closeAllSheets);
         $('sheetBackdrop').addEventListener('click', closeAllSheets);
@@ -12209,8 +12795,40 @@
           });
         }
         if ($('liveAlertToast')) {
-          $('liveAlertToast').addEventListener('click', () => {
-            $('liveAlertToast').classList.remove('show');
+          const tEl = $('liveAlertToast');
+          let tStartY = null, tDeltaY = 0, tSwiped = false;
+          const onStart = y => { tStartY = y; tDeltaY = 0; tSwiped = false; tEl.style.transition = 'none'; };
+          const onMove = y => {
+            if (tStartY === null) return;
+            tDeltaY = y - tStartY;
+            if (tDeltaY < 0) {
+              tEl.style.transform = `translate(-50%, ${tDeltaY}px)`;
+              tEl.style.opacity = String(Math.max(0.25, 1 + tDeltaY / 90));
+            }
+          };
+          const onEnd = () => {
+            if (tStartY === null) return;
+            tEl.style.transition = '';
+            if (tDeltaY < -28) {
+              tSwiped = true;
+              tEl.style.transform = 'translate(-50%, -140%)';
+              tEl.style.opacity = '0';
+              setTimeout(() => { tEl.classList.remove('show'); tEl.style.transform = ''; tEl.style.opacity = ''; }, 180);
+            } else {
+              tEl.style.transform = '';
+              tEl.style.opacity = '';
+            }
+            tStartY = null;
+          };
+          tEl.addEventListener('touchstart', e => { if (e.touches[0]) onStart(e.touches[0].clientY); }, { passive: true });
+          tEl.addEventListener('touchmove', e => { if (e.touches[0]) onMove(e.touches[0].clientY); }, { passive: true });
+          tEl.addEventListener('touchend', onEnd);
+          tEl.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') onStart(e.clientY); });
+          tEl.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && tStartY !== null) onMove(e.clientY); });
+          tEl.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') onEnd(); });
+          tEl.addEventListener('click', () => {
+            if (tSwiped) { tSwiped = false; return; }
+            tEl.classList.remove('show');
             if (liveAlertToastSymbol && typeof openDetail === 'function') {
               openDetail(liveAlertToastSymbol);
             }
@@ -12218,19 +12836,43 @@
         }
         updateApiUsageUI();
         loadPersistedAlerts();
+        enhanceAllRemainingNativeSelects();
 
-        // Popovers
+        // Popovers (unified frosted-glass body portal — identical to Pulse menu)
         $('sectorDropBtn').addEventListener('click', e => {
+          e.preventDefault();
           e.stopPropagation();
-          const wasOpen = $('sectorPopover').classList.contains('open');
-          closePopovers();
-          if (!wasOpen) $('sectorPopover').classList.add('open');
+          const btn = $('sectorDropBtn');
+          if (isGlobalPopoverOpenFor(btn)) {
+            closeGlobalGlassPopover();
+            return;
+          }
+          const sectors = Array.from(new Set(state.symbols.map(x => x.cs))).sort((a, b) => a.localeCompare(b, 'fa'));
+          const opts = [
+            { value: 'all', label: 'همه صنایع', meta: fmtInt(state.symbols.length) },
+            ...sectors.map(sec => ({ value: sec, label: sec, meta: fmtInt(state.symbols.filter(x => x.cs === sec).length) }))
+          ];
+          openGlobalGlassPopover(btn, opts, state.activeSector, val => {
+            state.activeSector = val;
+            renderPopovers();
+            renderScreener();
+            if (typeof enrichActiveFilterSymbols === 'function') enrichActiveFilterSymbols(false);
+          });
         });
         $('sortDropBtn').addEventListener('click', e => {
+          e.preventDefault();
           e.stopPropagation();
-          const wasOpen = $('sortPopover').classList.contains('open');
-          closePopovers();
-          if (!wasOpen) $('sortPopover').classList.add('open');
+          const btn = $('sortDropBtn');
+          if (isGlobalPopoverOpenFor(btn)) {
+            closeGlobalGlassPopover();
+            return;
+          }
+          const opts = SORT_DEFS.map(x => ({ value: x.id, label: x.label }));
+          openGlobalGlassPopover(btn, opts, state.activeSort, val => {
+            state.activeSort = val;
+            renderPopovers();
+            renderScreener();
+          });
         });
         $('sectorPopover').addEventListener('click', e => {
           const item = e.target.closest('[data-set-sector]');
