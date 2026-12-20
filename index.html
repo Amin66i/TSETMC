@@ -5802,20 +5802,35 @@
           <button class="action-btn primary" id="pushToggleBtn" type="button">فعال‌سازی اعلان</button>
           <button class="action-btn" id="pushTestBtn" type="button">ارسال اعلان تست</button>
         </div>
-        <label for="pushBusyModeToggle" style="margin-top:10px; padding:9px 12px; border-radius:14px; background:var(--glass-chip); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none;">
-          <span style="display:flex; flex-direction:column; gap:1px;">
-            <span style="font-size:12px; font-weight:700; color:var(--text);">حالت روز شلوغ (فقط دیده‌بان و بریفینگ)</span>
+        <label for="pushBusyModeToggle" class="ios-toggle-row">
+          <span style="display:flex; flex-direction:column; gap:1px; min-width:0;">
+            <span style="font-size:12px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:6px;">
+              <span>حالت روز شلوغ (فقط دیده‌بان و بریفینگ)</span>
+              <span id="pushBusyModeState" class="ios-toggle-state">خاموش</span>
+            </span>
             <span style="font-size:10px; color:var(--text-muted);">فقط هشدار نمادهای ستاره‌دار و جمع‌بندی ۱۲:۴۰ ارسال می‌شود</span>
           </span>
-          <span class="ios-switch" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-            <input id="pushBusyModeToggle" type="checkbox" style="opacity:0; width:0; height:0; position:absolute;" />
-            <span class="ios-switch-track" style="position:absolute; inset:0; border-radius:999px; background:rgba(120,120,128,0.28); border:1px solid rgba(120,120,128,0.22); transition:background 0.2s ease;"></span>
-            <span class="ios-switch-thumb" style="position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.22); transition:transform 0.2s ease;"></span>
+          <span class="ios-switch" dir="ltr">
+            <input id="pushBusyModeToggle" type="checkbox" class="ios-switch-input" />
+            <span class="ios-switch-track"></span>
+            <span class="ios-switch-thumb"></span>
           </span>
         </label>
         <style>
-          #pushBusyModeToggle:checked + .ios-switch-track { background: #16A34A; border-color: #15803D; }
-          #pushBusyModeToggle:checked + .ios-switch-track + .ios-switch-thumb { transform: translateX(18px); }
+          .ios-toggle-row { margin-top:10px; padding:9px 12px; border-radius:14px; background:var(--glass-chip); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
+          .ios-toggle-state { font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:999px; background:rgba(120,120,128,0.16); color:var(--text-muted); flex-shrink:0; transition:all 0.2s ease; }
+          .ios-toggle-state.on { background:rgba(52,199,89,0.18); color:#15803D; }
+          [data-theme="dark"] .ios-toggle-state.on { background:rgba(48,209,88,0.22); color:#4ADE80; }
+          .ios-switch { position:relative; display:inline-block; width:46px; height:27px; flex-shrink:0; direction:ltr; }
+          .ios-switch-input { opacity:0; width:0; height:0; position:absolute; margin:0; }
+          .ios-switch-track { position:absolute; inset:0; border-radius:999px; background:rgba(120,120,128,0.32); border:1px solid rgba(120,120,128,0.22); transition:background-color 0.22s ease, border-color 0.22s ease; }
+          [data-theme="dark"] .ios-switch-track { background:rgba(120,120,128,0.42); border-color:rgba(255,255,255,0.14); }
+          .ios-switch-thumb { position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.24); transition:transform 0.22s cubic-bezier(.34,1.25,.64,1); }
+          .ios-switch-input:checked + .ios-switch-track { background:#34C759; border-color:#24A446; }
+          [data-theme="dark"] .ios-switch-input:checked + .ios-switch-track { background:#30D158; border-color:#24A446; }
+          .ios-switch-input:checked + .ios-switch-track + .ios-switch-thumb { transform:translateX(19px); }
+          #fgLiveRefreshToggle:checked + .ios-switch-track { background:#0A84FF; border-color:#0066CC; }
+          [data-theme="dark"] #fgLiveRefreshToggle:checked + .ios-switch-track { background:#0A84FF; border-color:#3B9EFF; }
         </style>
         <div id="pushServerDiag" class="field-hint" style="margin-top:8px; margin-bottom:0; font-size:10.5px; color:var(--text-muted);">وضعیت سرور: در حال بررسی...</div>
         <div class="test-result" id="pushTestResult"></div>
@@ -5837,21 +5852,20 @@
           <button class="seg-btn" data-autorefresh="60" type="button">هر ۱ دقیقه</button>
           <button class="seg-btn" data-autorefresh="180" type="button">هر ۳ دقیقه</button>
         </div>
-        <label for="fgLiveRefreshToggle" style="margin-top:10px; padding:9px 12px; border-radius:14px; background:var(--glass-chip); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none;">
-          <span style="display:flex; flex-direction:column; gap:1px;">
-            <span style="font-size:12px; font-weight:700; color:var(--text);">رفرش سریع هنگام باز بودن نماد</span>
+        <label for="fgLiveRefreshToggle" class="ios-toggle-row">
+          <span style="display:flex; flex-direction:column; gap:1px; min-width:0;">
+            <span style="font-size:12px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:6px;">
+              <span>رفرش سریع هنگام باز بودن نماد</span>
+              <span id="fgLiveRefreshState" class="ios-toggle-state on">روشن</span>
+            </span>
             <span style="font-size:10px; color:var(--text-muted);">هر ۱۰ ثانیه در ساعات ۰۸:۴۵–۱۲:۳۵ تهران فقط وقتی صفحه باز است (با محافظ سهمیه)</span>
           </span>
-          <span class="ios-switch" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
-            <input id="fgLiveRefreshToggle" type="checkbox" checked style="opacity:0; width:0; height:0; position:absolute;" />
-            <span class="ios-switch-track" style="position:absolute; inset:0; border-radius:999px; background:rgba(120,120,128,0.28); border:1px solid rgba(120,120,128,0.22); transition:background 0.2s ease;"></span>
-            <span class="ios-switch-thumb" style="position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.22); transition:transform 0.2s ease;"></span>
+          <span class="ios-switch" dir="ltr">
+            <input id="fgLiveRefreshToggle" type="checkbox" checked class="ios-switch-input" />
+            <span class="ios-switch-track"></span>
+            <span class="ios-switch-thumb"></span>
           </span>
         </label>
-        <style>
-          #fgLiveRefreshToggle:checked + .ios-switch-track { background: #16A34A; border-color: #15803D; }
-          #fgLiveRefreshToggle:checked + .ios-switch-track + .ios-switch-thumb { transform: translateX(18px); }
-        </style>
       </div>
 
       <div class="field-group">
@@ -14335,8 +14349,10 @@
         let permPromise = null;
         if (!isUnsubscribing) {
           renderTestDiagnostic(box, true, 'در حال بررسی مجوز اعلان...', '', '');
-          if (typeof Notification === 'undefined') {
-            renderTestDiagnostic(box, false, 'اعلان در این مرورگر پشتیبانی نمی‌شود. روی آیفون اپ را از آیکون صفحه اصلی باز کن.', '', '');
+          if (typeof Notification === 'undefined' || isIosSafariNotStandalone()) {
+            const safariMsg = 'برای فعال‌سازی اعلان روی آیفون، اپ را از آیکون صفحه اصلی (Add to Home Screen) باز کن.';
+            showToast(safariMsg);
+            renderTestDiagnostic(box, false, safariMsg, '', '');
             return;
           }
           if (Notification.permission === 'denied') {
@@ -14463,7 +14479,7 @@
         const vapidOk = Boolean(h.hasVapidPublic && h.hasVapidPrivate);
         const callsToday = Number(h.brsApiCallsToday || 0);
         if (isFinite(callsToday) && callsToday >= 0) _serverBrsCallsToday = callsToday;
-        const quotaInfo = ` • <span style="white-space:nowrap;">مصرف امروز: <bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${callsToday} / 5000</bdi></span>`;
+        const quotaInfo = ` • <span style="white-space:nowrap;">مصرف امروز: <span dir="ltr" class="num" style="display:inline-block; direction:ltr; unicode-bidi:isolate;">${callsToday}&nbsp;/&nbsp;5000</span></span>`;
         const lastInfo = h.lastAlertDate ? ` • <span style="white-space:nowrap;">آخرین هشدار: <bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${h.lastAlertDate.slice(11, 16)} (${h.lastAlertCount || 0})</bdi></span>` : '';
         el.innerHTML = `تعداد دستگاه‌های ثبت‌شده: <strong class="num" style="color:${subCount > 0 ? 'var(--green)' : 'var(--text-muted)'};">${fmtInt(subCount)}</strong> • وضعیت سرور: ${vapidOk ? 'آماده' : 'ناقص'} • فاز بازار: ${phaseFa}${quotaInfo}${lastInfo}`;
       }
@@ -14536,11 +14552,26 @@
       }
 
       (function bindProPushControls() {
+        const syncTogglePill = (chk, stateId, onCls) => {
+          const st = $(stateId);
+          if (!st || !chk) return;
+          st.textContent = chk.checked ? 'روشن' : 'خاموش';
+          st.classList.toggle('on', chk.checked);
+          if (onCls && chk.checked && stateId === 'fgLiveRefreshState') {
+            st.style.background = 'rgba(10,132,255,0.16)';
+            st.style.color = '#0A84FF';
+          } else {
+            st.style.background = '';
+            st.style.color = '';
+          }
+        };
         const tg = $('pushBusyModeToggle');
         if (tg) {
           tg.checked = store.get(STORAGE_KEYS.pushBusyMode) === '1';
+          syncTogglePill(tg, 'pushBusyModeState', false);
           tg.addEventListener('change', () => {
             store.set(STORAGE_KEYS.pushBusyMode, tg.checked ? '1' : '0');
+            syncTogglePill(tg, 'pushBusyModeState', false);
             if (typeof scheduleWatchlistPushSync === 'function') scheduleWatchlistPushSync();
             showToast(tg.checked ? 'حالت روز شلوغ فعال شد (فقط دیده‌بان و بریفینگ)' : 'حالت عادی اعلان‌ها فعال شد');
           });
@@ -14548,8 +14579,10 @@
         const fgTg = $('fgLiveRefreshToggle');
         if (fgTg) {
           fgTg.checked = store.get(STORAGE_KEYS.fgLiveRefresh) !== '0';
+          syncTogglePill(fgTg, 'fgLiveRefreshState', true);
           fgTg.addEventListener('change', () => {
             store.set(STORAGE_KEYS.fgLiveRefresh, fgTg.checked ? '1' : '0');
+            syncTogglePill(fgTg, 'fgLiveRefreshState', true);
             if (fgTg.checked && activeSheetId === 'detailSheet' && state.selectedSymbolId) {
               startFgLiveRefresh(state.selectedSymbolId, { immediate: true });
             } else {
