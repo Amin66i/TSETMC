@@ -5725,7 +5725,7 @@
           <span style="font-size:11px; font-weight:700;">مصرف روزانه API (سقف ۵,۰۰۰)</span>
         </div>
         <div class="status-actions">
-          <span class="api-usage-pill" id="settingsApiUsageLabel">مصرف امروز: 0 / 5,000</span>
+          <span class="api-usage-pill" id="settingsApiUsageLabel">مصرف امروز: <span dir="ltr" class="num" style="display:inline-block; direction:ltr; unicode-bidi:isolate;">0&nbsp;/&nbsp;5000</span></span>
         </div>
       </div>
 
@@ -7230,33 +7230,33 @@
             : { text: 'صف فروش', cls: 'neg' });
         } else {
           const imbB = (Number(s.orderImbalanceRial) || 0) / 1e10;
-          if (imbB >= 0.3) {
+          const tvalB = (Number(s.tval) || 0) / 1e10;
+          // Materiality floor: only show numeric orderbook pressure if >= 1% of daily tval (min 2B, cap 20B Tomans)
+          const minPressureB = tvalB > 0 ? Math.min(20, Math.max(2, tvalB * 0.01)) : 2;
+          if (imbB >= minPressureB) {
             badges.push({ html: `فشار خرید:&nbsp;${formatCardPressureBidi(imbB)}`, text: `فشار خرید: ${imbB.toFixed(1)}`, cls: 'pos' });
-          } else if (imbB <= -0.3) {
+          } else if (imbB <= -minPressureB) {
             badges.push({ html: `فشار فروش:&nbsp;${formatCardPressureBidi(Math.abs(imbB))}`, text: `فشار فروش: ${Math.abs(imbB).toFixed(1)}`, cls: 'neg' });
           } else {
-            badges.push({ text: 'متعادل', cls: '' });
-          }
-        }
-        if (Number.isFinite(s.plp) && Number.isFinite(s.pcp)) {
-          const cg = s.plp - s.pcp;
-          if (Math.abs(cg) >= 2.0) {
-            let inClosingWindow = false;
-            try {
-              const now = new Date();
-              const day = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tehran', weekday: 'short' }).format(now);
-              const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
-              const [hr, mi] = hm.split(':').map(Number);
-              const mins = hr * 60 + mi;
-              inClosingWindow = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed'].includes(day) && mins >= 710 && mins <= 749;
-            } catch (_) {}
-            if (cg >= 2.0) {
-              badges.push({ text: inClosingWindow ? 'رنج مثبت آخر وقت' : 'رنج مثبت', cls: 'pos' });
+            const plp = Number(s.plp) || 0;
+            const bp = Number(s.buyPower) || 0;
+            const flowB = (Number(s.netRealFlowRial) || 0) / 1e10;
+            const band = getSymbolBandMetrics(s);
+            if (band.isNearFloor && (bp < 0.85 || flowB < 0 || (band.posInBand !== null ? band.posInBand <= 0.12 : plp <= -band.strongMovePct))) {
+              badges.push({ text: 'آستانه صف فروش', cls: 'neg' });
+            } else if ((band.posInBand !== null && band.posInBand <= 0.25 && (bp < 0.9 || flowB < 0)) || plp <= -band.strongMovePct || (bp > 0 && bp < 0.7 && flowB < 0) || flowB <= -15) {
+              badges.push({ text: 'فشار فروش', cls: 'neg' });
+            } else if (band.isNearCeil && (bp > 1.15 || flowB > 0 || (band.posInBand !== null ? band.posInBand >= 0.88 : plp >= band.strongMovePct))) {
+              badges.push({ text: 'آستانه صف خرید', cls: 'pos' });
+            } else if ((band.posInBand !== null && band.posInBand >= 0.75 && (bp > 1.1 || flowB > 0)) || plp >= band.strongMovePct || (bp > 1.5 && flowB > 0) || flowB >= 15) {
+              badges.push({ text: 'فشار خرید', cls: 'pos' });
             } else {
-              badges.push({ text: inClosingWindow ? 'رنج منفی آخر وقت' : 'رنج منفی', cls: 'neg' });
+              badges.push({ text: 'متعادل', cls: '' });
             }
           }
         }
+        const _rngSig = typeof getRangeSignal === 'function' ? getRangeSignal(s) : null;
+        if (_rngSig) badges.push({ text: _rngSig.text, cls: _rngSig.cls });
         return badges.slice(0, 3);
       }
 
@@ -7294,7 +7294,7 @@
           unitStr = 'همت';
         } else if (abs >= 1) {
           numStr = `${sign}${abs.toFixed(1)}`;
-          unitStr = 'م.ت';
+          unitStr = 'میلیارد ت';
         } else if (abs > 0) {
           numStr = `${sign}${Math.round(abs * 1000)}`;
           unitStr = 'میلیون ت';
@@ -7331,7 +7331,7 @@
           const hemat = abs / 1000;
           return `\u2066${sign}${hemat.toFixed(hemat >= 10 ? 1 : 2)} همت\u2069`;
         }
-        if (abs >= 1) return `\u2066${sign}${abs.toFixed(1)} م.ت\u2069`;
+        if (abs >= 1) return `\u2066${sign}${abs.toFixed(1)} میلیارد ت\u2069`;
         if (abs > 0) return `\u2066${sign}${Math.round(abs * 1000)} میلیون ت\u2069`;
         return '0';
       }
@@ -7966,7 +7966,7 @@
             `).join('')}
           </div>
           <div class="susp-status-row">
-            <span class="susp-status-text ${statusCls}">${en.status === 'stopped' ? 'توقف ایمن سهمیه (4,500 / 5,000) برای حفظ ارتباط اصلی بازار' : statusText}</span>
+            <span class="susp-status-text ${statusCls}">${en.status === 'stopped' ? 'توقف ایمن سهمیه (4500 / 5000) برای حفظ ارتباط اصلی بازار' : statusText}</span>
             <button class="susp-refresh-btn" id="suspRefreshBtn" type="button" ${en.status === 'running' ? 'disabled' : ''}>بروزرسانی تحلیل</button>
           </div>
         `;
@@ -8004,7 +8004,7 @@
             case 'sell_queue': return s.isSellQueue;
             case 'high_vol': return s.volToBase >= 2;
             case 'range_pos': return s.rangeDiffPct > 0.25;
-            case 'near_queue': return !s.isSellQueue && (s.isBuyQueue || (s.distToMaxPct !== null && s.distToMaxPct >= 0 && s.distToMaxPct <= 1.5));
+            case 'near_queue': return !s.isSellQueue && (s.isBuyQueue || getSymbolBandMetrics(s).isNearCeil);
             case 'vol_float': return (s.volToFloatPct !== null ? s.volToFloatPct >= 1.5 : s.volToBase >= 1.8);
             case 'top_demand': return s.orderImbalanceRial > 0;
             case 'low_pe': return s.pe !== null && s.pe > 0 && s.pe < (s.peGroup && s.peGroup > 0 ? s.peGroup : 8);
@@ -11476,7 +11476,7 @@
         }
         if (s.bvol > 1 && s.tvol > 0) s.volToBase = s.tvol / s.bvol;
         if (s.pc > 0 && s.pl > 0) s.rangeDiffPct = ((s.pl - s.pc) / s.pc) * 100;
-        if (s.pmax > 0 && s.pl > 0) s.distToMaxPct = ((s.pmax - s.pl) / s.pl) * 100;
+        if (s.pmax > 0 && s.pl > 0) s.distToMaxPct = ((s.pmax - s.pl) / s.pmax) * 100;
         const b1 = s.bids && s.bids[0];
         const a1 = s.asks && s.asks[0];
         if (b1 && a1) {
@@ -11782,14 +11782,68 @@
       }
 
       // === ON-DEMAND DETAIL HELPERS (BADGES, SECTOR, CHART, HIGH/LOW, FUND NAV) ===
+      function getSymbolBandMetrics(s) {
+        const py = Number(s?.py || 0);
+        const pl = Number(s?.pl || 0);
+        const pmin = Number(s?.pmin ?? s?.tmin ?? 0);
+        const pmax = Number(s?.pmax ?? s?.tmax ?? 0);
+        const hasBand = pmax > pmin && pmin > 0;
+        const maxPct = (hasBand && py > 0) ? ((pmax - py) / py) * 100 : null;
+        const minPct = (hasBand && py > 0) ? ((pmin - py) / py) * 100 : null;
+        const bandHalfPct = (hasBand && py > 0) ? (((pmax - pmin) / 2) / py) * 100 : null;
+        const posInBand = (hasBand && pl > 0) ? Math.min(1, Math.max(0, (pl - pmin) / (pmax - pmin))) : null;
+        const distToMaxPct = (hasBand && pl > 0) ? Math.max(0, ((pmax - pl) / pmax) * 100) : null;
+        const distToMinPct = (hasBand && pl > 0) ? Math.max(0, ((pl - pmin) / pmin) * 100) : null;
+        // Adaptive thresholds scaling smoothly across ±3%, ±5%, ±6%, ±10% bands
+        const nearLimitPct = bandHalfPct !== null ? Math.min(1.5, Math.max(0.75, bandHalfPct * 0.25)) : 1.0;
+        const strongMovePct = bandHalfPct !== null ? Math.min(3.5, Math.max(1.8, bandHalfPct * 0.6)) : 3.0;
+        const rangeThresholdPct = bandHalfPct !== null ? Math.min(2.0, Math.max(1.2, bandHalfPct * 0.35)) : 1.5;
+        const isNearFloor = hasBand && pl > 0
+          ? ((distToMinPct !== null && distToMinPct <= nearLimitPct) || (posInBand !== null && posInBand <= 0.12))
+          : ((Number(s?.plp) || 0) <= -4.5);
+        const isNearCeil = hasBand && pl > 0
+          ? ((distToMaxPct !== null && distToMaxPct <= nearLimitPct) || (posInBand !== null && posInBand >= 0.88))
+          : ((Number(s?.plp) || 0) >= 4.5);
+        return {
+          hasBand, maxPct, minPct, bandHalfPct, posInBand,
+          distToMaxPct, distToMinPct,
+          nearLimitPct, strongMovePct, rangeThresholdPct,
+          isNearFloor, isNearCeil,
+        };
+      }
+
+      function getRangeSignal(s) {
+        if (!s || !Number.isFinite(s.plp) || !Number.isFinite(s.pcp)) return null;
+        const band = getSymbolBandMetrics(s);
+        const cg = s.plp - s.pcp;
+        if (Math.abs(cg) < band.rangeThresholdPct) return null; // Dynamic band-scaled threshold for card & detailSheet
+        let inClosingWindow = false;
+        try {
+          const now = new Date();
+          const day = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tehran', weekday: 'short' }).format(now);
+          const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+          const [hr, mi] = hm.split(':').map(Number);
+          const mins = hr * 60 + mi;
+          inClosingWindow = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed'].includes(day) && mins >= 710 && mins <= 749;
+        } catch (_) {}
+        if (cg >= band.rangeThresholdPct) return { text: inClosingWindow ? 'رنج مثبت آخر وقت' : 'رنج مثبت', cls: 'pos', sbCls: 'sb-info' };
+        return { text: inClosingWindow ? 'رنج منفی آخر وقت' : 'رنج منفی', cls: 'neg', sbCls: 'sb-bear' };
+      }
+
       function buildDetailSmartBadges(s) {
         const out = [];
-        if (!s.isBuyQueue && !s.isSellQueue && s.distToMaxPct !== null && s.distToMaxPct >= 0 && s.distToMaxPct <= 1.5) out.push({ text: 'نزدیک صف خرید', cls: 'sb-bull' });
-        if (s.buyPower >= 1.6) out.push({ text: 'قدرت خریدار قوی', cls: 'sb-bull' });
+        const _plp = Number(s.plp) || 0;
+        const _bp = Number(s.buyPower) || 0;
+        const _flowB = (Number(s.netRealFlowRial) || 0) / 1e10;
+        const _band = getSymbolBandMetrics(s);
+        if (!s.isBuyQueue && !s.isSellQueue && _band.isNearCeil) out.push({ text: 'نزدیک صف خرید', cls: 'sb-bull' });
+        if (!s.isBuyQueue && !s.isSellQueue && _band.isNearFloor && (_bp < 0.85 || _flowB < 0 || (_band.posInBand !== null ? _band.posInBand <= 0.12 : _plp <= -_band.strongMovePct))) out.push({ text: 'آستانه صف فروش', cls: 'sb-bear' });
+        if (_bp >= 1.6) out.push({ text: 'قدرت خریدار قوی', cls: 'sb-bull' });
         if (s.smartMoney) out.push({ text: 'ورود پول هوشمند', cls: 'sb-bull' });
         if (s.volToBase >= 2.0) out.push({ text: 'حجم مشکوک', cls: 'sb-warn' });
-        if (s.rangeDiffPct > 0.35) out.push({ text: 'رنج مثبت', cls: 'sb-info' });
-        if (s.plp <= -2.5 && s.buyPower > 0 && s.buyPower <= 0.8) out.push({ text: 'فشار فروش', cls: 'sb-bear' });
+        const _rngSigD = getRangeSignal(s);
+        if (_rngSigD) out.push({ text: _rngSigD.text, cls: _rngSigD.sbCls });
+        if (!_band.isNearFloor && ((_band.posInBand !== null && _band.posInBand <= 0.25 && (_bp < 0.9 || _flowB < 0)) || _plp <= -_band.strongMovePct || (_bp > 0 && _bp < 0.7 && _flowB < 0) || _flowB <= -15)) out.push({ text: 'فشار فروش', cls: 'sb-bear' });
         if (s.isFund && s.fundBubblePct !== null && s.fundBubblePct !== undefined) {
           if (s.fundBubblePct < -0.5) out.push({ text: 'حباب منفی صندوق', cls: 'sb-bull' });
           else if (s.fundBubblePct > 1.0) out.push({ text: 'حباب مثبت صندوق', cls: 'sb-bear' });
@@ -12468,7 +12522,7 @@
           { toman: 100e6, label: '100 میلیون ت' },
           { toman: 300e6, label: '300 میلیون ت' },
           { toman: 500e6, label: '500 میلیون ت' },
-          { toman: 1e9, label: '1 م.ت' }
+          { toman: 1e9, label: '1 میلیارد ت' }
         ];
         const thToman = state.txThresholdToman || 300e6;
         const thRial = thToman * 10;
