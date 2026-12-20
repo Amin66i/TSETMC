@@ -5983,7 +5983,7 @@
               <span>رفرش سریع هنگام باز بودن نماد</span>
               <span id="fgLiveRefreshState" class="ios-toggle-state on">روشن</span>
             </span>
-            <span style="font-size:10px; color:var(--text-muted);">هر ۱۰ ثانیه (۰۸:۴۵ تا ۱۲:۳۵) وقتی صفحه باز است</span>
+            <span style="font-size:10px; color:var(--text-muted);">هر ۵ ثانیه (۰۸:۴۵ تا ۱۲:۳۵) وقتی صفحه باز است</span>
           </span>
           <span class="ios-switch" dir="ltr">
             <input id="fgLiveRefreshToggle" type="checkbox" checked class="ios-switch-input" />
@@ -11513,8 +11513,8 @@
       });
 
       // === SMART FOREGROUND LIVE REFRESH (DETAIL SHEET) ===
-      const FG_BASE_INTERVAL_MS = 10000;
-      const FG_BACKOFF_STEPS_MS = [10000, 20000, 40000, 60000];
+      const FG_BASE_INTERVAL_MS = 5000;
+      const FG_BACKOFF_STEPS_MS = [5000, 10000, 20000, 40000, 60000];
       const FG_QUOTA_SLOW_THRESHOLD = 4000;
       const FG_QUOTA_PAUSE_THRESHOLD = 4600;
       const FG_QUOTA_SLOW_INTERVAL_MS = 30000;
@@ -14688,7 +14688,7 @@
         const vapidOk = Boolean(h.hasVapidPublic && h.hasVapidPrivate);
         const callsToday = Number(h.brsApiCallsToday || 0);
         if (isFinite(callsToday) && callsToday >= 0) _serverBrsCallsToday = callsToday;
-        const quotaInfo = ` • <span style="white-space:nowrap;">مصرف امروز: <bdi dir="ltr" class="num" style="unicode-bidi:isolate; direction:ltr; display:inline-block;">⁦${callsToday} / 5000⁩</bdi></span>`;
+        const quotaInfo = ` • <span style="white-space:nowrap;display:inline-flex;align-items:center;gap:4px;"><span>مصرف امروز:</span><span style="display:inline-flex;flex-direction:row;direction:ltr;align-items:center;gap:3px;font-variant-numeric:tabular-nums;"><span>${callsToday}</span><span>/</span><span>5000</span></span></span>`;
         const lastInfo = h.lastAlertDate ? ` • <span style="white-space:nowrap;">آخرین هشدار: <bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${h.lastAlertDate.slice(11, 16)} (${h.lastAlertCount || 0})</bdi></span>` : '';
         el.innerHTML = `تعداد دستگاه‌های ثبت‌شده: <strong class="num" style="color:${subCount > 0 ? 'var(--green)' : 'var(--text-muted)'};">${fmtInt(subCount)}</strong> • وضعیت سرور: ${vapidOk ? 'آماده' : 'ناقص'} • فاز بازار: ${phaseFa}${quotaInfo}${lastInfo}`;
       }
@@ -14793,7 +14793,7 @@
             } else {
               stopFgLiveRefresh();
             }
-            showToast(fgTg.checked ? 'رفرش سریع هنگام باز بودن نماد فعال شد (۱۰ ثانیه)' : 'رفرش سریع نماد خاموش شد');
+            showToast(fgTg.checked ? 'رفرش سریع هنگام باز بودن نماد فعال شد (۵ ثانیه)' : 'رفرش سریع نماد خاموش شد');
           });
         }
         document.addEventListener('visibilitychange', () => {
