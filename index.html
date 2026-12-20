@@ -5165,6 +5165,84 @@
         isolation: isolate;
       }
     }
+
+    /* === Custom Pull-to-Refresh (iOS Standalone PWA Safe, Zero Overlap) === */
+    html, body { overscroll-behavior-y: contain; }
+    .ptr-container {
+      height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      flex-shrink: 0;
+      transition: height 0.24s cubic-bezier(.22, 1, .36, 1);
+      will-change: height;
+    }
+    .ptr-container.dragging { transition: none; }
+    .ptr-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.95);
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(.22, 1, .36, 1);
+    }
+    [data-theme="dark"] .ptr-pill {
+      background: rgba(30, 34, 44, 0.82);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+    }
+    .ptr-container.active .ptr-pill { opacity: 1; transform: translateY(0) scale(1); }
+    .ptr-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #0A84FF;
+      transition: transform 0.2s cubic-bezier(.22, 1, .36, 1);
+    }
+    .ptr-container.ready .ptr-icon { transform: rotate(180deg); }
+    .ptr-spinner {
+      display: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(10, 132, 255, 0.22);
+      border-top-color: #0A84FF;
+      animation: mytsePtrSpin 0.7s linear infinite;
+    }
+    .ptr-check {
+      display: none;
+      font-size: 13px;
+      font-weight: 900;
+      color: #0A84FF;
+      line-height: 1;
+    }
+    .ptr-container.refreshing .ptr-icon,
+    .ptr-container.done .ptr-icon { display: none; }
+    .ptr-container.refreshing .ptr-spinner { display: inline-block; }
+    .ptr-container.done .ptr-spinner { display: none; }
+    .ptr-container.done .ptr-check { display: inline-block; }
+    @keyframes mytsePtrSpin { to { transform: rotate(360deg); } }
+    #countEnrichNote {
+      display: inline-block;
+      margin-inline-start: 6px;
+      font-size: 10.5px;
+      white-space: nowrap;
+      opacity: 0.85;
+    }
   </style>
   <link rel="manifest" href="./manifest.json" />
 </head>
@@ -5179,6 +5257,18 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="app-shell">
+    <!-- Normal-flow Pull-to-Refresh Bar (pushes content down cleanly, zero overlap) -->
+    <div id="ptrContainer" class="ptr-container" aria-hidden="true">
+      <div class="ptr-pill">
+        <span class="ptr-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+        </span>
+        <span class="ptr-spinner" aria-hidden="true"></span>
+        <span class="ptr-check" aria-hidden="true">✓</span>
+        <span id="ptrText">بکش پایین برای بروزرسانی</span>
+      </div>
+    </div>
+
     <!-- Compact Header -->
     <header class="app-header">
       <div class="brand-group">
@@ -7265,7 +7355,7 @@
           if (fe.status === 'running' && fe.total > 0) {
             noteEl.textContent = `• در حال تحلیل ${fmtInt(fe.done)}/${fmtInt(fe.total)}`;
           } else if (fe.status === 'stopped') {
-            noteEl.textContent = '• توقف ایمن سهمیه (4,500)';
+            noteEl.textContent = '• توقف ایمن سهمیه (4500)';
           } else {
             noteEl.textContent = '';
           }
@@ -14872,6 +14962,110 @@
           : Promise.resolve(loadDemoData(true));
         Promise.resolve(bootPromise).finally(() => handleUrlSymbolDeepLink());
       }
+
+
+      // Custom Pull-to-Refresh (works in iOS Home Screen standalone PWA with zero overlap)
+      (function initPullToRefresh() {
+        const box = $('ptrContainer');
+        const txt = $('ptrText');
+        if (!box || !txt) return;
+        let startX = 0, startY = 0;
+        let tracking = false, pulling = false, refreshing = false;
+        const THRESHOLD = 52;
+        const MAX_PULL = 78;
+
+        const canStartPtr = (target) => {
+          if (refreshing || activeSheetId) return false;
+          const sy = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
+          if (sy > 0) return false;
+          if (target && target.closest && target.closest('.filter-strip, .chips-row, .detail-tabs-bar, input, textarea, select, .sheet, .popover')) {
+            return false;
+          }
+          return true;
+        };
+
+        const resetPtr = () => {
+          pulling = false;
+          tracking = false;
+          box.classList.remove('dragging', 'active', 'ready', 'refreshing', 'done');
+          box.style.height = '0px';
+          txt.textContent = 'بکش پایین برای بروزرسانی';
+        };
+
+        window.addEventListener('touchstart', (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          if (!canStartPtr(e.target)) { tracking = false; return; }
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          tracking = true;
+          pulling = false;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (!tracking || refreshing || !e.touches || e.touches.length !== 1) return;
+          if (activeSheetId) { resetPtr(); return; }
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (!pulling) {
+            const sy = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0);
+            if (sy > 0 || dy < -4 || Math.abs(dx) > Math.abs(dy) * 0.9) {
+            tracking = false;
+            return;
+            }
+            if (dy > 8 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+            pulling = true;
+            box.classList.add('dragging', 'active');
+            } else {
+            return;
+            }
+          }
+          if (dy <= 0) {
+            box.style.height = '0px';
+            box.classList.remove('ready');
+            return;
+          }
+          if (e.cancelable) e.preventDefault();
+          const damped = Math.min(MAX_PULL, (dy - 8) * 0.45);
+          box.style.height = damped.toFixed(1) + 'px';
+          const ready = damped >= THRESHOLD;
+          box.classList.toggle('ready', ready);
+          txt.textContent = ready ? 'رها کن تا بروزرسانی شود' : 'بکش پایین برای بروزرسانی';
+        }, { passive: false });
+
+        const onEnd = () => {
+          if (!pulling) { tracking = false; return; }
+          tracking = false;
+          pulling = false;
+          box.classList.remove('dragging');
+          const isReady = box.classList.contains('ready');
+          if (!isReady) {
+            resetPtr();
+            return;
+          }
+          refreshing = true;
+          box.classList.remove('ready');
+          box.classList.add('refreshing', 'active');
+          box.style.height = '52px';
+          txt.textContent = 'در حال بروزرسانی...';
+          const refPromise = (state.mode === 'live' && hasLiveAccess())
+            ? Promise.resolve(fetchLiveData(true))
+            : Promise.resolve(loadDemoData(false));
+          refPromise.catch(() => {}).finally(() => {
+            box.classList.remove('refreshing');
+            box.classList.add('done');
+            txt.textContent = 'بروزرسانی شد';
+            setTimeout(() => {
+            refreshing = false;
+            resetPtr();
+            }, 480);
+          });
+        };
+
+        window.addEventListener('touchend', onEnd, { passive: true });
+        window.addEventListener('touchcancel', () => {
+          if (!refreshing) resetPtr();
+        }, { passive: true });
+      })();
 
       init();
     })();
