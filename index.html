@@ -1774,6 +1774,44 @@
       background: #10B981;
       box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
     }
+    .price-card-upd-dot.live-polling {
+      background: #10B981;
+      animation: mytseLiveBreath 2.4s ease-in-out infinite;
+    }
+    @keyframes mytseLiveBreath {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22); }
+      50% { opacity: 0.45; box-shadow: 0 0 0 4.5px rgba(16, 185, 129, 0.08); }
+    }
+    .live-flash-up { animation: mytseFlashUp 0.9s ease-out; border-radius: 6px; }
+    .live-flash-down { animation: mytseFlashDown 0.9s ease-out; border-radius: 6px; }
+    .live-flash-neu { animation: mytseFlashNeu 0.9s ease-out; border-radius: 6px; }
+    @keyframes mytseFlashUp {
+      0% { background-color: rgba(16, 185, 129, 0.22); }
+      100% { background-color: transparent; }
+    }
+    @keyframes mytseFlashDown {
+      0% { background-color: rgba(239, 68, 68, 0.20); }
+      100% { background-color: transparent; }
+    }
+    @keyframes mytseFlashNeu {
+      0% { background-color: rgba(245, 158, 11, 0.18); }
+      100% { background-color: transparent; }
+    }
+    [data-theme="dark"] .live-flash-up { animation-name: mytseFlashUpDark; }
+    [data-theme="dark"] .live-flash-down { animation-name: mytseFlashDownDark; }
+    [data-theme="dark"] .live-flash-neu { animation-name: mytseFlashNeuDark; }
+    @keyframes mytseFlashUpDark {
+      0% { background-color: rgba(52, 211, 153, 0.26); }
+      100% { background-color: transparent; }
+    }
+    @keyframes mytseFlashDownDark {
+      0% { background-color: rgba(248, 113, 113, 0.24); }
+      100% { background-color: transparent; }
+    }
+    @keyframes mytseFlashNeuDark {
+      0% { background-color: rgba(251, 191, 36, 0.22); }
+      100% { background-color: transparent; }
+    }
     .detail-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
     .detail-upd-time { font-size: 10.2px; color: var(--text-muted); font-weight: 600; }
     .alert-fixed-tag {
@@ -1879,9 +1917,11 @@
       border-radius: 15px;
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
+      min-width: 0;
+      overflow: hidden;
     }
     .kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 600; }
-    .kpi-value { font-size: 13px; font-weight: 800; margin-top: 3px; }
+    .kpi-value { font-size: 13px; font-weight: 800; margin-top: 3px; overflow-wrap: break-word; line-height: 1.35; }
 
     .section-heading {
       font-size: 12.5px;
@@ -5797,6 +5837,21 @@
           <button class="seg-btn" data-autorefresh="60" type="button">هر ۱ دقیقه</button>
           <button class="seg-btn" data-autorefresh="180" type="button">هر ۳ دقیقه</button>
         </div>
+        <label for="fgLiveRefreshToggle" style="margin-top:10px; padding:9px 12px; border-radius:14px; background:var(--glass-chip); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none;">
+          <span style="display:flex; flex-direction:column; gap:1px;">
+            <span style="font-size:12px; font-weight:700; color:var(--text);">رفرش سریع هنگام باز بودن نماد</span>
+            <span style="font-size:10px; color:var(--text-muted);">هر ۱۰ ثانیه در ساعات ۰۸:۴۵–۱۲:۳۵ تهران فقط وقتی صفحه باز است (با محافظ سهمیه)</span>
+          </span>
+          <span class="ios-switch" style="position:relative; display:inline-block; width:44px; height:26px; flex-shrink:0;">
+            <input id="fgLiveRefreshToggle" type="checkbox" checked style="opacity:0; width:0; height:0; position:absolute;" />
+            <span class="ios-switch-track" style="position:absolute; inset:0; border-radius:999px; background:rgba(120,120,128,0.28); border:1px solid rgba(120,120,128,0.22); transition:background 0.2s ease;"></span>
+            <span class="ios-switch-thumb" style="position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.22); transition:transform 0.2s ease;"></span>
+          </span>
+        </label>
+        <style>
+          #fgLiveRefreshToggle:checked + .ios-switch-track { background: #16A34A; border-color: #15803D; }
+          #fgLiveRefreshToggle:checked + .ios-switch-track + .ios-switch-thumb { transform: translateX(18px); }
+        </style>
       </div>
 
       <div class="field-group">
@@ -5827,6 +5882,7 @@
         theme: 'sb_theme_v1',
         watchlist: 'sb_watchlist_v1',
         pushBusyMode: 'sb_push_busy_mode',
+        fgLiveRefresh: 'sb_fg_live_refresh_v1',
         unit: 'nabz_unit_v2',
         autoRefresh: 'sb_autorefresh_sec_v1',
         cacheTtl: 'sb_cache_ttl_sec_v1',
@@ -10860,14 +10916,14 @@
               <div>
                 <div style="font-size:10.5px; color:var(--text-muted); font-weight:600;">آخرین معامله (${state.unit === 'toman' ? 'تومان' : 'ریال'})</div>
                 <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
-                  <span class="num" style="font-size:22px; font-weight:900;">${fmtPrice(s.pl)}</span>
-                  <span class="pct-pill ${plCls} num">${fmtPct(s.plp)}</span>
+                  <span id="detailPlVal" class="num" style="font-size:22px; font-weight:900; padding:0 2px;">${fmtPrice(s.pl)}</span>
+                  <span id="detailPlPct" class="pct-pill ${plCls} num">${fmtPct(s.plp)}</span>
                 </div>
               </div>
               <div style="text-align:left;">
                 <div style="font-size:10.5px; color:var(--text-muted); font-weight:600;">قیمت پایانی</div>
-                <div class="num" style="font-size:15px; font-weight:800;">${fmtPrice(s.pc)}</div>
-                <div class="num ${pcCls}" style="font-size:11px; font-weight:700;">${fmtPct(s.pcp)}</div>
+                <div id="detailPcVal" class="num" style="font-size:15px; font-weight:800; padding:0 2px;">${fmtPrice(s.pc)}</div>
+                <div id="detailPcPct" class="num ${pcCls}" style="font-size:11px; font-weight:700;">${fmtPct(s.pcp)}</div>
               </div>
             </div>
 
@@ -10877,64 +10933,64 @@
                 <span dir="rtl">${s.pminIsAllowed ? 'بازه مجاز روز' : 'بازه معاملات امروز'}</span>
                 <span dir="rtl" class="pos">${s.pminIsAllowed ? 'سقف مجاز' : 'بیشترین'}: <span class="num">${fmtPrice(s.pmax)}</span></span>
               </div>
-              <div class="range-track">
-                <div class="range-dot range-dot-pc" style="left:clamp(6px, ${pcPos.toFixed(2)}%, calc(100% - 6px))" title="پایانی"></div>
-                <div class="range-dot range-dot-pl" style="left:clamp(7px, ${plPos.toFixed(2)}%, calc(100% - 7px))" title="آخرین"></div>
+              <div class="range-track" id="detailRangeTrack">
+                <div class="range-dot range-dot-pc" id="detailDotPc" style="left:clamp(6px, ${pcPos.toFixed(2)}%, calc(100% - 6px))" title="پایانی"></div>
+                <div class="range-dot range-dot-pl" id="detailDotPl" style="left:clamp(7px, ${plPos.toFixed(2)}%, calc(100% - 7px))" title="آخرین"></div>
               </div>
-              ${hasIntra ? `<div class="range-caliper-track" title="بازه معاملات امروز: ${fmtPrice(s.lowDay)} تا ${fmtPrice(s.highDay)}"><div class="range-caliper-line" style="left:${intraL.toFixed(2)}%; width:${intraW.toFixed(2)}%;"></div></div>` : ''}
+              ${hasIntra ? `<div class="range-caliper-track" id="detailCaliperTrack" title="بازه معاملات امروز: ${fmtPrice(s.lowDay)} تا ${fmtPrice(s.highDay)}"><div class="range-caliper-line" id="detailCaliperLine" style="left:${intraL.toFixed(2)}%; width:${intraW.toFixed(2)}%;"></div></div>` : ''}
               <div class="range-legend" dir="rtl">
                 <span class="range-legend-item"><i class="range-legend-dot rl-pl"></i>آخرین</span>
                 <span class="range-legend-item"><i class="range-legend-dot rl-pc"></i>پایانی</span>
-                ${hasIntra ? `<span class="range-legend-item" style="color:var(--text-muted);">${Math.round(s.lowDay) === Math.round(s.highDay) ? `معامله شده در <span class="num">${fmtPrice(s.lowDay)}</span>` : `<span class="num">${fmtPrice(s.lowDay)} – ${fmtPrice(s.highDay)}</span> معامله شده`}</span>` : ''}
+                ${hasIntra ? `<span class="range-legend-item" id="detailRangeLegendIntra" style="color:var(--text-muted);">${Math.round(s.lowDay) === Math.round(s.highDay) ? `معامله شده در <span class="num">${fmtPrice(s.lowDay)}</span>` : `<span class="num">${fmtPrice(s.lowDay)} – ${fmtPrice(s.highDay)}</span> معامله شده`}</span>` : ''}
               </div>
             </div>
             <div class="price-card-upd">
-              <span class="price-card-upd-dot ${(state.mode === 'live' && typeof isLiveMarketCurrentlyOpen === 'function' && isLiveMarketCurrentlyOpen()) ? 'live' : ''}" aria-hidden="true"></span>
-              <span>بروزرسانی <span class="num" dir="ltr" style="unicode-bidi:isolate;">${escapeHtml(s.time || '--:--:--')}</span></span>
+              <span id="detailUpdDot" class="price-card-upd-dot ${(typeof _fgPollActive !== 'undefined' && _fgPollActive) ? 'live-polling' : ((state.mode === 'live' && typeof isLiveMarketCurrentlyOpen === 'function' && isLiveMarketCurrentlyOpen()) ? 'live' : '')}" aria-hidden="true"></span>
+              <span>بروزرسانی <span id="detailUpdTime" class="num" dir="ltr" style="unicode-bidi:isolate;">${escapeHtml(s.time || '--:--:--')}</span></span>
             </div>
           </div>
 
           <div class="detail-grid">
             <div class="kpi-tile">
               <div class="kpi-label">قدرت خریدار</div>
-              <div class="kpi-value num ${bpCls}">${s.buyPower > 0 ? s.buyPower.toFixed(2) + 'x' : '-'}</div>
+              <div id="detailKpiBuyPower" class="kpi-value num ${bpCls}">${s.buyPower > 0 ? s.buyPower.toFixed(2) + 'x' : '-'}</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-label">پول حقیقی</div>
-              <div class="kpi-value ${flowCls}">${fmtFlowShort(s.netRealFlowRial)}</div>
+              <div id="detailKpiFlow" class="kpi-value ${flowCls}">${fmtFlowShort(s.netRealFlowRial)}</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-label">سرانه خرید حقیقی</div>
-              <div class="kpi-value pos">${fmtPerCapita(s.buyPerCapitaRial)}</div>
+              <div id="detailKpiBuyPc" class="kpi-value pos">${fmtPerCapita(s.buyPerCapitaRial)}</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-label">سرانه فروش حقیقی</div>
-              <div class="kpi-value neg">${fmtPerCapita(s.sellPerCapitaRial)}</div>
+              <div id="detailKpiSellPc" class="kpi-value neg">${fmtPerCapita(s.sellPerCapitaRial)}</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-label">ارزش معاملات</div>
-              <div class="kpi-value">${fmtCompactMoney(s.tval)}</div>
+              <div id="detailKpiTval" class="kpi-value">${fmtCompactMoney(s.tval)}</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-label">حجم به مبنا</div>
-              <div class="kpi-value num">${s.volToBase > 0 ? s.volToBase.toFixed(2) + 'x' : '-'}</div>
+              <div id="detailKpiVolBase" class="kpi-value num">${s.volToBase > 0 ? s.volToBase.toFixed(2) + 'x' : '-'}</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-label">P/E</div>
-              <div class="kpi-value num">${s.pe !== null && s.pe !== 0 ? s.pe.toFixed(1) : '-'}</div>
+              <div id="detailKpiPe" class="kpi-value num">${s.pe !== null && s.pe !== 0 ? s.pe.toFixed(1) : '-'}</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-label">EPS (${state.unit === 'toman' ? 'ت' : 'ر'})</div>
-              <div class="kpi-value num">${s.eps !== null && s.eps !== 0 ? fmtPrice(s.eps) : '-'}</div>
+              <div id="detailKpiEps" class="kpi-value num">${s.eps !== null && s.eps !== 0 ? fmtPrice(s.eps) : '-'}</div>
             </div>
           </div>
 
           <div class="section-heading">
             <span>۵ خط عرضه و تقاضا</span>
-            <span style="font-size:10.5px; color:var(--text-muted); font-weight:600;">حجم کل: <span class="num">${fmtVol(s.tvol)}</span></span>
+            <span style="font-size:10.5px; color:var(--text-muted); font-weight:600;">حجم کل: <span id="detailObVol" class="num">${fmtVol(s.tvol)}</span></span>
           </div>
           <div class="orderbook-wrap">
-            <div class="ob-grid">
+            <div class="ob-grid" id="detailOrderbookGrid">
               <div>
                 <div class="ob-head bid">
                   <span>تعداد</span>
@@ -10976,9 +11032,9 @@
 
           <div class="section-heading">
             <span>حقیقی و حقوقی</span>
-            <span style="font-size:10px; color:var(--text-muted); font-weight:700;">کد حقیقی: <span class="num">${fmtInt(s.buyCountI)} / ${fmtInt(s.sellCountI)}</span></span>
+            <span style="font-size:10px; color:var(--text-muted); font-weight:700;">کد حقیقی: <span id="detailRealCodes" class="num">${fmtInt(s.buyCountI)} / ${fmtInt(s.sellCountI)}</span></span>
           </div>
-          <div class="power-box">
+          <div class="power-box" id="detailPowerBox">
             <div class="power-row">
               <div class="power-labels">
                 <span class="pos">خرید حقیقی <span class="num">${s.realBuyShare.toFixed(1)}%</span></span>
@@ -11286,6 +11342,389 @@
         }
       });
 
+      // === SMART FOREGROUND LIVE REFRESH (DETAIL SHEET) ===
+      const FG_BASE_INTERVAL_MS = 10000;
+      const FG_BACKOFF_STEPS_MS = [10000, 20000, 40000, 60000];
+      const FG_QUOTA_SLOW_THRESHOLD = 4000;
+      const FG_QUOTA_PAUSE_THRESHOLD = 4600;
+      const FG_QUOTA_SLOW_INTERVAL_MS = 30000;
+      let _serverBrsCallsToday = 0;
+      let _fgPollTimer = null;
+      let _fgPollAbort = null;
+      let _fgPollToken = 0;
+      let _fgPollSymbol = null;
+      let _fgPollErrCount = 0;
+      let _fgPollActive = false;
+
+      function isTehranFgRefreshHours() {
+        try {
+          const now = new Date();
+          const day = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tehran', weekday: 'short' }).format(now);
+          const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+          const [h, m] = hm.split(':').map(Number);
+          if (!isFinite(h) || !isFinite(m)) return false;
+          const mins = h * 60 + m;
+          const validDays = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+          return validDays.includes(day) && mins >= 525 && mins <= 755; // 08:45 - 12:35 Tehran
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function isFgLiveRefreshEnabled() {
+        return store.get(STORAGE_KEYS.fgLiveRefresh) !== '0';
+      }
+
+      function getFgQuotaDelayMs() {
+        const calls = Number(_serverBrsCallsToday || 0);
+        if (calls >= FG_QUOTA_PAUSE_THRESHOLD) return null; // pause auto-polling cleanly
+        if (calls >= FG_QUOTA_SLOW_THRESHOLD) return FG_QUOTA_SLOW_INTERVAL_MS;
+        return FG_BASE_INTERVAL_MS;
+      }
+
+      function shouldRunFgLiveRefresh() {
+        if (activeSheetId !== 'detailSheet' || !state.selectedSymbolId) return false;
+        if (document.visibilityState !== 'visible') return false;
+        if (!isFgLiveRefreshEnabled()) return false;
+        if (state.mode !== 'live' || !hasLiveAccess()) return false;
+        if (!isTehranFgRefreshHours()) return false;
+        if (getFgQuotaDelayMs() === null) return false;
+        return true;
+      }
+
+      function updateFgLiveDotUi() {
+        const dot = $('detailUpdDot');
+        if (!dot) return;
+        const polling = _fgPollActive && activeSheetId === 'detailSheet' && document.visibilityState === 'visible' && isTehranFgRefreshHours();
+        dot.classList.toggle('live-polling', polling);
+        if (!polling) {
+          const openNow = state.mode === 'live' && typeof isLiveMarketCurrentlyOpen === 'function' && isLiveMarketCurrentlyOpen();
+          dot.classList.toggle('live', openNow);
+        } else {
+          dot.classList.remove('live');
+        }
+      }
+
+      function stopFgLiveRefresh() {
+        _fgPollToken++;
+        if (_fgPollTimer) {
+          clearTimeout(_fgPollTimer);
+          _fgPollTimer = null;
+        }
+        if (_fgPollAbort) {
+          try { _fgPollAbort.abort(); } catch (_) {}
+          _fgPollAbort = null;
+        }
+        _fgPollActive = false;
+        _fgPollSymbol = null;
+        updateFgLiveDotUi();
+      }
+
+      function flashEl(el, dir) {
+        if (!el) return;
+        el.classList.remove('live-flash-up', 'live-flash-down', 'live-flash-neu');
+        void el.offsetWidth; // trigger reflow for repeat animation
+        const cls = dir === 'up' ? 'live-flash-up' : (dir === 'down' ? 'live-flash-down' : 'live-flash-neu');
+        el.classList.add(cls);
+      }
+
+      function applyDerivedSymbolMetrics(s) {
+        const buyTot = (s.buyIVol || 0) + (s.buyNVol || 0);
+        const sellTot = (s.sellIVol || 0) + (s.sellNVol || 0);
+        if (buyTot > 0) s.realBuyShare = Math.min(100, Math.max(0, ((s.buyIVol || 0) / buyTot) * 100));
+        if (sellTot > 0) s.realSellShare = Math.min(100, Math.max(0, ((s.sellIVol || 0) / sellTot) * 100));
+        const refP = s.pc > 0 ? s.pc : s.pl;
+        if (refP > 0 && (s.buyIVol > 0 || s.sellIVol > 0)) {
+          s.netRealFlowRial = ((s.buyIVol || 0) - (s.sellIVol || 0)) * refP;
+          s.buyPerCapitaRial = s.buyCountI > 0 ? ((s.buyIVol || 0) * refP) / s.buyCountI : s.buyPerCapitaRial;
+          s.sellPerCapitaRial = s.sellCountI > 0 ? ((s.sellIVol || 0) * refP) / s.sellCountI : s.sellPerCapitaRial;
+          s.buyPower = s.sellPerCapitaRial > 0 ? (s.buyPerCapitaRial / s.sellPerCapitaRial) : s.buyPower;
+        }
+        if (s.bvol > 1 && s.tvol > 0) s.volToBase = s.tvol / s.bvol;
+        if (s.pc > 0 && s.pl > 0) s.rangeDiffPct = ((s.pl - s.pc) / s.pc) * 100;
+        if (s.pmax > 0 && s.pl > 0) s.distToMaxPct = ((s.pmax - s.pl) / s.pl) * 100;
+        const b1 = s.bids && s.bids[0];
+        const a1 = s.asks && s.asks[0];
+        if (b1 && a1) {
+          s.isBuyQueue = b1.pd > 0 && s.pmax > 0 && Math.abs(b1.pd - s.pmax) <= 1 && (b1.qd > 0) && (!a1.qo || a1.po === 0);
+          s.isSellQueue = a1.po > 0 && s.pmin > 0 && Math.abs(a1.po - s.pmin) <= 1 && (a1.qo > 0) && (!b1.qd || b1.pd === 0);
+          s.bidVal1 = (b1.pd || 0) * (b1.qd || 0);
+          s.askVal1 = (a1.po || 0) * (a1.qo || 0);
+          s.orderImbalanceRial = s.bidVal1 - s.askVal1;
+        }
+      }
+
+      function snapshotDetailNumbers(s) {
+        return {
+          pl: s.pl, plp: s.plp, pc: s.pc, pcp: s.pcp,
+          tvol: s.tvol, tval: s.tval, time: s.time,
+          buyPower: s.buyPower, netRealFlowRial: s.netRealFlowRial,
+          buyPerCapitaRial: s.buyPerCapitaRial, sellPerCapitaRial: s.sellPerCapitaRial,
+          volToBase: s.volToBase, pe: s.pe, eps: s.eps,
+          buyCountI: s.buyCountI, sellCountI: s.sellCountI,
+          bidsKey: JSON.stringify(s.bids || []),
+          asksKey: JSON.stringify(s.asks || []),
+        };
+      }
+
+      function patchDetailSheetInPlace(s, prev) {
+        if (!s || activeSheetId !== 'detailSheet' || state.selectedSymbolId !== s.l18) return;
+        const numDir = (nv, ov) => (nv > ov ? 'up' : (nv < ov ? 'down' : 'neu'));
+
+        // Queue badge
+        const qb = $('detailQueueBadge');
+        if (qb) {
+          qb.innerHTML = s.isBuyQueue
+            ? `<span class="queue-badge queue-buy">صف خرید</span>`
+            : (s.isSellQueue ? `<span class="queue-badge queue-sell">صف فروش</span>` : '');
+        }
+
+        // Prices & pct pills (flash ONLY if value actually changed)
+        const plEl = $('detailPlVal');
+        if (plEl && s.pl !== prev.pl) {
+          plEl.textContent = fmtPrice(s.pl);
+          flashEl(plEl, numDir(s.pl, prev.pl));
+        }
+        const plpEl = $('detailPlPct');
+        if (plpEl && s.plp !== prev.plp) {
+          plpEl.textContent = fmtPct(s.plp);
+          plpEl.className = `pct-pill ${s.plp > 0 ? 'pct-pos' : (s.plp < 0 ? 'pct-neg' : 'pct-neu')} num`;
+          flashEl(plpEl, numDir(s.plp, prev.plp));
+        }
+        const pcEl = $('detailPcVal');
+        if (pcEl && s.pc !== prev.pc) {
+          pcEl.textContent = fmtPrice(s.pc);
+          flashEl(pcEl, numDir(s.pc, prev.pc));
+        }
+        const pcpEl = $('detailPcPct');
+        if (pcpEl && s.pcp !== prev.pcp) {
+          pcpEl.textContent = fmtPct(s.pcp);
+          pcpEl.className = `num ${s.pcp > 0 ? 'pos' : (s.pcp < 0 ? 'neg' : 'neu')}`;
+          flashEl(pcpEl, numDir(s.pcp, prev.pcp));
+        }
+
+        // Range track dots & caliper
+        const span = s.pmax - s.pmin;
+        if (span > 0) {
+          const plPos = Math.min(100, Math.max(0, ((s.pl - s.pmin) / span) * 100));
+          const pcPos = Math.min(100, Math.max(0, ((s.pc - s.pmin) / span) * 100));
+          const dotPl = $('detailDotPl');
+          const dotPc = $('detailDotPc');
+          if (dotPl) dotPl.style.left = `clamp(7px, ${plPos.toFixed(2)}%, calc(100% - 7px))`;
+          if (dotPc) dotPc.style.left = `clamp(6px, ${pcPos.toFixed(2)}%, calc(100% - 6px))`;
+          if (s.pminIsAllowed && s.lowDay > 0 && s.highDay >= s.lowDay) {
+            const intraL = Math.min(100, Math.max(0, ((s.lowDay - s.pmin) / span) * 100));
+            const intraR = Math.min(100, Math.max(intraL, ((s.highDay - s.pmin) / span) * 100));
+            const intraW = Math.max(1.5, intraR - intraL);
+            const cal = $('detailCaliperLine');
+            if (cal) {
+              cal.style.left = `${intraL.toFixed(2)}%`;
+              cal.style.width = `${intraW.toFixed(2)}%`;
+            }
+            const leg = $('detailRangeLegendIntra');
+            if (leg) {
+              leg.innerHTML = Math.round(s.lowDay) === Math.round(s.highDay)
+                ? `معامله شده در <span class="num">${fmtPrice(s.lowDay)}</span>`
+                : `<span class="num">${fmtPrice(s.lowDay)} – ${fmtPrice(s.highDay)}</span> معامله شده`;
+            }
+          }
+        }
+
+        // Timestamp + breathing green dot
+        const tEl = $('detailUpdTime');
+        if (tEl && s.time && s.time !== prev.time) tEl.textContent = s.time;
+        updateFgLiveDotUi();
+
+        // KPI tiles
+        const bpCls = s.buyPower >= 1.5 ? 'pos' : (s.buyPower > 0 && s.buyPower <= 0.75 ? 'neg' : 'neu');
+        const flowCls = s.netRealFlowRial > 0 ? 'pos' : (s.netRealFlowRial < 0 ? 'neg' : 'neu');
+        const bpEl = $('detailKpiBuyPower');
+        if (bpEl && s.buyPower !== prev.buyPower) {
+          bpEl.textContent = s.buyPower > 0 ? s.buyPower.toFixed(2) + 'x' : '-';
+          bpEl.className = `kpi-value num ${bpCls}`;
+          flashEl(bpEl, numDir(s.buyPower, prev.buyPower));
+        }
+        const flEl = $('detailKpiFlow');
+        if (flEl) {
+          const flKey = String(Math.round(Number(s.netRealFlowRial || 0)));
+          if (s.netRealFlowRial !== prev.netRealFlowRial || flEl.dataset.liveVal !== flKey) {
+            flEl.innerHTML = fmtFlowShort(s.netRealFlowRial);
+            flEl.className = `kpi-value ${flowCls}`;
+            if (flEl.dataset.liveVal && flEl.dataset.liveVal !== flKey) flashEl(flEl, numDir(s.netRealFlowRial, prev.netRealFlowRial));
+            flEl.dataset.liveVal = flKey;
+          }
+        }
+        const bpcEl = $('detailKpiBuyPc');
+        if (bpcEl) {
+          const bpcKey = String(Math.round(Number(s.buyPerCapitaRial || 0)));
+          if (s.buyPerCapitaRial !== prev.buyPerCapitaRial || bpcEl.dataset.liveVal !== bpcKey) {
+            bpcEl.innerHTML = fmtPerCapita(s.buyPerCapitaRial);
+            if (bpcEl.dataset.liveVal && bpcEl.dataset.liveVal !== bpcKey) flashEl(bpcEl, 'neu');
+            bpcEl.dataset.liveVal = bpcKey;
+          }
+        }
+        const spcEl = $('detailKpiSellPc');
+        if (spcEl) {
+          const spcKey = String(Math.round(Number(s.sellPerCapitaRial || 0)));
+          if (s.sellPerCapitaRial !== prev.sellPerCapitaRial || spcEl.dataset.liveVal !== spcKey) {
+            spcEl.innerHTML = fmtPerCapita(s.sellPerCapitaRial);
+            if (spcEl.dataset.liveVal && spcEl.dataset.liveVal !== spcKey) flashEl(spcEl, 'neu');
+            spcEl.dataset.liveVal = spcKey;
+          }
+        }
+        const tvEl = $('detailKpiTval');
+        if (tvEl) {
+          const tvKey = String(Math.round(Number(s.tval || 0)));
+          if (s.tval !== prev.tval || tvEl.dataset.liveVal !== tvKey) {
+            tvEl.innerHTML = fmtCompactMoney(s.tval);
+            if (tvEl.dataset.liveVal && tvEl.dataset.liveVal !== tvKey) flashEl(tvEl, 'neu');
+            tvEl.dataset.liveVal = tvKey;
+          }
+        }
+        const vbEl = $('detailKpiVolBase');
+        if (vbEl && s.volToBase !== prev.volToBase) {
+          vbEl.textContent = s.volToBase > 0 ? s.volToBase.toFixed(2) + 'x' : '-';
+          flashEl(vbEl, 'neu');
+        }
+        const peEl = $('detailKpiPe');
+        if (peEl && s.pe !== prev.pe) {
+          peEl.textContent = s.pe !== null && s.pe !== 0 ? s.pe.toFixed(1) : '-';
+        }
+        const epsEl = $('detailKpiEps');
+        if (epsEl && s.eps !== prev.eps) {
+          epsEl.textContent = s.eps !== null && s.eps !== 0 ? fmtPrice(s.eps) : '-';
+        }
+
+        // Orderbook volume & 5 rows (only if changed)
+        const obVolEl = $('detailObVol');
+        if (obVolEl) {
+          const obKey = String(Math.round(Number(s.tvol || 0)));
+          if (s.tvol !== prev.tvol || obVolEl.dataset.liveVal !== obKey) {
+            obVolEl.innerHTML = fmtVol(s.tvol);
+            if (obVolEl.dataset.liveVal && obVolEl.dataset.liveVal !== obKey) flashEl(obVolEl, 'neu');
+            obVolEl.dataset.liveVal = obKey;
+          }
+        }
+        const bidsKey = JSON.stringify(s.bids || []);
+        const asksKey = JSON.stringify(s.asks || []);
+        const obGrid = $('detailOrderbookGrid');
+        if (obGrid && (bidsKey !== prev.bidsKey || asksKey !== prev.asksKey)) {
+          const maxVol = Math.max(1, ...(s.bids || []).map(b => b.qd), ...(s.asks || []).map(a => a.qo));
+          obGrid.innerHTML = `
+              <div>
+                <div class="ob-head bid"><span>تعداد</span><span>حجم</span><span style="text-align:left;">خرید</span></div>
+                ${(s.bids || []).map(b => {
+                  const w = Math.min(100, (b.qd / maxVol) * 100);
+                  return `<div class="ob-row bid"><div class="ob-bar" style="width:${w.toFixed(1)}%"></div><span class="num" style="color:var(--text-muted); font-weight:600;">${b.zd ? fmtInt(b.zd) : '-'}</span><span class="num">${b.qd ? fmtVol(b.qd) : '-'}</span><span class="num pos" style="text-align:left;">${b.pd ? fmtPrice(b.pd) : '-'}</span></div>`;
+                }).join('')}
+              </div>
+              <div>
+                <div class="ob-head ask"><span>فروش</span><span>حجم</span><span style="text-align:left;">تعداد</span></div>
+                ${(s.asks || []).map(a => {
+                  const w = Math.min(100, (a.qo / maxVol) * 100);
+                  return `<div class="ob-row ask"><div class="ob-bar" style="width:${w.toFixed(1)}%"></div><span class="num neg">${a.po ? fmtPrice(a.po) : '-'}</span><span class="num">${a.qo ? fmtVol(a.qo) : '-'}</span><span class="num" style="text-align:left; color:var(--text-muted); font-weight:600;">${a.zo ? fmtInt(a.zo) : '-'}</span></div>`;
+                }).join('')}
+              </div>`;
+        }
+
+        // Real/legal codes
+        const rcEl = $('detailRealCodes');
+        if (rcEl && (s.buyCountI !== prev.buyCountI || s.sellCountI !== prev.sellCountI)) {
+          rcEl.textContent = `${fmtInt(s.buyCountI)} / ${fmtInt(s.sellCountI)}`;
+        }
+      }
+
+      function scheduleFgLiveRefresh(customDelayMs) {
+        if (_fgPollTimer) { clearTimeout(_fgPollTimer); _fgPollTimer = null; }
+        if (!shouldRunFgLiveRefresh()) {
+          _fgPollActive = false;
+          updateFgLiveDotUi();
+          return;
+        }
+        const quotaDelay = getFgQuotaDelayMs();
+        if (quotaDelay === null) {
+          _fgPollActive = false;
+          updateFgLiveDotUi();
+          const stEl = $('detailSymStatus');
+          if (stEl) stEl.textContent = 'رفرش سریع متوقف شد (محافظ سهمیه روزانه ≥ 4600)';
+          return;
+        }
+        const backoffDelay = FG_BACKOFF_STEPS_MS[Math.min(_fgPollErrCount, FG_BACKOFF_STEPS_MS.length - 1)];
+        const delay = typeof customDelayMs === 'number' ? customDelayMs : Math.max(quotaDelay, backoffDelay);
+        _fgPollActive = true;
+        updateFgLiveDotUi();
+        _fgPollTimer = setTimeout(() => { runFgLivePollTick(); }, delay);
+      }
+
+      async function runFgLivePollTick() {
+        _fgPollTimer = null;
+        if (!shouldRunFgLiveRefresh()) {
+          _fgPollActive = false;
+          updateFgLiveDotUi();
+          return;
+        }
+        const symId = state.selectedSymbolId;
+        const s = state.symbols.find(x => x.l18 === symId);
+        if (!s) { stopFgLiveRefresh(); return; }
+
+        const myToken = ++_fgPollToken;
+        if (_fgPollAbort) { try { _fgPollAbort.abort(); } catch (_) {} }
+        const controller = new AbortController();
+        _fgPollAbort = controller;
+        const reqTimeout = setTimeout(() => { try { controller.abort(); } catch (_) {} }, 10000);
+
+        try {
+          const url = buildBrsProxyUrl('/Tsetmc/Symbol.php', { l18: s.l18 });
+          const res = await fetch(url, { method: 'GET', signal: controller.signal });
+          clearTimeout(reqTimeout);
+          if (myToken !== _fgPollToken || state.selectedSymbolId !== symId || activeSheetId !== 'detailSheet' || document.visibilityState !== 'visible') return;
+          if (res.status === 429 || !res.ok) {
+            _fgPollErrCount++;
+            const stEl = $('detailSymStatus');
+            if (stEl) stEl.textContent = res.status === 429 ? 'محدودیت نرخ سرور — عقب‌نشینی هوشمند' : `خطای موقت رفرش سریع (HTTP ${res.status})`;
+            scheduleFgLiveRefresh();
+            return;
+          }
+          const cacheHdr = res.headers.get('X-MyTSE-Cache') || '';
+          const json = await res.json();
+          if (myToken !== _fgPollToken || state.selectedSymbolId !== symId || activeSheetId !== 'detailSheet' || document.visibilityState !== 'visible') return;
+          if (cacheHdr === 'MISS') _serverBrsCallsToday = Number(_serverBrsCallsToday || 0) + 1;
+          const patch = parseSymbolDetailResponse(json);
+          _fgPollErrCount = 0;
+          if (patch) {
+            const prev = snapshotDetailNumbers(s);
+            Object.assign(s, patch);
+            applyDerivedSymbolMetrics(s);
+            _symDetailCache[s.l18] = { ts: Date.now(), patch };
+            patchDetailSheetInPlace(s, prev);
+          }
+          const stEl = $('detailSymStatus');
+          if (stEl) {
+            const slowNote = _serverBrsCallsToday >= FG_QUOTA_SLOW_THRESHOLD ? ' (حالت صرفه‌جویی سهمیه • ۳۰ ثانیه)' : '';
+            stEl.textContent = `رصد زنده نماد • کش سرور ۸ ثانیه${slowNote}`;
+          }
+          scheduleFgLiveRefresh();
+        } catch (err) {
+          clearTimeout(reqTimeout);
+          if (err && err.name === 'AbortError') return;
+          if (myToken !== _fgPollToken || state.selectedSymbolId !== symId || activeSheetId !== 'detailSheet') return;
+          _fgPollErrCount++;
+          scheduleFgLiveRefresh();
+        } finally {
+          if (_fgPollAbort === controller) _fgPollAbort = null;
+        }
+      }
+
+      function startFgLiveRefresh(symbolId, opts = {}) {
+        stopFgLiveRefresh();
+        if (!symbolId || !shouldRunFgLiveRefresh()) return;
+        _fgPollSymbol = symbolId;
+        _fgPollErrCount = 0;
+        _fgPollActive = true;
+        updateFgLiveDotUi();
+        scheduleFgLiveRefresh(opts.immediate ? 150 : FG_BASE_INTERVAL_MS);
+      }
+
       function closeAllSheets() {
         if (typeof closeGlobalGlassPopover === 'function') closeGlobalGlassPopover();
         if (!activeSheetId) return;
@@ -11295,6 +11734,7 @@
         $('sheetBackdrop').classList.remove('open');
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
+        stopFgLiveRefresh();
         activeSheetId = null;
         state.selectedSymbolId = null;
       }
@@ -11808,6 +12248,46 @@
         }
         if (bids.length >= 1) patch.bids = bids;
         if (asks.length >= 1) patch.asks = asks;
+
+        // Live foreground quote, volume, time & real/legal flow fields
+        const pl = pickPos(obj.pl, obj.pDrCotVal, obj.last_price);
+        if (pl !== null) patch.pl = pl;
+        const plp = pickNum(obj.plp, obj.last_percent);
+        if (plp !== null) patch.plp = plp;
+        const pc = pickPos(obj.pc, obj.pClosing, obj.close_price);
+        if (pc !== null) patch.pc = pc;
+        const pcp = pickNum(obj.pcp, obj.close_percent);
+        if (pcp !== null) patch.pcp = pcp;
+        const tvol = pickNum(obj.tvol, obj.qTotTran5J, obj.volume);
+        if (tvol !== null && tvol >= 0) patch.tvol = tvol;
+        const tval = pickNum(obj.tval, obj.qTotCap, obj.value);
+        if (tval !== null && tval >= 0) patch.tval = tval;
+        const lowDay = pickPos(obj.pmin, obj.priceMin, obj.low_price);
+        if (lowDay !== null) patch.lowDay = lowDay;
+        const highDay = pickPos(obj.pmax, obj.priceMax, obj.high_price);
+        if (highDay !== null) patch.highDay = highDay;
+        const rawTime = obj.time ?? obj.hEven ?? obj.last_time;
+        if (rawTime !== undefined && rawTime !== null && String(rawTime).trim() !== '') {
+          const ft = typeof formatHEvenTime === 'function' ? formatHEvenTime(rawTime) : String(rawTime).trim();
+          if (ft && ft !== '--:--:--') patch.time = ft;
+        }
+        const bci = pickNum(obj.Buy_CountI, obj.buy_count_i, obj.buyCountI);
+        if (bci !== null && bci >= 0) patch.buyCountI = bci;
+        const sci = pickNum(obj.Sell_CountI, obj.sell_count_i, obj.sellCountI);
+        if (sci !== null && sci >= 0) patch.sellCountI = sci;
+        const bcn = pickNum(obj.Buy_CountN, obj.buy_count_n, obj.buyCountN);
+        if (bcn !== null && bcn >= 0) patch.buyCountN = bcn;
+        const scn = pickNum(obj.Sell_CountN, obj.sell_count_n, obj.sellCountN);
+        if (scn !== null && scn >= 0) patch.sellCountN = scn;
+        const bvi = pickNum(obj.Buy_I_Volume, obj.buy_i_volume, obj.buyIVol);
+        if (bvi !== null && bvi >= 0) patch.buyIVol = bvi;
+        const svi = pickNum(obj.Sell_I_Volume, obj.sell_i_volume, obj.sellIVol);
+        if (svi !== null && svi >= 0) patch.sellIVol = svi;
+        const bvn = pickNum(obj.Buy_N_Volume, obj.buy_n_volume, obj.buyNVol);
+        if (bvn !== null && bvn >= 0) patch.buyNVol = bvn;
+        const svn = pickNum(obj.Sell_N_Volume, obj.sell_n_volume, obj.sellNVol);
+        if (svn !== null && svn >= 0) patch.sellNVol = svn;
+
         return Object.keys(patch).length ? patch : null;
       }
 
@@ -12139,13 +12619,14 @@
           if (!patch) return;
           _symDetailCache[s.l18] = { ts: Date.now(), patch };
           // Merge strictly valid enriched fields without ever erasing AllSymbols defaults
+          const prev = snapshotDetailNumbers(s);
           Object.assign(s, patch);
+          applyDerivedSymbolMetrics(s);
           if (state.selectedSymbolId === s.l18 && activeSheetId === 'detailSheet') {
-            renderDetailSheet(s);
-            bindDetailChartControls(s);
+            patchDetailSheetInPlace(s, prev);
             if (state.detailTab === 'chart') loadDetailCandles(s);
             const stEl = $('detailSymStatus');
-            if (stEl) stEl.textContent = 'داده تکمیلی نماد • کش هوشمند ۶۰ ثانیه';
+            if (stEl) stEl.textContent = 'داده تکمیلی نماد • کش سرور ۸ ثانیه';
           }
         } catch (_) {
           // Silently preserve existing AllSymbols data
@@ -12316,6 +12797,7 @@
           });
         }
         if (s.isFund) loadFundNav(s);
+        startFgLiveRefresh(s.l18);
       }
 
       function attachDragToDismiss(sheetId, grabId) {
@@ -13952,6 +14434,7 @@
         const subCount = Number(h.subscriberCount || 0);
         const vapidOk = Boolean(h.hasVapidPublic && h.hasVapidPrivate);
         const callsToday = Number(h.brsApiCallsToday || 0);
+        if (isFinite(callsToday) && callsToday >= 0) _serverBrsCallsToday = callsToday;
         const quotaInfo = ` • <span style="white-space:nowrap;">مصرف امروز: <bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${callsToday} / 5000</bdi></span>`;
         const lastInfo = h.lastAlertDate ? ` • <span style="white-space:nowrap;">آخرین هشدار: <bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${h.lastAlertDate.slice(11, 16)} (${h.lastAlertCount || 0})</bdi></span>` : '';
         el.innerHTML = `تعداد دستگاه‌های ثبت‌شده: <strong class="num" style="color:${subCount > 0 ? 'var(--green)' : 'var(--text-muted)'};">${fmtInt(subCount)}</strong> • وضعیت سرور: ${vapidOk ? 'آماده' : 'ناقص'} • فاز بازار: ${phaseFa}${quotaInfo}${lastInfo}`;
@@ -14034,8 +14517,28 @@
             showToast(tg.checked ? 'حالت روز شلوغ فعال شد (فقط دیده‌بان و بریفینگ)' : 'حالت عادی اعلان‌ها فعال شد');
           });
         }
+        const fgTg = $('fgLiveRefreshToggle');
+        if (fgTg) {
+          fgTg.checked = store.get(STORAGE_KEYS.fgLiveRefresh) !== '0';
+          fgTg.addEventListener('change', () => {
+            store.set(STORAGE_KEYS.fgLiveRefresh, fgTg.checked ? '1' : '0');
+            if (fgTg.checked && activeSheetId === 'detailSheet' && state.selectedSymbolId) {
+              startFgLiveRefresh(state.selectedSymbolId, { immediate: true });
+            } else {
+              stopFgLiveRefresh();
+            }
+            showToast(fgTg.checked ? 'رفرش سریع هنگام باز بودن نماد فعال شد (۱۰ ثانیه)' : 'رفرش سریع نماد خاموش شد');
+          });
+        }
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') handleUrlSymbolDeepLink();
+          if (document.visibilityState === 'hidden') {
+            stopFgLiveRefresh();
+          } else if (document.visibilityState === 'visible') {
+            handleUrlSymbolDeepLink();
+            if (activeSheetId === 'detailSheet' && state.selectedSymbolId) {
+              startFgLiveRefresh(state.selectedSymbolId, { immediate: true });
+            }
+          }
         });
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.addEventListener('message', (ev) => {
