@@ -6243,11 +6243,11 @@
         const pc = toNum(raw.pc ?? raw.close_price ?? raw.final_price ?? py);
         const pl = toNum(raw.pl ?? raw.last_price ?? pc);
         const pf = toNum(raw.pf ?? raw.first_price ?? pc);
-        const allowedMin = toNum(raw.tmin ?? raw.low_allowed ?? 0);
-        const allowedMax = toNum(raw.tmax ?? raw.high_allowed ?? 0);
+        const allowedMin = toNum(raw.tmin ?? raw.low_allowed ?? raw.tMin ?? 0);
+        const allowedMax = toNum(raw.tmax ?? raw.high_allowed ?? raw.tMax ?? 0);
         const pminIsAllowed = allowedMin > 0 && allowedMax > allowedMin;
-        const pmin = pminIsAllowed ? allowedMin : toNum(raw.pmin ?? raw.low ?? 0);
-        const pmax = pminIsAllowed ? allowedMax : toNum(raw.pmax ?? raw.high ?? 0);
+        const pmin = allowedMin > 0 ? allowedMin : toNum(raw.pmin ?? raw.low ?? 0);
+        const pmax = allowedMax > 0 ? allowedMax : toNum(raw.pmax ?? raw.high ?? 0);
 
         const tvol = toNum(raw.tvol ?? raw.volume);
         const tval = toNum(raw.tval ?? raw.value);
@@ -11593,22 +11593,61 @@
         });
       }
 
-      async function loadFundNav(s) {
+      function extractNavFromObj(obj) {
+        if (!obj || typeof obj !== 'object') return 0;
+        const keys = [
+          'predtran', 'pRedTran', 'nav', 'cancel_nav', 'ebtal', 'nav_ebtal',
+          'redemption_nav', 'NAV', 'cancelNav', 'navCancel',
+          'pRedTranNav', 'nav_cancel', 'ebtal_nav', 'p_red_tran', 'pRedtran'
+        ];
+        for (const k of keys) {
+          const raw = obj[k];
+          if (raw === null || raw === undefined || raw === '') continue;
+          const n = Number(String(raw).replace(/,/g, '').trim());
+          if (Number.isFinite(n) && n > 0) return n;
+        }
+        return 0;
+      }
+
+      function alignNavToPriceUnit(rawNav, refPrice) {
+        const nav = Number(rawNav) || 0;
+        const ref = Number(refPrice) || 0;
+        if (nav <= 0) return 0;
+        if (ref > 0) {
+          const ratio = nav / ref;
+          if (ratio >= 5 && ratio <= 20) return nav / 10; // NAV in Rials, refPrice in Tomans
+          const invRatio = ref / nav;
+          if (invRatio >= 5 && invRatio <= 20) return nav * 10; // NAV in Tomans, refPrice in Rials
+        }
+        return nav;
+      }
+
+      async function loadFundNav(s, forceRefresh = false) {
         const navEl = $('detailNavVal');
         const bubEl = $('detailBubbleVal');
         if (!navEl || !bubEl) return;
-        const applyNav = (navRial, bubblePct) => {
+        const applyNav = (navAligned, bubblePct) => {
           if (state.selectedSymbolId !== s.l18) return;
-          navEl.textContent = navRial > 0 ? fmtPrice(navRial) : '-';
+          navEl.textContent = navAligned > 0 ? fmtPrice(navAligned) : 'ناموجود';
           if (bubblePct !== null && bubblePct !== undefined && Number.isFinite(bubblePct)) {
-            bubEl.textContent = fmtPct(bubblePct);
+            bubEl.innerHTML = `<bdi dir="ltr" style="unicode-bidi:isolate;">${fmtPct(bubblePct)}</bdi>`;
             bubEl.className = 'nav-metric-val num ' + (bubblePct < 0 ? 'pos' : (bubblePct > 0 ? 'neg' : ''));
           } else {
-            bubEl.textContent = '-';
+            bubEl.textContent = 'ناموجود';
+            bubEl.className = 'nav-metric-val num';
           }
         };
 
-        if (s.fundBubblePct !== null && s.fundBubblePct !== undefined) {
+        const refPrice = Number(s.pl || s.pc || 0);
+        if (Number.isFinite(s.fundNavRaw) && s.fundNavRaw > 0) {
+          const aligned = alignNavToPriceUnit(s.fundNavRaw, refPrice);
+          const bub = (s.fundBubblePct !== null && s.fundBubblePct !== undefined && Number.isFinite(s.fundBubblePct))
+            ? s.fundBubblePct
+            : (refPrice > 0 && aligned > 0 ? ((refPrice - aligned) / aligned) * 100 : null);
+          applyNav(aligned, bub);
+          return;
+        }
+        if (s.fundBubblePct !== null && s.fundBubblePct !== undefined && Number.isFinite(s.fundBubblePct)) {
           const estNav = s.pc > 0 ? s.pc / (1 + s.fundBubblePct / 100) : 0;
           applyNav(estNav, s.fundBubblePct);
           return;
@@ -11617,35 +11656,60 @@
         const today = new Date().toISOString().slice(0, 10);
         const cache = store.getJson(STORAGE_KEYS.navCache, { date: today, items: {} });
         const items = (cache && cache.date === today && cache.items) ? cache.items : {};
-        if (items[s.l18]) {
-          applyNav(items[s.l18].nav, items[s.l18].bubble);
+        const symNorm = normalizeFaKey(s.l18);
+        if (!forceRefresh && items[s.l18]) {
+          const aligned = alignNavToPriceUnit(items[s.l18].nav, refPrice);
+          const bub = refPrice > 0 && aligned > 0 ? ((refPrice - aligned) / aligned) * 100 : items[s.l18].bubble;
+          applyNav(aligned, bub);
           return;
         }
 
         if (state.mode === 'live' && hasLiveAccess()) {
           try {
-            const url = buildBrsProxyUrl('/Tsetmc/Nav.php');
+            const url = buildBrsProxyUrl('/Tsetmc/Nav.php', { l18: s.l18 });
             const res = await techRateLimitedFetch(url, 12000);
-            if (res.ok) {
+            if (!res.ok) {
+              console.warn('Nav.php HTTP error:', res.status);
+            } else {
               const raw = await res.json();
-              const arr = extractApiList(raw);
-              for (const row of arr) {
-                const symName = String(row.l18 ?? row.symbol ?? '').trim();
-                const navVal = toNum(row.nav ?? row.cancel_nav ?? row.ebtal ?? 0);
-                if (symName && navVal > 0) {
-                  const found = state.symbols.find(x => x.l18 === symName);
-                  const refPrice = found ? (found.pl || found.pc) : toNum(row.pl ?? row.pc ?? 0);
-                  const bub = refPrice > 0 ? ((refPrice - navVal) / navVal) * 100 : null;
-                  items[symName] = { nav: navVal, bubble: bub };
+              // BrsApi Nav.php?l18=<sym> returns either a single object { date, time, psubtran, predtran } or an array
+              let singleObj = null;
+              if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+                if (extractNavFromObj(raw) > 0) singleObj = raw;
+                else if (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data) && extractNavFromObj(raw.data) > 0) singleObj = raw.data;
+              }
+              const arr = singleObj ? [] : extractApiList(raw);
+              if (singleObj) {
+                const navVal = extractNavFromObj(singleObj);
+                const alignedRow = alignNavToPriceUnit(navVal, refPrice);
+                const bub = refPrice > 0 && alignedRow > 0 ? ((refPrice - alignedRow) / alignedRow) * 100 : null;
+                items[s.l18] = { nav: alignedRow, bubble: bub };
+              } else if (arr.length) {
+                for (const row of arr) {
+                  const symName = String(row.l18 ?? row.symbol ?? '').trim();
+                  const navVal = extractNavFromObj(row);
+                  if (navVal <= 0) continue;
+                  const targetSym = symName || (arr.length === 1 ? s.l18 : '');
+                  if (!targetSym) continue;
+                  const found = state.symbols.find(x => x.l18 === targetSym || normalizeFaKey(x.l18) === normalizeFaKey(targetSym));
+                  const rowRef = found ? Number(found.pl || found.pc || 0) : toNum(row.pl ?? row.pc ?? refPrice);
+                  const alignedRow = alignNavToPriceUnit(navVal, rowRef);
+                  const bub = rowRef > 0 && alignedRow > 0 ? ((rowRef - alignedRow) / alignedRow) * 100 : null;
+                  items[found ? found.l18 : targetSym] = { nav: alignedRow, bubble: bub };
                 }
               }
               store.setJson(STORAGE_KEYS.navCache, { date: today, items });
-              if (items[s.l18]) {
-                applyNav(items[s.l18].nav, items[s.l18].bubble);
+              const hit = items[s.l18] || Object.entries(items).find(([k]) => normalizeFaKey(k) === symNorm)?.[1];
+              if (hit) {
+                const alignedHit = alignNavToPriceUnit(hit.nav, refPrice);
+                const bubHit = refPrice > 0 && alignedHit > 0 ? ((refPrice - alignedHit) / alignedHit) * 100 : hit.bubble;
+                applyNav(alignedHit, bubHit);
                 return;
               }
             }
-          } catch (_) {}
+          } catch (err) {
+            console.warn('Nav.php fetch/parse failed:', err?.message || err);
+          }
         }
         if (state.mode !== 'live') {
           const fakeBubble = s.l18 === 'اهرم' ? 1.85 : (s.l18 === 'عیار' ? -0.92 : -0.45);
@@ -11653,7 +11717,16 @@
           applyNav(fakeNav, fakeBubble);
           return;
         }
-        applyNav(0, null);
+        if (state.selectedSymbolId === s.l18) {
+          navEl.innerHTML = `<button type="button" id="retryNavBtn" style="border:none; background:none; color:var(--text-muted); font-size:11px; font-family:inherit; font-weight:700; cursor:pointer; padding:0;">ناموجود • تلاش مجدد ↻</button>`;
+          bubEl.textContent = 'ناموجود';
+          bubEl.className = 'nav-metric-val num';
+          navEl.querySelector('#retryNavBtn')?.addEventListener('click', () => {
+            navEl.textContent = 'در حال دریافت...';
+            bubEl.textContent = '--';
+            loadFundNav(s, true);
+          });
+        }
       }
 
       // === On-Demand BrsApi.ir Parsers & Loaders: Symbol.php, Transaction.php, Shareholder.php ===
@@ -11704,10 +11777,14 @@
         if (pe !== null && pe !== 0) patch.pe = pe;
         const peGroup = pickNum(obj.pe_group, obj.peGroup, obj.sector_pe);
         if (peGroup !== null && peGroup > 0) patch.peGroup = peGroup;
-        const pmin = pickPos(obj.pmin, obj.tmin, obj.low_allowed);
+        const pmin = pickPos(obj.tmin, obj.low_allowed, obj.tMin, obj.pmin);
         if (pmin !== null) patch.pmin = pmin;
-        const pmax = pickPos(obj.pmax, obj.tmax, obj.high_allowed);
+        const pmax = pickPos(obj.tmax, obj.high_allowed, obj.tMax, obj.pmax);
         if (pmax !== null) patch.pmax = pmax;
+        const rawNav = extractNavFromObj(obj);
+        if (rawNav > 0) patch.fundNavRaw = rawNav;
+        const directBub = pickNum(obj.bubble, obj.bubble_pct, obj.bubblePct, obj.nav_diff);
+        if (directBub !== null && Math.abs(directBub) <= 60) patch.fundBubblePct = directBub;
         const bvol = pickPos(obj.bvol, obj.base_volume);
         if (bvol !== null) patch.bvol = bvol;
         const totalShares = pickPos(obj.z, obj.total_shares, obj.share_count, obj.num_shares);
