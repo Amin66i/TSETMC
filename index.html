@@ -5819,18 +5819,16 @@
         <style>
           .ios-toggle-row { margin-top:10px; padding:9px 12px; border-radius:14px; background:var(--glass-chip); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
           .ios-toggle-state { font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:999px; background:rgba(120,120,128,0.16); color:var(--text-muted); flex-shrink:0; transition:all 0.2s ease; }
-          .ios-toggle-state.on { background:rgba(52,199,89,0.18); color:#15803D; }
-          [data-theme="dark"] .ios-toggle-state.on { background:rgba(48,209,88,0.22); color:#4ADE80; }
+          .ios-toggle-state.on { background:rgba(10,132,255,0.15); color:#0A84FF; }
+          [data-theme="dark"] .ios-toggle-state.on { background:rgba(10,132,255,0.24); color:#5EB0FF; }
           .ios-switch { position:relative; display:inline-block; width:46px; height:27px; flex-shrink:0; direction:ltr; }
           .ios-switch-input { opacity:0; width:0; height:0; position:absolute; margin:0; }
-          .ios-switch-track { position:absolute; inset:0; border-radius:999px; background:rgba(120,120,128,0.32); border:1px solid rgba(120,120,128,0.22); transition:background-color 0.22s ease, border-color 0.22s ease; }
+          .ios-switch-track { position:absolute; inset:0; border-radius:999px; background:rgba(120,120,128,0.32); border:1px solid rgba(120,120,128,0.22); transition:background-color 0.22s cubic-bezier(.34,1.25,.64,1), border-color 0.22s cubic-bezier(.34,1.25,.64,1); }
           [data-theme="dark"] .ios-switch-track { background:rgba(120,120,128,0.42); border-color:rgba(255,255,255,0.14); }
           .ios-switch-thumb { position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.24); transition:transform 0.22s cubic-bezier(.34,1.25,.64,1); }
-          .ios-switch-input:checked + .ios-switch-track { background:#34C759; border-color:#24A446; }
-          [data-theme="dark"] .ios-switch-input:checked + .ios-switch-track { background:#30D158; border-color:#24A446; }
+          .ios-switch-input:checked + .ios-switch-track { background:#0A84FF; border-color:#0066CC; }
+          [data-theme="dark"] .ios-switch-input:checked + .ios-switch-track { background:#0A84FF; border-color:#3B9EFF; }
           .ios-switch-input:checked + .ios-switch-track + .ios-switch-thumb { transform:translateX(19px); }
-          #fgLiveRefreshToggle:checked + .ios-switch-track { background:#0A84FF; border-color:#0066CC; }
-          [data-theme="dark"] #fgLiveRefreshToggle:checked + .ios-switch-track { background:#0A84FF; border-color:#3B9EFF; }
         </style>
         <div id="pushServerDiag" class="field-hint" style="margin-top:8px; margin-bottom:0; font-size:10.5px; color:var(--text-muted);">وضعیت سرور: در حال بررسی...</div>
         <div class="test-result" id="pushTestResult"></div>
@@ -7412,7 +7410,7 @@
 
       function formatApiUsageText() {
         const c = getApiUsageToday().count;
-        return `مصرف امروز: ${fmtInt(c)} / ${fmtInt(API_DAILY_LIMIT)}`;
+        return `مصرف امروز: \u2066${c} / ${API_DAILY_LIMIT}\u2069`;
       }
 
       function getApiUsageClass() {
@@ -14394,6 +14392,21 @@
         return await Promise.race([readyPromise, timeoutPromise]);
       }
 
+      function getOrCreateDeviceId() {
+        const key = 'myTSE_device_id';
+        try {
+          let id = localStorage.getItem(key);
+          if (id && id.length >= 8) return id;
+          id = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+            ? crypto.randomUUID()
+            : ('mytse_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12));
+          localStorage.setItem(key, id);
+          return id;
+        } catch (_) {
+          return '';
+        }
+      }
+
       async function toggleWebPushSubscription() {
         const box = $('pushTestResult');
         const btn = $('pushToggleBtn');
@@ -14446,7 +14459,7 @@
             await fetchWithTimeout(`${base}/api/push/unsubscribe`, {
               method: 'POST',
               headers,
-              body: JSON.stringify({ endpoint: ep }),
+              body: JSON.stringify({ endpoint: ep, deviceId: getOrCreateDeviceId() }),
             }, 10000).catch(() => {});
             renderTestDiagnostic(box, true, 'اعلان صفحه قفل غیرفعال شد.', '', '');
             await refreshPushUI();
@@ -14475,7 +14488,7 @@
           const saveRes = await fetchWithTimeout(`${base}/api/push/subscribe`, {
             method: 'POST',
             headers,
-            body: JSON.stringify({ subscription: sub.toJSON(), watchlist: Array.from(state.watchlist || []), busyMode: store.get(STORAGE_KEYS.pushBusyMode) === '1' }),
+            body: JSON.stringify({ deviceId: getOrCreateDeviceId(), subscription: sub.toJSON(), watchlist: Array.from(state.watchlist || []), busyMode: store.get(STORAGE_KEYS.pushBusyMode) === '1' }),
           }, 10000);
           const saveJson = await saveRes.json().catch(() => ({}));
           if (!saveRes.ok || saveJson.ok === false) {
@@ -14570,6 +14583,7 @@
               method: 'POST',
               headers: { 'Content-Type': 'application/json', ...buildWorkerHeaders(`${base}/api/push/subscribe`) },
               body: JSON.stringify({
+                deviceId: getOrCreateDeviceId(),
                 subscription: sub.toJSON(),
                 watchlist: Array.from(state.watchlist || []),
                 busyMode: store.get(STORAGE_KEYS.pushBusyMode) === '1',
@@ -14611,13 +14625,8 @@
           if (!st || !chk) return;
           st.textContent = chk.checked ? 'روشن' : 'خاموش';
           st.classList.toggle('on', chk.checked);
-          if (onCls && chk.checked && stateId === 'fgLiveRefreshState') {
-            st.style.background = 'rgba(10,132,255,0.16)';
-            st.style.color = '#0A84FF';
-          } else {
-            st.style.background = '';
-            st.style.color = '';
-          }
+          st.style.background = '';
+          st.style.color = '';
         };
         const tg = $('pushBusyModeToggle');
         if (tg) {
