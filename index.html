@@ -5861,7 +5861,7 @@
           <span style="font-size:11px; font-weight:700;">مصرف روزانه API (سقف ۵,۰۰۰)</span>
         </div>
         <div class="status-actions">
-          <span class="api-usage-pill" id="settingsApiUsageLabel">مصرف امروز: <span dir="ltr" class="num" style="display:inline-block; direction:ltr; unicode-bidi:isolate;">0&nbsp;/&nbsp;5000</span></span>
+          <span class="api-usage-pill" id="settingsApiUsageLabel">مصرف امروز: <bdi dir="ltr" class="num" style="unicode-bidi:isolate; direction:ltr; display:inline-block;">⁦0 / 5000⁩</bdi></span>
         </div>
       </div>
 
@@ -5953,7 +5953,7 @@
           </span>
         </label>
         <style>
-          .ios-toggle-row { margin-top:10px; padding:9px 12px; border-radius:14px; background:var(--glass-chip); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
+          .ios-toggle-row { margin-top:12px; padding:10px 12px; border-radius:14px; background:var(--glass-chip); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
           .ios-toggle-state { font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:999px; background:rgba(120,120,128,0.16); color:var(--text-muted); flex-shrink:0; transition:all 0.2s ease; }
           .ios-toggle-state.on { background:rgba(10,132,255,0.15); color:#0A84FF; }
           [data-theme="dark"] .ios-toggle-state.on { background:rgba(10,132,255,0.24); color:#5EB0FF; }
@@ -5980,7 +5980,7 @@
 
       <div class="field-group">
         <div class="field-label"><span>بروزرسانی خودکار در ساعات بازار</span></div>
-        <div class="field-hint">شنبه تا چهارشنبه، ساعت ۰۹:۰۰ تا ۱۲:۳۰ به وقت تهران (پیش‌فرض ۱ دقیقه در حالت اشتراکی Worker).</div>
+        <div class="field-hint">شنبه تا چهارشنبه ۰۹:۰۰ تا ۱۲:۳۰ تهران</div>
         <div class="seg-control">
           <button class="seg-btn" data-autorefresh="0" type="button">خاموش</button>
           <button class="seg-btn" data-autorefresh="60" type="button">هر ۱ دقیقه</button>
@@ -5992,7 +5992,7 @@
               <span>رفرش سریع هنگام باز بودن نماد</span>
               <span id="fgLiveRefreshState" class="ios-toggle-state on">روشن</span>
             </span>
-            <span style="font-size:10px; color:var(--text-muted);">هر ۱۰ ثانیه در ساعات ۰۸:۴۵–۱۲:۳۵ تهران فقط وقتی صفحه باز است (با محافظ سهمیه)</span>
+            <span style="font-size:10px; color:var(--text-muted);">هر ۱۰ ثانیه (۰۸:۴۵ تا ۱۲:۳۵) وقتی صفحه باز است</span>
           </span>
           <span class="ios-switch" dir="ltr">
             <input id="fgLiveRefreshToggle" type="checkbox" checked class="ios-switch-input" />
@@ -6004,6 +6004,7 @@
 
       <div class="field-group">
         <div class="field-label"><span>کش سبک محلی</span></div>
+        <div class="field-hint">نگهداری موقت آخرین دیتا روی گوشی برای جابه‌جایی سریع بین تب‌ها</div>
         <div class="seg-control">
           <button class="seg-btn" data-cache="30" type="button">۳۰ ثانیه</button>
           <button class="seg-btn" data-cache="60" type="button">۶۰ ثانیه</button>
@@ -6305,13 +6306,9 @@
           return v === null ? (isW ? 60 : 180) : (parseInt(v, 10) || 0);
         })(),
         cacheTtlSec: (() => {
-          const isW = store.get(STORAGE_KEYS.apiSource, 'worker') !== 'direct';
-          if (isW && !store.get('mytse_cache_v2_60s', '')) {
-            store.set('mytse_cache_v2_60s', '1');
-            store.set(STORAGE_KEYS.cacheTtl, '60');
-            return 60;
-          }
-          return parseInt(store.get(STORAGE_KEYS.cacheTtl, isW ? '60' : '180'), 10) || (isW ? 60 : 180);
+          const saved = store.get(STORAGE_KEYS.cacheTtl, null);
+          if (saved === null || saved === '') return 30;
+          return parseInt(saved, 10) || 30;
         })(),
         mode: store.get(STORAGE_KEYS.mode, 'live'),
         workerMarketOpen: null,
@@ -14696,7 +14693,7 @@
         const vapidOk = Boolean(h.hasVapidPublic && h.hasVapidPrivate);
         const callsToday = Number(h.brsApiCallsToday || 0);
         if (isFinite(callsToday) && callsToday >= 0) _serverBrsCallsToday = callsToday;
-        const quotaInfo = ` • <span style="white-space:nowrap;">مصرف امروز: <span dir="ltr" class="num" style="display:inline-block; direction:ltr; unicode-bidi:isolate;">${callsToday}&nbsp;/&nbsp;5000</span></span>`;
+        const quotaInfo = ` • <span style="white-space:nowrap;">مصرف امروز: <bdi dir="ltr" class="num" style="unicode-bidi:isolate; direction:ltr; display:inline-block;">⁦${callsToday} / 5000⁩</bdi></span>`;
         const lastInfo = h.lastAlertDate ? ` • <span style="white-space:nowrap;">آخرین هشدار: <bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${h.lastAlertDate.slice(11, 16)} (${h.lastAlertCount || 0})</bdi></span>` : '';
         el.innerHTML = `تعداد دستگاه‌های ثبت‌شده: <strong class="num" style="color:${subCount > 0 ? 'var(--green)' : 'var(--text-muted)'};">${fmtInt(subCount)}</strong> • وضعیت سرور: ${vapidOk ? 'آماده' : 'ناقص'} • فاز بازار: ${phaseFa}${quotaInfo}${lastInfo}`;
       }
