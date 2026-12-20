@@ -5237,11 +5237,57 @@
     .ptr-container.done .ptr-check { display: inline-block; }
     @keyframes mytsePtrSpin { to { transform: rotate(360deg); } }
     #countEnrichNote {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       margin-inline-start: 6px;
       font-size: 10.5px;
+      line-height: 1.2;
       white-space: nowrap;
-      opacity: 0.85;
+      opacity: 0.92;
+      vertical-align: middle;
+    }
+    #countEnrichNote:empty { display: none; }
+    .enrich-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+      background-color: #0A84FF;
+      box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.35);
+      animation: enrichDotPulse 1.8s ease-in-out infinite;
+    }
+    .enrich-pulse-dot.stopped {
+      background-color: #FF9F0A;
+      box-shadow: none;
+      animation: none;
+      opacity: 0.9;
+    }
+    .enrich-count-num {
+      font-variant-numeric: tabular-nums;
+      unicode-bidi: isolate;
+    }
+    @keyframes enrichDotPulse {
+      0%, 100% {
+        background-color: #0A84FF;
+        box-shadow: 0 0 6px rgba(10, 132, 255, 0.5);
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        background-color: #34C759;
+        box-shadow: 0 0 5px rgba(52, 199, 89, 0.42);
+        opacity: 0.55;
+        transform: scale(0.88);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .enrich-pulse-dot {
+        animation: none;
+        opacity: 0.9;
+        box-shadow: none;
+      }
     }
   </style>
   <link rel="manifest" href="./manifest.json" />
@@ -6985,7 +7031,7 @@
         }
         if (state.autoRefreshSec > 0) {
           state.autoTimer = setInterval(() => {
-            if (state.mode === 'live' && state.apiKey && isIranMarketHours() && !state.loading) {
+            if (state.mode === 'live' && hasLiveAccess() && isIranMarketHours() && !state.loading) {
               fetchLiveData(true);
             }
           }, state.autoRefreshSec * 1000);
@@ -7353,11 +7399,24 @@
         const fe = state.filterEnrich || { status: 'idle', done: 0, total: 0, isDemo: false };
         if (noteEl) {
           if (fe.status === 'running' && fe.total > 0) {
-            noteEl.textContent = `• در حال تحلیل ${fmtInt(fe.done)}/${fmtInt(fe.total)}`;
+            const countText = `${fmtInt(fe.done)}/${fmtInt(fe.total)}`;
+            const existingNum = noteEl.dataset.state === 'running' ? noteEl.querySelector('.enrich-count-num') : null;
+            if (existingNum) {
+              if (existingNum.textContent !== countText) existingNum.textContent = countText;
+            } else {
+              noteEl.dataset.state = 'running';
+              noteEl.innerHTML = `<span class="enrich-pulse-dot" aria-hidden="true"></span><span>در حال تحلیل <span class="enrich-count-num" dir="ltr">${countText}</span></span>`;
+            }
           } else if (fe.status === 'stopped') {
-            noteEl.textContent = '• توقف ایمن سهمیه (4500)';
+            if (noteEl.dataset.state !== 'stopped') {
+              noteEl.dataset.state = 'stopped';
+              noteEl.innerHTML = '<span class="enrich-pulse-dot stopped" aria-hidden="true"></span><span>توقف ایمن سهمیه (4500)</span>';
+            }
           } else {
-            noteEl.textContent = '';
+            if (noteEl.dataset.state !== '' || noteEl.innerHTML !== '') {
+              noteEl.dataset.state = '';
+              noteEl.innerHTML = '';
+            }
           }
         }
         const refBtn = $('refreshBtn');
@@ -7734,7 +7793,7 @@
           return;
         }
 
-        const isLive = state.mode === 'live' && Boolean(state.apiKey && state.apiKey.trim());
+        const isLive = state.mode === 'live' && hasLiveAccess();
         if (!isLive) {
           for (const s of candidates) {
             state.suspEnrichMap[s.l18] = {
@@ -7924,7 +7983,7 @@
           return;
         }
 
-        const isLive = state.mode === 'live' && Boolean(state.apiKey && state.apiKey.trim());
+        const isLive = state.mode === 'live' && hasLiveAccess();
         if (!isLive) {
           for (const s of candidates) {
             state.suspEnrichMap[s.l18] = simulateDemoEnrichment(s);
@@ -9814,7 +9873,7 @@
       }
 
       function renderPulseTableHtml(rows) {
-        if (typeof ensureAllFundNavLoaded === 'function' && state.mode === 'live' && state.apiKey) {
+        if (typeof ensureAllFundNavLoaded === 'function' && state.mode === 'live' && hasLiveAccess()) {
           ensureAllFundNavLoaded().catch(() => {});
         }
         const sortKey = state.pulseTableSortKey || 'tval';
@@ -10252,6 +10311,7 @@
               }
             }
             store.setJson(STORAGE_KEYS.navCache, { date: today, items });
+            if (typeof renderScreener === 'function') renderScreener();
             if (activeSheetId === 'heatmapSheet') renderHeatmapSheet();
             if (activeSheetId === 'pulseSheet' && typeof renderPulseSheet === 'function') renderPulseSheet();
           }
@@ -14960,7 +15020,12 @@
         const bootPromise = (state.mode === 'live' && hasLiveAccess())
           ? fetchLiveData(false)
           : Promise.resolve(loadDemoData(true));
-        Promise.resolve(bootPromise).finally(() => handleUrlSymbolDeepLink());
+        Promise.resolve(bootPromise).finally(() => {
+          handleUrlSymbolDeepLink();
+          if (typeof enrichActiveFilterSymbols === 'function') {
+            enrichActiveFilterSymbols(false);
+          }
+        });
       }
 
 
@@ -15051,6 +15116,9 @@
             ? Promise.resolve(fetchLiveData(true))
             : Promise.resolve(loadDemoData(false));
           refPromise.catch(() => {}).finally(() => {
+            if (typeof enrichActiveFilterSymbols === 'function') {
+              enrichActiveFilterSymbols(true);
+            }
             box.classList.remove('refreshing');
             box.classList.add('done');
             txt.textContent = 'بروزرسانی شد';
