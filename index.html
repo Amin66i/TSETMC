@@ -4805,11 +4805,14 @@
     .susp-detail-pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
+      gap: 3px;
+      padding: 3px 8px;
       border-radius: 999px;
       font-size: 9.8px;
+      line-height: 1.35;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      unicode-bidi: isolate;
       background: rgba(37, 99, 235, 0.10);
       color: #1D4ED8;
       white-space: nowrap;
@@ -5759,6 +5762,7 @@
           <button class="action-btn primary" id="pushToggleBtn" type="button">فعال‌سازی اعلان</button>
           <button class="action-btn" id="pushTestBtn" type="button">ارسال اعلان تست</button>
         </div>
+        <div id="pushServerDiag" class="field-hint" style="margin-top:8px; margin-bottom:0; font-size:10.5px; color:var(--text-muted);">وضعیت سرور: در حال بررسی...</div>
         <div class="test-result" id="pushTestResult"></div>
       </div>
 
@@ -6385,20 +6389,20 @@
         const abs = Math.abs(val);
         const sign = val > 0 ? '+' : (val < 0 ? '-' : '');
         const u = unitSuffixShort();
-        if (abs >= 1e12) return `<span class="num">${sign}${(abs / 1e12).toFixed(2)}</span> <span>${state.unit === 'toman' ? 'همت' : 'همر'}</span>`;
-        if (abs >= 1e9) return `<span class="num">${sign}${(abs / 1e9).toFixed(1)}</span> <span>میلیارد ${u}</span>`;
-        if (abs >= 1e6) return `<span class="num">${sign}${(abs / 1e6).toFixed(1)}</span> <span>م.${u}</span>`;
-        return `<span class="num">${sign}${fmtInt(abs)}</span> <span>${u}</span>`;
+        if (abs >= 1e12) return `<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${sign}${(abs / 1e12).toFixed(2)}</bdi> <span>${state.unit === 'toman' ? 'همت' : 'همر'}</span>`;
+        if (abs >= 1e9) return `<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${sign}${(abs / 1e9).toFixed(1)}</bdi> <span>میلیارد ${u}</span>`;
+        if (abs >= 1e6) return `<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${sign}${(abs / 1e6).toFixed(1)}</bdi> <span>م.${u}</span>`;
+        return `<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${sign}${fmtInt(abs)}</bdi> <span>${u}</span>`;
       }
       function fmtCompactMoney(rialVal) {
         const val = rialVal / moneyDivisor();
         const abs = Math.abs(val);
         const sign = val < 0 ? '-' : '';
         const u = unitSuffixShort();
-        if (abs >= 1e12) return `<span class="num">${sign}${(abs / 1e12).toFixed(2)}</span> <span>${state.unit === 'toman' ? 'همت' : 'همر'}</span>`;
-        if (abs >= 1e9) return `<span class="num">${sign}${(abs / 1e9).toFixed(1)}</span> <span>میلیارد ${u}</span>`;
-        if (abs >= 1e6) return `<span class="num">${sign}${(abs / 1e6).toFixed(1)}</span> <span>میلیون ${u}</span>`;
-        return `<span class="num">${sign}${fmtInt(abs)}</span> <span>${u}</span>`;
+        if (abs >= 1e12) return `<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${sign}${(abs / 1e12).toFixed(2)}</bdi> <span>${state.unit === 'toman' ? 'همت' : 'همر'}</span>`;
+        if (abs >= 1e9) return `<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${sign}${(abs / 1e9).toFixed(1)}</bdi> <span>میلیارد ${u}</span>`;
+        if (abs >= 1e6) return `<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${sign}${(abs / 1e6).toFixed(1)}</bdi> <span>میلیون ${u}</span>`;
+        return `<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${sign}${fmtInt(abs)}</bdi> <span>${u}</span>`;
       }
       function fmtPerCapita(rialVal) {
         const val = rialVal / moneyDivisor();
@@ -7109,7 +7113,7 @@
           if (Math.abs(bigB) >= 0.8) {
             const sign = bigB > 0 ? '+' : '';
             const lbl = en.isDemo ? 'پول درشت (نمونه)' : 'پول درشت';
-            badges.push({ text: `${lbl}: ${formatMoneyBidiPlain(bigB, true)}`, cls: bigB > 0 ? 'pos' : 'neg' });
+            badges.push({ html: `${lbl}:&nbsp;${formatMoneyBidi(bigB, true)}`, text: `${lbl}: ${formatMoneyBidiPlain(bigB, true)}`, cls: bigB > 0 ? 'pos' : 'neg' });
           }
         }
         if (en && Number.isFinite(en.distFromYearLow) && en.distFromYearLow >= 0 && en.distFromYearLow <= 12) {
@@ -7171,35 +7175,40 @@
         if (!Number.isFinite(v)) return '<bdi dir="ltr" style="unicode-bidi:isolate;">—</bdi>';
         const abs = Math.abs(v);
         const sign = v < 0 ? '-' : (showSign && v > 0 ? '+' : '');
-        let txt;
+        let numStr = '0';
+        let unitStr = '';
         if (abs >= 1000) {
           const hemat = abs / 1000;
-          const dec = hemat >= 10 ? 1 : 2;
-          txt = `${sign}${hemat.toFixed(dec)} همت`;
+          numStr = `${sign}${hemat.toFixed(hemat >= 10 ? 1 : 2)}`;
+          unitStr = 'همت';
         } else if (abs >= 1) {
-          txt = `${sign}${abs.toFixed(1)} م.ت`;
+          numStr = `${sign}${abs.toFixed(1)}`;
+          unitStr = 'م.ت';
         } else if (abs > 0) {
-          txt = `${sign}${Math.round(abs * 1000)} میلیون ت`;
-        } else {
-          txt = '0';
+          numStr = `${sign}${Math.round(abs * 1000)}`;
+          unitStr = 'میلیون ت';
         }
-        return `<bdi dir="ltr" style="unicode-bidi:isolate;">${txt}</bdi>`;
+        if (!unitStr) return '<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">0</bdi>';
+        return `<bdi dir="rtl" style="unicode-bidi:isolate;"><bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${numStr}</bdi>&nbsp;${unitStr}</bdi>`;
       }
 
       function formatCardPressureBidi(absBillion) {
         const abs = Math.abs(Number(absBillion) || 0);
-        let txt;
+        let numStr = '0';
+        let unitStr = '';
         if (abs >= 1000) {
           const hemat = abs / 1000;
-          txt = `${hemat.toFixed(hemat >= 10 ? 1 : 2)} همت`;
+          numStr = hemat.toFixed(hemat >= 10 ? 1 : 2);
+          unitStr = 'همت';
         } else if (abs >= 1) {
-          txt = `${abs.toFixed(1)} م.ت`;
+          numStr = abs.toFixed(1);
+          unitStr = 'م.ت';
         } else if (abs > 0) {
-          txt = `${Math.round(abs * 1000)} میلیون ت`;
-        } else {
-          txt = '0';
+          numStr = String(Math.round(abs * 1000));
+          unitStr = 'میلیون ت';
         }
-        return `<bdi dir="ltr" style="unicode-bidi:isolate;">${txt}</bdi>`;
+        if (!unitStr) return '<bdi dir="ltr" class="num" style="unicode-bidi:isolate;">0</bdi>';
+        return `<bdi dir="rtl" style="unicode-bidi:isolate;"><bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${numStr}</bdi>&nbsp;${unitStr}</bdi>`;
       }
 
       function formatMoneyBidiPlain(billionVal, showSign = true) {
@@ -8087,6 +8096,7 @@
         }
         state.watchlist.add(symbolId);
         store.setJson(STORAGE_KEYS.watchlist, Array.from(state.watchlist));
+        if (typeof scheduleWatchlistPushSync === 'function') scheduleWatchlistPushSync();
         renderScreener();
         renderWatchlist();
         showToast(`${symbolId} به دیده‌بان اضافه شد`);
@@ -10683,6 +10693,7 @@
           showToast(`${symbolId} به دیده‌بان اضافه شد`);
         }
         store.setJson(STORAGE_KEYS.watchlist, Array.from(state.watchlist));
+        if (typeof scheduleWatchlistPushSync === 'function') scheduleWatchlistPushSync();
         renderScreener();
         renderWatchlist();
         if (state.selectedSymbolId === symbolId) {
@@ -12783,6 +12794,7 @@
         $('openSettingsBtn').addEventListener('click', () => {
           syncSettingsButtons();
           openSheet('settingsSheet');
+          if (typeof refreshPushServerDiag === 'function') refreshPushServerDiag();
         });
         $('settingsCloseBtn').addEventListener('click', closeAllSheets);
         if ($('detailCloseBtn')) $('detailCloseBtn').addEventListener('click', closeAllSheets);
@@ -13367,6 +13379,7 @@
           if (!state.watchlist.size) return;
           state.watchlist.clear();
           store.setJson(STORAGE_KEYS.watchlist, []);
+          if (typeof scheduleWatchlistPushSync === 'function') scheduleWatchlistPushSync();
           renderScreener();
           renderWatchlist();
           showToast('دیده‌بان پاک‌سازی شد');
@@ -13483,8 +13496,10 @@
                 const snapInfo = h.snapshot
                   ? `آپدیت: ${h.snapshot.tehranTime} • سن: ${h.snapshot.ageSec}ثانیه`
                   : 'هنوز اسنپ‌شاتی ذخیره نشده (با اولین فراخوانی ساخته می‌شود)';
-                const detail = `بازار: ${h.marketOpen ? 'باز' : 'بسته'} | KV: ${h.hasKv ? '✓' : '✗'} | کلید: ${h.hasKey ? '✓' : '✗'} | رمز دعوت: ${h.authEnabled ? 'فعال' : 'غیرفعال'} | ${snapInfo}`;
+                const phaseFa = h.phase === 'preopen' ? 'پیش‌گشایش' : (h.phase === 'open' || h.marketOpen ? 'باز' : 'بسته');
+                const detail = `بازار: ${phaseFa} | دستگاه‌ها: ${h.subscriberCount ?? 0} | KV: ${h.hasKv ? '✓' : '✗'} | کلید: ${h.hasKey ? '✓' : '✗'} | رمز دعوت: ${h.authEnabled ? 'فعال' : 'غیرفعال'} | ${snapInfo}`;
                 renderTestDiagnostic(box, true, 'اتصال به Worker اشتراکی برقرار است', detail, healthUrl);
+                if (typeof applyPushServerDiagData === 'function') applyPushServerDiagData(h);
               } else {
                 if (chip) { chip.textContent = 'خطا'; chip.style.color = 'var(--red)'; }
                 renderTestDiagnostic(box, false, 'پاسخ سلامت نامعتبر است', '', healthUrl);
@@ -13711,7 +13726,7 @@
           const saveRes = await fetchWithTimeout(`${base}/api/push/subscribe`, {
             method: 'POST',
             headers,
-            body: JSON.stringify({ subscription: sub.toJSON() }),
+            body: JSON.stringify({ subscription: sub.toJSON(), watchlist: Array.from(state.watchlist || []) }),
           }, 10000);
           const saveJson = await saveRes.json().catch(() => ({}));
           if (!saveRes.ok || saveJson.ok === false) {
@@ -13759,6 +13774,56 @@
         } catch (err) {
           renderTestDiagnostic(box, false, 'خطا در ارسال اعلان تست', err?.message || String(err), '');
         }
+      }
+
+      function applyPushServerDiagData(h) {
+        const el = $('pushServerDiag');
+        if (!el || !h) return;
+        const phaseFa = h.phase === 'preopen' ? 'پیش‌گشایش' : (h.phase === 'open' || h.marketOpen ? 'باز' : 'بسته');
+        const subCount = Number(h.subscriberCount || 0);
+        const vapidOk = Boolean(h.hasVapidPublic && h.hasVapidPrivate);
+        const lastInfo = h.lastAlertDate ? ` • آخرین هشدار: ${h.lastAlertDate.slice(11, 16)} (${h.lastAlertCount || 0})` : '';
+        el.innerHTML = `تعداد دستگاه‌های ثبت‌شده: <strong class="num" style="color:${subCount > 0 ? 'var(--green)' : 'var(--text-muted)'};">${fmtInt(subCount)}</strong> • وضعیت سرور: ${vapidOk ? 'آماده' : 'ناقص'} • فاز بازار: ${phaseFa}${lastInfo}`;
+      }
+
+      async function refreshPushServerDiag() {
+        const el = $('pushServerDiag');
+        if (!el) return;
+        try {
+          const base = getWorkerBaseUrl();
+          const res = await fetchWithTimeout(`${base}/api/health`, {}, 6000);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const h = await res.json();
+          if (h && h.ok) applyPushServerDiagData(h);
+        } catch {
+          el.textContent = 'وضعیت سرور: خطا در دریافت اطلاعات سلامت';
+        }
+      }
+
+      let _wlPushSyncTimer = null;
+      function scheduleWatchlistPushSync() {
+        clearTimeout(_wlPushSyncTimer);
+        _wlPushSyncTimer = setTimeout(async () => {
+          try {
+            if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+            const reg = await Promise.race([
+              navigator.serviceWorker.getRegistration('./'),
+              new Promise(resolve => setTimeout(() => resolve(null), 1500)),
+            ]);
+            if (!reg || !reg.pushManager) return;
+            const sub = await reg.pushManager.getSubscription();
+            if (!sub) return;
+            const base = getWorkerBaseUrl();
+            await fetchWithTimeout(`${base}/api/push/subscribe`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', ...buildWorkerHeaders(`${base}/api/push/subscribe`) },
+              body: JSON.stringify({
+                subscription: sub.toJSON(),
+                watchlist: Array.from(state.watchlist || []),
+              }),
+            }, 8000).catch(() => {});
+          } catch {}
+        }, 700);
       }
 
       function handleUrlSymbolDeepLink() {
