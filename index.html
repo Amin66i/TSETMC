@@ -6362,8 +6362,14 @@
         const qo1 = asks[0].qo;
         const po1 = asks[0].po;
 
-        const isBuyQueue = qd1 > 0 && qo1 === 0 && (pmax > 0 ? pd1 >= pmax * 0.996 : true);
-        const isSellQueue = qo1 > 0 && qd1 === 0 && (pmin > 0 ? po1 <= pmin * 1.004 : true);
+        const isBuyQueue = qd1 > 0 && (
+          (qo1 === 0 && (pmax > 0 ? pd1 >= pmax * 0.996 : true)) ||
+          (pmax > 0 && pd1 >= pmax * 0.996 && (po1 === 0 || po1 > pd1 || (qo1 < qd1 * 0.02)))
+        );
+        const isSellQueue = qo1 > 0 && (
+          (qd1 === 0 && (pmin > 0 ? po1 <= pmin * 1.004 : true)) ||
+          (pmin > 0 && po1 <= pmin * 1.004 && (pd1 === 0 || pd1 < po1 || (qd1 < qo1 * 0.02)))
+        );
 
         const totalBuyVol = buyIVol + buyNVol;
         const totalSellVol = sellIVol + sellNVol;
@@ -7195,7 +7201,7 @@
           const bub = getFundBubbleFromCacheOrSym(s);
           if (bub !== null && Number.isFinite(bub)) {
             const bubStr = `${bub >= 0 ? '+' : ''}${bub.toFixed(1)}%`;
-            badges.push({ html: `حباب: <bdi dir="ltr" style="unicode-bidi:isolate;">${bubStr}</bdi>`, text: `حباب: ${bubStr}`, cls: bub <= 0 ? 'pos' : 'neg' });
+            badges.push({ html: `<span dir="rtl" style="display:inline-flex;align-items:center;gap:3px;unicode-bidi:isolate;"><span>حباب:</span><bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${bubStr}</bdi></span>`, text: `حباب: ${bubStr}`, cls: bub <= 0 ? 'pos' : 'neg' });
           }
         }
         if (s.isBuyQueue) {
@@ -7220,8 +7226,22 @@
         }
         if (Number.isFinite(s.plp) && Number.isFinite(s.pcp)) {
           const cg = s.plp - s.pcp;
-          if (cg >= 2.0) badges.push({ text: 'رنج مثبت آخر وقت', cls: 'pos' });
-          else if (cg <= -2.0) badges.push({ text: 'فشار افت از پایانی', cls: 'neg' });
+          if (Math.abs(cg) >= 2.0) {
+            let inClosingWindow = false;
+            try {
+              const now = new Date();
+              const day = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tehran', weekday: 'short' }).format(now);
+              const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+              const [hr, mi] = hm.split(':').map(Number);
+              const mins = hr * 60 + mi;
+              inClosingWindow = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed'].includes(day) && mins >= 710 && mins <= 749;
+            } catch (_) {}
+            if (cg >= 2.0) {
+              badges.push({ text: inClosingWindow ? 'رنج مثبت آخر وقت' : 'رنج مثبت', cls: 'pos' });
+            } else {
+              badges.push({ text: inClosingWindow ? 'رنج منفی آخر وقت' : 'رنج منفی', cls: 'neg' });
+            }
+          }
         }
         return badges.slice(0, 3);
       }
@@ -7279,7 +7299,7 @@
           unitStr = 'همت';
         } else if (abs >= 1) {
           numStr = abs.toFixed(1);
-          unitStr = 'م.ت';
+          unitStr = 'میلیارد ت';
         } else if (abs > 0) {
           numStr = String(Math.round(abs * 1000));
           unitStr = 'میلیون ت';
@@ -11446,10 +11466,18 @@
         const b1 = s.bids && s.bids[0];
         const a1 = s.asks && s.asks[0];
         if (b1 && a1) {
-          s.isBuyQueue = b1.pd > 0 && s.pmax > 0 && Math.abs(b1.pd - s.pmax) <= 1 && (b1.qd > 0) && (!a1.qo || a1.po === 0);
-          s.isSellQueue = a1.po > 0 && s.pmin > 0 && Math.abs(a1.po - s.pmin) <= 1 && (a1.qo > 0) && (!b1.qd || b1.pd === 0);
-          s.bidVal1 = (b1.pd || 0) * (b1.qd || 0);
-          s.askVal1 = (a1.po || 0) * (a1.qo || 0);
+          const pd1 = b1.pd || 0, qd1 = b1.qd || 0;
+          const po1 = a1.po || 0, qo1 = a1.qo || 0;
+          s.isBuyQueue = qd1 > 0 && (
+            (qo1 === 0 && (s.pmax > 0 ? pd1 >= s.pmax * 0.996 : true)) ||
+            (s.pmax > 0 && pd1 >= s.pmax * 0.996 && (po1 === 0 || po1 > pd1 || qo1 < qd1 * 0.02))
+          );
+          s.isSellQueue = qo1 > 0 && (
+            (qd1 === 0 && (s.pmin > 0 ? po1 <= s.pmin * 1.004 : true)) ||
+            (s.pmin > 0 && po1 <= s.pmin * 1.004 && (pd1 === 0 || pd1 < po1 || qd1 < qo1 * 0.02))
+          );
+          s.bidVal1 = pd1 * qd1;
+          s.askVal1 = po1 * qo1;
           s.orderImbalanceRial = s.bidVal1 - s.askVal1;
         }
       }
