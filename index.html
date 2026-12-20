@@ -5856,15 +5856,6 @@
         </div>
       </div>
 
-      <div class="status-bar" style="margin-bottom:12px;">
-        <div class="status-left">
-          <span style="font-size:11px; font-weight:700;">مصرف روزانه API (سقف ۵,۰۰۰)</span>
-        </div>
-        <div class="status-actions">
-          <span class="api-usage-pill" id="settingsApiUsageLabel">مصرف امروز: <bdi dir="ltr" class="num" style="unicode-bidi:isolate; direction:ltr; display:inline-block;">⁦0 / 5000⁩</bdi></span>
-        </div>
-      </div>
-
       <div class="field-group">
         <div class="field-label"><span>روش اتصال به بازار</span></div>
         <div class="field-hint">در حالت اشتراکی Worker نیاز به وارد کردن کلید نیست و همه کاربران از کش مشترک کلودفلر استفاده می‌کنند.</div>
@@ -14675,7 +14666,11 @@
           }, 10000);
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok && data.sent > 0) {
-            renderTestDiagnostic(box, true, `اعلان تست ارسال شد (${data.sent} دستگاه).`, 'چند لحظه صبر کن و صفحه قفل را چک کن.', '');
+            const subNote = data.targeted === 1
+              ? 'اعلان تست به این دستگاه ارسال شد (1 دستگاه).'
+              : `اعلان تست ارسال شد (${data.sent} دستگاه).`;
+            renderTestDiagnostic(box, true, subNote, 'چند لحظه صبر کن و صفحه قفل را چک کن.', '');
+            refreshPushServerDiag().catch(() => {});
           } else {
             const msg = data.error || (res.ok ? 'اشتراکی برای ارسال تست ثبت نشده است. ابتدا «فعال‌سازی اعلان» را بزن.' : `خطای سرور (HTTP ${res.status})`);
             renderTestDiagnostic(box, false, msg, `sent=${data.sent || 0}, failed=${data.failed || 0}, pruned=${data.pruned || 0}`, '');
