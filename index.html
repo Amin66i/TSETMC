@@ -5983,7 +5983,7 @@
               <span>رفرش سریع هنگام باز بودن نماد</span>
               <span id="fgLiveRefreshState" class="ios-toggle-state on">روشن</span>
             </span>
-            <span style="font-size:10px; color:var(--text-muted);">هر ۵ ثانیه (۰۸:۴۵ تا ۱۲:۳۵) وقتی صفحه باز است</span>
+            <span style="font-size:10px; color:var(--text-muted);">هر ۱۵ ثانیه (۰۸:۴۵ تا ۱۲:۳۵) وقتی صفحه باز است</span>
           </span>
           <span class="ios-switch" dir="ltr">
             <input id="fgLiveRefreshToggle" type="checkbox" checked class="ios-switch-input" />
@@ -6676,7 +6676,36 @@
       }
 
       // Rate-limited fetch (>= 300ms spacing between sequential requests)
+      const BRS_CLIENT_CIRCUIT_KEY = 'mytse_brs_circuit_until_v1';
+      let _brsClientCircuitUntil = Number(store.get(BRS_CLIENT_CIRCUIT_KEY, '0')) || 0;
+      let _brsLastRateToastAt = 0;
+
+      function isClientBrsCircuitOpen() {
+        if (!_brsClientCircuitUntil) return false;
+        if (Date.now() >= _brsClientCircuitUntil) {
+          _brsClientCircuitUntil = 0;
+          store.set(BRS_CLIENT_CIRCUIT_KEY, '0');
+          return false;
+        }
+        return true;
+      }
+
+      function tripClientBrsCircuit(retryAfterSec = 0) {
+        const waitMs = retryAfterSec > 0
+          ? Math.min(60 * 60 * 1000, Math.max(60 * 1000, retryAfterSec * 1000))
+          : 15 * 60 * 1000;
+        _brsClientCircuitUntil = Math.max(_brsClientCircuitUntil, Date.now() + waitMs);
+        store.set(BRS_CLIENT_CIRCUIT_KEY, String(_brsClientCircuitUntil));
+        if (Date.now() - _brsLastRateToastAt > 12000 && typeof showToast === 'function') {
+          _brsLastRateToastAt = Date.now();
+          showToast('محدودیت نرخ BrsApi (429) — درخواست‌ها موقتاً متوقف شدند');
+        }
+      }
+
       async function rateLimitedFetch(url, timeoutMs = 15000) {
+        if (url && String(url).includes('/api/brs') && isClientBrsCircuitOpen()) {
+          return new Response(JSON.stringify({ ok: false, status: 'rate_limit', error: 'rate_limit' }), { status: 429, headers: { 'Content-Type': 'application/json' } });
+        }
         const now = Date.now();
         const wait = Math.max(0, RATE_LIMIT_MS - (now - state.lastRequestAt));
         if (wait > 0) {
@@ -6692,6 +6721,10 @@
           if (Object.keys(headers).length) fetchOpts.headers = headers;
           const res = await fetch(url, fetchOpts);
           clearTimeout(timer);
+          if (res && res.status === 429) {
+            const ra = parseInt(res.headers.get('Retry-After') || '0', 10) || 0;
+            tripClientBrsCircuit(ra);
+          }
           return res;
         } catch (err) {
           clearTimeout(timer);
@@ -7771,7 +7804,7 @@
         const runId = ++filterEnrichRunId;
         suspEnrichRunId = runId;
         const activeFilter = state.activeFilter || 'all';
-        const candidates = getFilteredSymbols().slice(0, 100);
+        const candidates = getFilteredSymbols().slice(0, 25);
 
         if (!candidates.length) {
           state.filterEnrich = { status: 'done', done: 0, total: 0, isDemo: state.mode !== 'live', filterId: activeFilter, updatedAt: Date.now() };
@@ -7826,7 +7859,7 @@
 
         for (let i = 0; i < candidates.length; i++) {
           if (runId !== filterEnrichRunId) return;
-          if (!isApiBudgetSafe()) {
+          if (!isApiBudgetSafe() || isClientBrsCircuitOpen()) {
             const stopState = {
               status: 'stopped',
               done: i,
@@ -7845,23 +7878,10 @@
           const s = candidates[i];
           let fetchedAny = false;
 
+          // History.php is fetched strictly on-demand (chart tab / manual tech scanner) — only reuse cached candles here
           let histInfo = { avgMonthVol: null, monthVolRatio: null, distFromYearLow: null };
           try {
-            let candles = validHist[s.l18];
-            if (!Array.isArray(candles) || candles.length < 10) {
-              const hUrl = buildBrsProxyUrl('/Tsetmc/History.php', { l18: s.l18, type: 1 });
-              const hRes = await techRateLimitedFetch(hUrl, 12000);
-              fetchedAny = true;
-              if (hRes && hRes.ok) {
-                const hJson = await hRes.json();
-                const parsed = normalizeCandles(hJson);
-                if (parsed.length >= 10) {
-                  candles = parsed.slice(-260);
-                  validHist[s.l18] = candles;
-                  store.setJson(STORAGE_KEYS.detailHistCache, { date: today, items: validHist });
-                }
-              }
-            }
+            const candles = validHist[s.l18];
             if (Array.isArray(candles) && candles.length >= 5) {
               histInfo = analyzeHistoryForSuspicious(s, candles);
             }
@@ -7951,7 +7971,7 @@
           renderScreener();
 
           if (fetchedAny && i < candidates.length - 1) {
-            await new Promise(r => setTimeout(r, 320));
+            await new Promise(r => setTimeout(r, 350));
           }
         }
       }
@@ -7998,27 +8018,14 @@
         renderSuspiciousSubBar();
 
         for (let i = 0; i < candidates.length; i++) {
-          if (runId !== suspEnrichRunId) return;
+          if (runId !== suspEnrichRunId || isClientBrsCircuitOpen()) return;
           const s = candidates[i];
           let fetchedAny = false;
 
+          // History.php is fetched strictly on-demand (chart tab / manual tech scanner) — only reuse cached candles here
           let histInfo = { avgMonthVol: null, monthVolRatio: null, distFromYearLow: null };
           try {
-            let candles = validHist[s.l18];
-            if (!Array.isArray(candles) || candles.length < 10) {
-              const hUrl = buildBrsProxyUrl('/Tsetmc/History.php', { l18: s.l18, type: 1 });
-              const hRes = await techRateLimitedFetch(hUrl, 12000);
-              fetchedAny = true;
-              if (hRes && hRes.ok) {
-                const hJson = await hRes.json();
-                const parsed = normalizeCandles(hJson);
-                if (parsed.length >= 10) {
-                  candles = parsed.slice(-260);
-                  validHist[s.l18] = candles;
-                  store.setJson(STORAGE_KEYS.detailHistCache, { date: today, items: validHist });
-                }
-              }
-            }
+            const candles = validHist[s.l18];
             if (Array.isArray(candles) && candles.length >= 5) {
               histInfo = analyzeHistoryForSuspicious(s, candles);
             }
@@ -8067,7 +8074,7 @@
           if (state.activeFilter === 'suspicious') renderScreener();
 
           if (fetchedAny && i < candidates.length - 1) {
-            await new Promise(r => setTimeout(r, 320));
+            await new Promise(r => setTimeout(r, 350));
           }
         }
       }
@@ -11513,8 +11520,8 @@
       });
 
       // === SMART FOREGROUND LIVE REFRESH (DETAIL SHEET) ===
-      const FG_BASE_INTERVAL_MS = 5000;
-      const FG_BACKOFF_STEPS_MS = [5000, 10000, 20000, 40000, 60000];
+      const FG_BASE_INTERVAL_MS = 15000;
+      const FG_BACKOFF_STEPS_MS = [15000, 30000, 45000, 60000];
       const FG_QUOTA_SLOW_THRESHOLD = 4000;
       const FG_QUOTA_PAUSE_THRESHOLD = 4600;
       const FG_QUOTA_SLOW_INTERVAL_MS = 30000;
@@ -12673,13 +12680,43 @@
           if (!maxTrade || r.valRial > maxTrade.valRial) maxTrade = r;
         }
         const bigSharePct = totalValRial > 0 ? (bigValRial / totalValRial) * 100 : 0;
-        const topRows = [...rows].sort((a, b) => b.valRial - a.valRial).slice(0, 15);
-        const maxBar = maxTrade ? maxTrade.valRial : 1;
+        const txSort = state.txSortMode === 'latest' ? 'latest' : 'largest';
+        let minTime = '', maxTime = '';
+        for (const r of rows) {
+          if (!r.time) continue;
+          if (!minTime || r.time < minTime) minTime = r.time;
+          if (!maxTime || r.time > maxTime) maxTime = r.time;
+        }
+        // Group identical (time, price, vol) fills so bursts like 09:01:04 don't fill every row identically
+        const groupedMap = new Map();
+        for (const r of rows) {
+          const gKey = `${r.time}|${r.price}|${r.vol}`;
+          const prev = groupedMap.get(gKey);
+          if (prev) {
+            prev.count += 1;
+            prev.totalValRial += r.valRial;
+          } else {
+            groupedMap.set(gKey, { ...r, count: 1, totalValRial: r.valRial });
+          }
+        }
+        const groupedRows = Array.from(groupedMap.values());
+        const sortedRows = txSort === 'latest'
+          ? groupedRows.sort((a, b) => String(b.time || '').localeCompare(String(a.time || '')) || (b.valRial - a.valRial))
+          : groupedRows.sort((a, b) => (b.valRial - a.valRial) || (b.totalValRial - a.totalValRial) || String(b.time || '').localeCompare(String(a.time || '')));
+        const topRows = sortedRows.slice(0, 30);
+        const maxBar = topRows.length ? Math.max(1, ...topRows.map(r => r.valRial)) : (maxTrade ? maxTrade.valRial : 1);
 
         pane.innerHTML = `
           <div class="tx-chips" id="txThresholdBar">
             <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">آستانه پول درشت:</span>
             ${thresholds.map(t => `<button type="button" class="tx-chip ${thToman === t.toman ? 'active' : ''}" data-tx-th="${t.toman}">${t.label}</button>`).join('')}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:-2px 0 8px;">
+            <div style="display:inline-flex;align-items:center;gap:4px;" id="txSortBar">
+              <button type="button" class="tx-chip ${txSort === 'largest' ? 'active' : ''}" data-tx-sort="largest">بزرگ‌ترین</button>
+              <button type="button" class="tx-chip ${txSort === 'latest' ? 'active' : ''}" data-tx-sort="latest">جدیدترین</button>
+            </div>
+            ${minTime && maxTime ? `<span style="font-size:10px;color:var(--text-muted);font-weight:700;">بازه دیتا: <bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${escapeHtml(minTime)} تا ${escapeHtml(maxTime)}</bdi></span>` : ''}
           </div>
           <div class="tx-summary-grid">
             <div class="tx-kpi">
@@ -12709,9 +12746,10 @@
               ${topRows.map(r => {
                 const w = Math.min(100, Math.max(4, (r.valRial / maxBar) * 100));
                 const isBig = r.valRial >= thRial;
+                const cntBadge = r.count > 1 ? `<span style="margin-inline-start:4px;padding:0 5px;border-radius:999px;background:rgba(10,132,255,0.12);color:#0A84FF;font-size:9.5px;font-weight:800;">×${fmtInt(r.count)}</span>` : '';
                 return `<div class="tx-row">
                   <div class="tx-row-bar" style="width:${w.toFixed(1)}%; ${isBig ? '' : 'opacity:0.42;'}"></div>
-                  <span dir="ltr" style="color:var(--text-muted);">${escapeHtml(r.time)}</span>
+                  <span dir="ltr" style="color:var(--text-muted);">${escapeHtml(r.time)}${cntBadge}</span>
                   <span dir="ltr">${fmtVol(r.vol)}</span>
                   <span dir="ltr">${fmtPrice(r.price)}</span>
                   <span dir="ltr" class="${isBig ? 'pos' : ''}" style="text-align:left; font-weight:800;">${fmtMoneyExactUnit(r.valRial)}</span>
@@ -12728,6 +12766,12 @@
           const btn = e.target.closest('[data-tx-th]');
           if (!btn) return;
           state.txThresholdToman = Number(btn.dataset.txTh) || 300e6;
+          renderDetailTransactionsPane(s, rows, fromDemo);
+        });
+        pane.querySelector('#txSortBar')?.addEventListener('click', e => {
+          const btn = e.target.closest('[data-tx-sort]');
+          if (!btn) return;
+          state.txSortMode = btn.dataset.txSort === 'latest' ? 'latest' : 'largest';
           renderDetailTransactionsPane(s, rows, fromDemo);
         });
       }
@@ -13100,6 +13144,9 @@
       }
 
       async function techRateLimitedFetch(url, timeoutMs = 15000) {
+        if (isClientBrsCircuitOpen()) {
+          return new Response(JSON.stringify({ ok: false, status: 'rate_limit', error: 'rate_limit' }), { status: 429, headers: { 'Content-Type': 'application/json' } });
+        }
         const now = Date.now();
         const wait = Math.max(0, TECH_RATE_LIMIT_MS - (now - state.techLastRequestAt));
         if (wait > 0) await new Promise(res => setTimeout(res, wait));
@@ -13113,6 +13160,10 @@
           if (Object.keys(headers).length) fetchOpts.headers = headers;
           const res = await fetch(url, fetchOpts);
           clearTimeout(timer);
+          if (res && res.status === 429) {
+            const ra = parseInt(res.headers.get('Retry-After') || '0', 10) || 0;
+            tripClientBrsCircuit(ra);
+          }
           return res;
         } catch (err) {
           clearTimeout(timer);
@@ -14793,7 +14844,7 @@
             } else {
               stopFgLiveRefresh();
             }
-            showToast(fgTg.checked ? 'رفرش سریع هنگام باز بودن نماد فعال شد (۵ ثانیه)' : 'رفرش سریع نماد خاموش شد');
+            showToast(fgTg.checked ? 'رفرش سریع هنگام باز بودن نماد فعال شد (۱۵ ثانیه)' : 'رفرش سریع نماد خاموش شد');
           });
         }
         document.addEventListener('visibilitychange', () => {
