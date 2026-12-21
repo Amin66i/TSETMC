@@ -899,8 +899,6 @@
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow-sm);
-      backdrop-filter: blur(22px) saturate(155%);
-      -webkit-backdrop-filter: blur(22px) saturate(155%);
       cursor: pointer;
       transition: transform 0.14s ease, background 0.18s ease;
       position: relative;
@@ -3052,29 +3050,38 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     [data-theme="dark"] .hm-preset-chip.active {
       background: rgba(255, 255, 255, 0.90);
       border: 1px solid rgba(255, 255, 255, 0.95);
       color: #16161B;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     .hm-toolbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 8px;
-      margin-bottom: 8px;
+      margin: 0 -6px 8px;
+      padding-inline: 10px;
+      scroll-padding-inline: 10px;
       flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .hm-toolbar::-webkit-scrollbar { display: none; }
+    .hm-toolbar::after {
+      content: '';
+      flex: 0 0 4px;
+    }
+    .hm-toolbar > * {
+      flex-shrink: 0;
     }
     .hm-quick-select {
       height: 32px;
       max-width: 158px;
-      flex: 1 1 auto;
+      flex: 0 0 auto;
       border-radius: 11px;
       border: 1px solid rgba(120, 96, 72, 0.16);
       background: rgba(255, 250, 244, 0.78);
@@ -3095,6 +3102,7 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+      margin-inline-start: auto;
     }
     .hm-count-pill {
       height: 32px;
@@ -3103,8 +3111,6 @@
       background: rgba(255, 250, 244, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow: 0 2px 8px rgba(45, 52, 82, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
       color: var(--text-secondary);
       font-size: 10.8px;
       font-weight: 700;
@@ -4019,8 +4025,6 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
       font-family: var(--font-fa);
       font-size: 11.2px;
       font-weight: 800;
@@ -4035,8 +4039,6 @@
       border: 1px solid rgba(255, 255, 255, 0.95);
       color: #16161B;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     #heatmapSheet .hm-more-grid {
       display: grid;
@@ -4245,8 +4247,6 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
       font-family: var(--font-fa);
       font-size: 11px;
       font-weight: 800;
@@ -4263,8 +4263,6 @@
       border: 1px solid rgba(255, 255, 255, 0.95);
       color: #16161B;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     #heatmapSheet .tm-sector-tile {
       position: absolute;
@@ -4370,8 +4368,6 @@
       background: rgba(255, 250, 244, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow: 0 2px 8px rgba(45, 52, 82, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
       border-radius: 999px;
       padding: 2.5px;
       gap: 2px;
@@ -4400,16 +4396,12 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     [data-theme="dark"] .hm-scope-btn.active {
       background: rgba(255, 255, 255, 0.90);
       border: 1px solid rgba(255, 255, 255, 0.95);
       color: #16161B;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
 
     /* Zoom breadcrumb inside heatmap toolbar */
@@ -5583,16 +5575,12 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     [data-theme="dark"] #settingsSheet .seg-btn.active {
       background: rgba(255, 255, 255, 0.90);
       border: 1px solid rgba(255, 255, 255, 0.95);
       color: #16161B;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     #settingsSheet .action-btn {
       border-radius: 12px;
@@ -5610,16 +5598,12 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     [data-theme="dark"] #settingsSheet .action-btn.primary {
       background: rgba(255, 255, 255, 0.90);
       border: 1px solid rgba(255, 255, 255, 0.95);
       color: #16161B;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     #settingsSheet .ios-toggle-row {
       background: rgba(255, 255, 255, 0.56);
@@ -7576,7 +7560,7 @@
         }
         if (state.autoRefreshSec > 0) {
           state.autoTimer = setInterval(() => {
-            if (state.mode === 'live' && hasLiveAccess() && isIranMarketHours() && !state.loading) {
+            if (!document.hidden && state.mode === 'live' && hasLiveAccess() && isIranMarketHours() && !state.loading) {
               fetchLiveData(true);
             }
           }, state.autoRefreshSec * 1000);
@@ -15276,12 +15260,12 @@
       function getOrCreateDeviceId() {
         const key = 'myTSE_device_id';
         try {
-          let id = localStorage.getItem(key);
+          let id = store.get(key, '');
           if (id && id.length >= 8) return id;
           id = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
             ? crypto.randomUUID()
             : ('mytse_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 12));
-          localStorage.setItem(key, id);
+          store.set(key, id);
           return id;
         } catch (_) {
           return '';
@@ -15604,6 +15588,11 @@
             stopFgLiveRefresh();
           } else if (document.visibilityState === 'visible') {
             handleUrlSymbolDeepLink();
+            const staleMs = Math.max(30000, (Number(state.autoRefreshSec) || 60) * 1000);
+            const isStale = !state.lastUpdatedMs || (Date.now() - state.lastUpdatedMs) >= staleMs;
+            if (isStale && state.mode === 'live' && hasLiveAccess() && isIranMarketHours() && !state.loading) {
+              fetchLiveData(true);
+            }
             if (activeSheetId === 'detailSheet' && state.selectedSymbolId) {
               startFgLiveRefresh(state.selectedSymbolId, { immediate: true });
             }
