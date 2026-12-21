@@ -67,7 +67,7 @@
       --divider: rgba(120, 90, 52, 0.11);
 
       --chip-bg: rgba(255, 255, 255, 0.6);
-      --chip-active-bg: linear-gradient(135deg, #2563EB, #0A84FF);
+      --chip-active-bg: rgba(26, 26, 32, 0.88);
       --chip-active-text: #FFFFFF;
 
       --tab-pill-bg: linear-gradient(145deg, rgba(255, 246, 234, 0.94), rgba(248, 235, 218, 0.82));
@@ -660,10 +660,12 @@
     }
     .chip:active { transform: scale(0.95); }
     .chip.active {
-      background: var(--chip-active-bg);
-      border-color: transparent;
-      color: var(--chip-active-text);
-      box-shadow: 0 6px 16px -4px rgba(0, 122, 255, 0.28);
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
 
     /* Sub-toolbar: Result count + Sector & Sort Popover */
@@ -1140,15 +1142,17 @@
       height: 40px;
       padding: 0 15px;
       border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #2563EB, #0A84FF);
-      color: #fff;
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       font-family: var(--font-fa);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(10, 132, 255, 0.24);
     }
     .wl-add-btn:active { transform: scale(0.96); }
     [data-theme="dark"] .wl-add-btn {
@@ -1250,15 +1254,25 @@
       height: 36px;
       padding: 0 14px;
       border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #2563EB, #0A84FF);
-      color: #fff;
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       font-family: var(--font-fa);
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 5px 14px rgba(10, 132, 255, 0.24);
+    }
+    [data-theme="dark"] .tech-scan-btn {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     .tech-scan-btn.stop {
       background: var(--red-soft);
@@ -2067,9 +2081,20 @@
       gap: 6px;
     }
     .action-btn.primary {
-      background: linear-gradient(135deg, #2563EB, #0A84FF);
-      border-color: transparent;
-      color: #fff;
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    [data-theme="dark"] .action-btn.primary {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     .action-btn.danger {
       background: var(--red-soft);
@@ -2112,10 +2137,12 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     [data-theme="dark"] .chip.active {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      color: #F5F5F7;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 6px 16px rgba(0, 0, 0, 0.20);
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     .ambient-bg {
       display: none;
@@ -2202,9 +2229,20 @@
       cursor: pointer;
     }
     .seg-btn.active {
-      background: linear-gradient(135deg, #2563EB, #0A84FF);
-      border-color: transparent;
-      color: #fff;
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    [data-theme="dark"] .seg-btn.active {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     .test-result {
       margin-top: 8px;
@@ -2239,9 +2277,15 @@
       color: var(--text-primary);
       transition: transform 0.22s ease, opacity 0.22s ease;
       white-space: nowrap;
+      touch-action: none;
+      overscroll-behavior: contain;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
     }
     .toast.show {
       opacity: 1;
+      pointer-events: auto;
       transform: translate3d(-50%, 0, 0);
     }
 
@@ -3004,15 +3048,20 @@
       color: rgba(245, 239, 232, 0.84);
     }
     .hm-preset-chip.active {
-      background: #231F1D;
-      color: #FFF8EE;
-      border-color: #231F1D;
-      box-shadow: 0 2px 8px rgba(35, 31, 29, 0.18);
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     [data-theme="dark"] .hm-preset-chip.active {
-      background: linear-gradient(145deg, rgba(255, 244, 230, 0.94), rgba(242, 222, 198, 0.88));
-      color: #1E1B18;
-      border-color: rgba(255, 240, 220, 0.95);
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     .hm-toolbar {
       display: flex;
@@ -3048,20 +3097,26 @@
       flex-shrink: 0;
     }
     .hm-count-pill {
-      height: 30px;
-      padding: 0 9px;
-      border-radius: 10px;
-      background: rgba(120, 96, 72, 0.08);
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: rgba(255, 250, 244, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 2px 8px rgba(45, 52, 82, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       color: var(--text-secondary);
-      font-size: 10.5px;
+      font-size: 10.8px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
     }
     [data-theme="dark"] .hm-count-pill {
-      background: rgba(255, 232, 210, 0.08);
-      color: rgba(245, 239, 232, 0.75);
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.18);
+      color: rgba(245, 239, 232, 0.85);
     }
     .hm-custom-toggle {
       height: 32px;
@@ -3903,9 +3958,10 @@
       display: flex;
       flex-direction: column;
       z-index: 130;
-      background: rgba(255, 251, 245, 0.64);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
     #heatmapSheet .sheet-grab-zone {
       display: none;
@@ -3928,10 +3984,98 @@
       flex-shrink: 0;
     }
     [data-theme="dark"] #heatmapSheet {
-      background: rgba(24, 21, 20, 0.62);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
+    #pulseSheet {
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      border: 1px solid var(--glass-border);
+      border-bottom: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    [data-theme="dark"] #pulseSheet {
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      border: 1px solid var(--glass-border);
+      border-bottom: none;
+    }
+    /* Sector drill-down 2-column readable list strip for large sectors */
+    #heatmapSheet .hm-more-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    #heatmapSheet .hm-more-toggle {
+      width: 100%;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      font-family: var(--font-fa);
+      font-size: 11.2px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    [data-theme="dark"] #heatmapSheet .hm-more-toggle {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    #heatmapSheet .hm-more-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 2px 1px 8px;
+      max-height: 36dvh;
+      overflow-y: auto;
+    }
+    #heatmapSheet .hm-more-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+      cursor: pointer;
+      font-family: var(--font-fa);
+      text-align: right;
+      min-width: 0;
+    }
+    #heatmapSheet .hm-more-sym {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #heatmapSheet .hm-more-pct {
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    #heatmapSheet .hm-more-pct.pos { color: var(--green); }
+    #heatmapSheet .hm-more-pct.neg { color: var(--red); }
     #heatmapSheet .treemap-canvas {
       flex: 1;
       min-height: 0;
@@ -4094,24 +4238,76 @@
     }
     .hm-back-btn {
       display: none;
-      height: 30px;
-      padding: 0 10px;
+      height: 32px;
+      padding: 0 12px;
       border-radius: 999px;
-      border: 1px solid rgba(120, 96, 72, 0.18);
-      background: #231F1D;
-      color: #FFF8EE;
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       font-family: var(--font-fa);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.18s ease;
     }
+    .hm-back-btn:active { transform: scale(0.96); }
     [data-theme="dark"] .hm-back-btn {
-      background: rgba(255, 244, 230, 0.92);
-      color: #1E1B18;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    #heatmapSheet .tm-sector-tile {
+      position: absolute;
+      border: 1.5px solid rgba(255, 255, 255, 0.70);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      font-family: var(--font-fa);
+    }
+    #heatmapSheet .tm-sector-tile:hover { filter: brightness(1.06); }
+    #heatmapSheet .tm-sector-tile:active { transform: scale(0.985); }
+    [data-theme="dark"] #heatmapSheet .tm-sector-tile {
+      border-color: rgba(15, 20, 30, 0.78);
+    }
+    #heatmapSheet .tm-sec-name {
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #heatmapSheet .tm-sec-pct {
+      font-weight: 800;
+      line-height: 1.1;
+      opacity: 0.96;
+    }
+    #heatmapSheet .tm-sec-meta {
+      font-weight: 600;
+      line-height: 1.1;
+      opacity: 0.84;
+      white-space: nowrap;
     }
     .hm-back-btn.show {
       display: inline-flex;
@@ -4168,18 +4364,23 @@
 
     /* Warm glass scope switch: برترها | کل بازار */
     .hm-scope-seg {
+      height: 32px;
       display: inline-flex;
       align-items: center;
-      background: rgba(120, 96, 72, 0.08);
-      border: 1px solid rgba(120, 96, 72, 0.14);
+      background: rgba(255, 250, 244, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 2px 8px rgba(45, 52, 82, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       border-radius: 999px;
-      padding: 2px;
+      padding: 2.5px;
       gap: 2px;
       flex-shrink: 0;
     }
     [data-theme="dark"] .hm-scope-seg {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.075);
       border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .hm-scope-btn {
       border: none;
@@ -4195,13 +4396,20 @@
       transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
     }
     .hm-scope-btn.active {
-      background: #231F1D;
-      color: #FFF8EE;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     [data-theme="dark"] .hm-scope-btn.active {
-      background: rgba(255, 244, 230, 0.94);
-      color: #1E1B18;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
 
     /* Zoom breadcrumb inside heatmap toolbar */
@@ -5289,6 +5497,209 @@
         box-shadow: none;
       }
     }
+
+    /* === Settings Sheet: Exact Home Screen Opaque Base + Ambient Orbs + Glass Cards === */
+    #settingsSheet {
+      max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 8px);
+      border-radius: 28px 28px 0 0;
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      border: 1px solid var(--glass-border);
+      border-bottom: none;
+      box-shadow: 0 -16px 48px rgba(45, 52, 82, 0.14);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    [data-theme="dark"] #settingsSheet {
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      border: 1px solid var(--glass-border);
+      border-bottom: none;
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.44);
+    }
+    #settingsSheet .sheet-header {
+      background: transparent;
+    }
+    #settingsSheet .sheet-body {
+      padding: 4px 16px max(28px, env(safe-area-inset-bottom, 0px));
+    }
+    .settings-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+      margin: 14px 4px 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .settings-section-title:first-child {
+      margin-top: 2px;
+    }
+    #settingsSheet .field-group,
+    #settingsSheet .status-bar {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(28px) saturate(135%);
+      -webkit-backdrop-filter: blur(28px) saturate(135%);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    #settingsSheet .status-bar {
+      border-radius: 18px;
+      padding: 10px 13px;
+    }
+    [data-theme="dark"] #settingsSheet .field-group,
+    [data-theme="dark"] #settingsSheet .status-bar {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(28px) saturate(135%);
+      -webkit-backdrop-filter: blur(28px) saturate(135%);
+    }
+    #settingsSheet .seg-control {
+      background: rgba(120, 120, 128, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 14px;
+      padding: 3px;
+      gap: 4px;
+    }
+    [data-theme="dark"] #settingsSheet .seg-control {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    #settingsSheet .seg-btn {
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #settingsSheet .seg-btn.active {
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    [data-theme="dark"] #settingsSheet .seg-btn.active {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    #settingsSheet .action-btn {
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(45, 52, 82, 0.05);
+    }
+    [data-theme="dark"] #settingsSheet .action-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: none;
+    }
+    #settingsSheet .action-btn.primary {
+      background: rgba(26, 26, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 24, 30, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    [data-theme="dark"] #settingsSheet .action-btn.primary {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: #16161B;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    #settingsSheet .ios-toggle-row {
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 15px;
+    }
+    [data-theme="dark"] #settingsSheet .ios-toggle-row {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .settings-quota-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .settings-quota-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(22, 163, 74, 0.12);
+      color: #15803D;
+    }
+    .settings-quota-badge.warn {
+      background: rgba(217, 119, 6, 0.14);
+      color: #B45309;
+    }
+    .settings-quota-badge.stop {
+      background: rgba(220, 38, 38, 0.13);
+      color: #B91C1C;
+    }
+    [data-theme="dark"] .settings-quota-badge { background: rgba(52, 211, 153, 0.18); color: #6EE7B7; }
+    [data-theme="dark"] .settings-quota-badge.warn { background: rgba(251, 191, 36, 0.20); color: #FCD34D; }
+    [data-theme="dark"] .settings-quota-badge.stop { background: rgba(248, 113, 113, 0.22); color: #FCA5A5; }
+    .settings-quota-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.16);
+      overflow: hidden;
+      margin: 9px 0 10px;
+    }
+    .settings-quota-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #1E2433;
+      transition: width 0.3s ease, background-color 0.25s ease;
+    }
+    [data-theme="dark"] .settings-quota-bar-fill { background: rgba(255, 255, 255, 0.72); }
+    .settings-quota-bar-fill.warn { background: #D97706; }
+    .settings-quota-bar-fill.stop { background: #DC2626; }
+    .settings-health-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .settings-health-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .settings-health-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #D3CDD0;
+    }
   </style>
   <link rel="manifest" href="./manifest.json" />
 </head>
@@ -5687,7 +6098,7 @@
           <button class="hm-scope-btn" data-hm-scope="top" type="button">برترها</button>
           <button class="hm-scope-btn" data-hm-scope="all" type="button">کل بازار</button>
         </div>
-        <button class="hm-back-btn" id="hmBackAllBtn" type="button">← همه صنایع</button>
+        <button class="hm-back-btn" id="hmBackAllBtn" type="button">‹ همه صنایع</button>
         <div class="hm-breadcrumb" id="hmBreadcrumb" aria-label="مسیر صنعت"></div>
         <div class="hm-toolbar-right">
           <span class="hm-count-pill" id="hmCountPill" dir="rtl" style="unicode-bidi:isolate;">0 نماد</span>
@@ -5846,7 +6257,8 @@
       <button class="glass-btn icon-btn" id="settingsCloseBtn" type="button" aria-label="بستن" style="width:34px; height:34px; font-size:18px;">×</button>
     </div>
     <div class="sheet-body">
-      <div class="status-bar" id="statusBar" style="margin-bottom:12px;">
+      <div class="settings-section-title">۱. وضعیت و سهمیه BrsApi</div>
+      <div class="status-bar" id="statusBar">
         <div class="status-left">
           <span class="status-dot dot-demo" id="statusDot"></span>
           <span id="statusText">حالت دیتای نمونه واقعی • آماده تست</span>
@@ -5856,22 +6268,40 @@
         </div>
       </div>
 
+      <div class="field-group" id="settingsQuotaCard">
+        <div class="settings-quota-row">
+          <span style="font-size:12px; font-weight:800; color:var(--text);">سهمیه و سلامت سرور</span>
+          <span id="settingsQuotaBadge" class="settings-quota-badge">عادی</span>
+        </div>
+        <div class="settings-quota-row" style="margin-top:6px;">
+          <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">مصرف امروز</span>
+          <span id="settingsQuotaCounter" style="display:inline-flex;flex-direction:row;direction:ltr;align-items:center;gap:3px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text);"><span>0</span><span>/</span><span>5000</span></span>
+        </div>
+        <div class="settings-quota-bar" aria-hidden="true">
+          <div id="settingsQuotaBarFill" class="settings-quota-bar-fill"></div>
+        </div>
+        <div id="settingsHealthChips" class="settings-health-chips">
+          <span class="settings-health-chip">در حال بررسی سلامت سرور...</span>
+        </div>
+      </div>
+
+      <div class="settings-section-title">۲. اتصال به بازار و منبع داده</div>
       <div class="field-group">
         <div class="field-label"><span>روش اتصال به بازار</span></div>
-        <div class="field-hint">در حالت اشتراکی Worker نیاز به وارد کردن کلید نیست و همه کاربران از کش مشترک کلودفلر استفاده می‌کنند.</div>
+        <div class="field-hint">در حالت اشتراکی Worker همه کاربران از کش مشترک کلودفلر استفاده می‌کنند و نیازی به کلید روی گوشی نیست.</div>
         <div class="seg-control two">
-          <button class="seg-btn" id="srcWorkerBtn" type="button">اشتراکی Worker (پیشنهادی)</button>
+          <button class="seg-btn" id="srcWorkerBtn" type="button">سرور اشتراکی (Worker)</button>
           <button class="seg-btn" id="srcDirectBtn" type="button">کلید شخصی BrsApi</button>
         </div>
       </div>
 
       <div class="field-group" id="workerSettingsGroup">
         <div class="field-label">
-          <span>اتصال Cloudflare Worker</span>
+          <span>تنظیمات Cloudflare Worker</span>
           <span id="workerStatusChip" style="font-size:10.5px; color:var(--green);">mytse-api</span>
         </div>
         <div class="field-hint">
-          آدرس سرور واسط اشتراکی و رمز دعوت اختیاری (در صورت فعال‌سازی در کلودفلر، هدر <code>x-mytse-token</code> ارسال می‌شود).
+          آدرس سرور واسط و رمز دعوت اختیاری (<code>x-mytse-token</code>).
         </div>
         <div class="text-input-row" style="margin-bottom:6px;">
           <input id="workerUrlInput" class="text-input" type="url" dir="ltr" placeholder="https://mytse-api.aminmhr87.workers.dev" autocomplete="off" />
@@ -5883,7 +6313,7 @@
         <div class="btn-row">
           <button class="action-btn primary" id="saveWorkerBtn" type="button">ذخیره</button>
           <button class="action-btn" id="testWorkerBtn" type="button">تست سلامت</button>
-          <button class="action-btn" id="resetWorkerBtn" type="button">بازنشانی آدرس</button>
+          <button class="action-btn" id="resetWorkerBtn" type="button">بازنشانی</button>
         </div>
         <div class="test-result" id="workerTestResult"></div>
       </div>
@@ -5894,7 +6324,7 @@
           <span id="keyStatusChip" style="font-size:10.5px; color:var(--text-muted);">ثبت نشده</span>
         </div>
         <div class="field-hint">
-          هیچ کلیدی داخل کد قرار داده نشده است. برای جلوگیری از مسدود شدن IP، بین هر دو درخواست متوالی حداقل ۳۰۰ میلی‌ثانیه فاصله امن رعایت می‌شود.
+          کلید فقط در حافظه این دستگاه ذخیره می‌شود و بین درخواست‌ها فاصله ایمن رعایت می‌گردد.
         </div>
         <div class="text-input-row">
           <input id="apiKeyInput" class="text-input" type="password" dir="ltr" placeholder="Enter your BrsApi.ir key..." autocomplete="off" />
@@ -5903,27 +6333,27 @@
         <div class="btn-row">
           <button class="action-btn primary" id="saveKeyBtn" type="button">ذخیره</button>
           <button class="action-btn" id="testKeyBtn" type="button">تست اتصال</button>
-          <button class="action-btn danger" id="clearKeyBtn" type="button">پاک کردن کلید</button>
+          <button class="action-btn danger" id="clearKeyBtn" type="button">پاک کردن</button>
         </div>
         <div class="test-result" id="testResult"></div>
       </div>
 
       <div class="field-group">
         <div class="field-label"><span>حالت منبع داده</span></div>
-        <div class="field-hint">اگر کلید ندارید یا اتصال مرورگر محدود باشد، می‌توانید با دیتای نمونه واقعی همه فیلترها و شیت جزئیات سهم را تست کنید.</div>
         <div class="seg-control two">
           <button class="seg-btn" id="modeDemoBtn" type="button">دیتای نمونه واقعی</button>
           <button class="seg-btn" id="modeLiveBtn" type="button">اتصال زنده BrsApi</button>
         </div>
       </div>
 
+      <div class="settings-section-title">۳. اعلان‌های فوری (Web Push)</div>
       <div class="field-group" id="webPushSettingsGroup">
         <div class="field-label">
-          <span>اعلان صفحه قفل آیفون (Web Push)</span>
+          <span>اعلان صفحه قفل آیفون</span>
           <span id="pushStatusChip" style="font-size:10.5px; color:var(--text-muted);">غیرفعال</span>
         </div>
         <div class="field-hint" id="pushIosHint">
-          دریافت هشدار واقعی ورود/خروج پول هوشمند حتی وقتی اپ بسته است (سازگار با iOS 16.4+ در حالت صفحه اصلی).
+          دریافت هشدار ورود/خروج پول هوشمند حتی وقتی اپ بسته است (سازگار با iOS 16.4+ در حالت صفحه اصلی).
         </div>
         <div class="btn-row">
           <button class="action-btn primary" id="pushToggleBtn" type="button">فعال‌سازی اعلان</button>
@@ -5946,21 +6376,23 @@
         <style>
           .ios-toggle-row { margin-top:12px; padding:10px 12px; border-radius:14px; background:var(--glass-chip); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
           .ios-toggle-state { font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:999px; background:rgba(120,120,128,0.16); color:var(--text-muted); flex-shrink:0; transition:all 0.2s ease; }
-          .ios-toggle-state.on { background:rgba(10,132,255,0.15); color:#0A84FF; }
-          [data-theme="dark"] .ios-toggle-state.on { background:rgba(10,132,255,0.24); color:#5EB0FF; }
+          .ios-toggle-state.on { background:rgba(26,26,32,0.12); color:#1A1A20; }
+          [data-theme="dark"] .ios-toggle-state.on { background:rgba(255,255,255,0.18); color:#FFFFFF; }
           .ios-switch { position:relative; display:inline-block; width:46px; height:27px; flex-shrink:0; direction:ltr; }
           .ios-switch-input { opacity:0; width:0; height:0; position:absolute; margin:0; }
           .ios-switch-track { position:absolute; inset:0; border-radius:999px; background:rgba(120,120,128,0.32); border:1px solid rgba(120,120,128,0.22); transition:background-color 0.22s cubic-bezier(.34,1.25,.64,1), border-color 0.22s cubic-bezier(.34,1.25,.64,1); }
           [data-theme="dark"] .ios-switch-track { background:rgba(120,120,128,0.42); border-color:rgba(255,255,255,0.14); }
           .ios-switch-thumb { position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.24); transition:transform 0.22s cubic-bezier(.34,1.25,.64,1); }
-          .ios-switch-input:checked + .ios-switch-track { background:#0A84FF; border-color:#0066CC; }
-          [data-theme="dark"] .ios-switch-input:checked + .ios-switch-track { background:#0A84FF; border-color:#3B9EFF; }
+          .ios-switch-input:checked + .ios-switch-track { background:#1A1A20; border-color:rgba(26,26,32,0.92); }
+          [data-theme="dark"] .ios-switch-input:checked + .ios-switch-track { background:rgba(255,255,255,0.90); border-color:rgba(255,255,255,0.95); }
           .ios-switch-input:checked + .ios-switch-track + .ios-switch-thumb { transform:translateX(19px); }
+          [data-theme="dark"] .ios-switch-input:checked + .ios-switch-track + .ios-switch-thumb { background:#16161B; }
         </style>
         <div id="pushServerDiag" class="field-hint" style="margin-top:8px; margin-bottom:0; font-size:10.5px; color:var(--text-muted);">وضعیت سرور: در حال بررسی...</div>
         <div class="test-result" id="pushTestResult"></div>
       </div>
 
+      <div class="settings-section-title">۴. به‌روزرسانی و نمایش</div>
       <div class="field-group">
         <div class="field-label"><span>واحد نمایش مبالغ و سرانه‌ها</span></div>
         <div class="seg-control two">
@@ -6337,6 +6769,9 @@
         hmValue: 'plp',
         hmSector: 'all',
         hmScope: 'auto', // 'auto' | 'top' | 'all'
+        hmReturnSector: null,
+        hmReturnScope: null,
+        hmShowAllSectorSyms: false,
         hmDamp: true, // Soft area damping Math.pow(val, 0.58) for balanced readable tiles
         detailTab: 'overview',
         detailChartScope: 'daily',
@@ -6361,13 +6796,99 @@
       // DOM refs
       const $ = id => document.getElementById(id);
 
+      function dismissToast(animated = true) {
+        const t = $('toast');
+        if (!t) return;
+        clearTimeout(showToast._timer);
+        if (animated) {
+          t.style.transition = 'transform 0.20s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.18s ease';
+          t.style.transform = 'translate3d(-50%, -84px, 0)';
+          t.style.opacity = '0';
+          setTimeout(() => {
+            t.classList.remove('show');
+            t.style.transition = '';
+            t.style.transform = '';
+            t.style.opacity = '';
+          }, 210);
+        } else {
+          t.classList.remove('show');
+          t.style.transition = '';
+          t.style.transform = '';
+          t.style.opacity = '';
+        }
+      }
+
       function showToast(msg) {
         const t = $('toast');
+        if (!t) return;
+        clearTimeout(showToast._timer);
+        t.style.transition = '';
+        t.style.transform = '';
+        t.style.opacity = '';
         t.textContent = msg;
         t.classList.add('show');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => t.classList.remove('show'), 2300);
+        showToast._timer = setTimeout(() => dismissToast(false), 2600);
       }
+
+      (function bindToastGestures() {
+        const t = $('toast');
+        if (!t || t._swipeBound) return;
+        t._swipeBound = true;
+        let dragging = false, startY = 0, lastY = 0, startTime = 0, moved = false;
+
+        t.addEventListener('touchstart', e => {
+          if (!t.classList.contains('show') || !e.touches?.length) return;
+          dragging = true;
+          moved = false;
+          startY = e.touches[0].clientY;
+          lastY = startY;
+          startTime = performance.now();
+          t.style.transition = 'none';
+        }, { passive: true });
+
+        t.addEventListener('touchmove', e => {
+          if (!dragging || !e.touches?.length) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const curY = e.touches[0].clientY;
+          lastY = curY;
+          const dy = curY - startY;
+          if (Math.abs(dy) > 4) moved = true;
+          if (dy < 0) {
+            const op = Math.max(0.2, 1 + dy / 90);
+            t.style.transform = `translate3d(-50%, ${dy.toFixed(1)}px, 0)`;
+            t.style.opacity = op.toFixed(2);
+          } else {
+            const damped = dy * 0.22;
+            t.style.transform = `translate3d(-50%, ${damped.toFixed(1)}px, 0)`;
+            t.style.opacity = '1';
+          }
+        }, { passive: false });
+
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          const dy = lastY - startY;
+          const dt = Math.max(1, performance.now() - startTime);
+          const velocity = dy / dt;
+          if (dy < -24 || (dy < -10 && velocity < -0.35)) {
+            dismissToast(true);
+            return;
+          }
+          t.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.20s ease';
+          t.style.transform = '';
+          t.style.opacity = '';
+          setTimeout(() => { if (!dragging) t.style.transition = ''; }, 250);
+        };
+        t.addEventListener('touchend', endDrag, { passive: true });
+        t.addEventListener('touchcancel', endDrag, { passive: true });
+
+        t.addEventListener('click', e => {
+          if (moved) { moved = false; return; }
+          if (e.target.closest('button, a')) return;
+          if (t.classList.contains('show')) dismissToast(true);
+        });
+      })();
 
       // Safe number parsing
       function toNum(v, fallback = 0) {
@@ -6959,13 +7480,16 @@
 
       function renderTestDiagnostic(box, ok, title, detail, maskedUrl) {
         box.className = ok ? 'test-result ok' : 'test-result err';
+        const isFaDetail = /[؀-ۿ]/.test(String(detail || ''));
         const detailHtml = detail
-          ? `<div class="num" style="display:block; margin-top:4px; font-size:10.5px; opacity:0.92; word-break:break-word; text-align:left;">${escapeHtml(detail)}</div>`
+          ? (isFaDetail
+              ? `<div dir="rtl" style="display:block; margin-top:4px; font-size:10.5px; opacity:0.92; word-break:break-word; text-align:right; unicode-bidi:plaintext;">${escapeHtml(detail)}</div>`
+              : `<div class="num" style="display:block; margin-top:4px; font-size:10.5px; opacity:0.92; word-break:break-word; text-align:left;">${escapeHtml(detail)}</div>`)
           : '';
         const urlHtml = maskedUrl
           ? `<div class="num" style="display:block; margin-top:5px; font-size:10px; color:var(--text-muted); word-break:break-all; text-align:left;">${escapeHtml(maskedUrl)}</div>`
           : '';
-        box.innerHTML = `<div>${escapeHtml(title)}</div>${detailHtml}${urlHtml}`;
+        box.innerHTML = `<div dir="rtl" style="unicode-bidi:plaintext;">${escapeHtml(title)}</div>${detailHtml}${urlHtml}`;
       }
 
       async function testApiKeyConnection() {
@@ -7429,9 +7953,10 @@
               noteEl.innerHTML = `<span class="enrich-pulse-dot" aria-hidden="true"></span><span>در حال تحلیل <span class="enrich-count-num" dir="ltr">${countText}</span></span>`;
             }
           } else if (fe.status === 'stopped') {
-            if (noteEl.dataset.state !== 'stopped') {
-              noteEl.dataset.state = 'stopped';
-              noteEl.innerHTML = '<span class="enrich-pulse-dot stopped" aria-hidden="true"></span><span>توقف ایمن سهمیه (4500)</span>';
+            // Quota warning is shown cleanly inside Settings (سهمیه و سلامت سرور), never cluttering the home screen
+            if (noteEl.dataset.state !== '' || noteEl.innerHTML !== '') {
+              noteEl.dataset.state = '';
+              noteEl.innerHTML = '';
             }
           } else {
             if (noteEl.dataset.state !== '' || noteEl.innerHTML !== '') {
@@ -7591,6 +8116,7 @@
       }
 
       function updateApiUsageUI() {
+        if (typeof renderSettingsQuotaCard === 'function') renderSettingsQuotaCard(null);
         const el = $('settingsApiUsageLabel');
         if (!el) return;
         if (isWorkerMode()) {
@@ -10444,7 +10970,7 @@
 
       function getEffectiveHmScope() {
         if (state.hmScope === 'top' || state.hmScope === 'all') return state.hmScope;
-        return (window.innerWidth >= 768 && state.mode === 'live') ? 'all' : 'top';
+        return 'top';
       }
 
       function syncHmControlsUI() {
@@ -10707,7 +11233,7 @@
           if (state.hmCat === 'fund_gold' && s.fundType !== 'gold') return false;
           if (state.hmCat === 'fund_fixed' && s.fundType !== 'fixed') return false;
           if (state.hmCat === 'watchlist' && !state.watchlist.has(s.l18)) return false;
-          if (state.hmSector !== 'all' && s.cs !== state.hmSector) return false;
+          if (state.hmSector !== 'all' && state.hmSector !== '__OTHER_SECTORS__' && s.cs !== state.hmSector) return false;
           if (state.hmPreset === 'pe' && !(s.pe !== null && s.pe > 0)) return false;
           return true;
         });
@@ -10729,7 +11255,8 @@
         }
 
         const effScope = getEffectiveHmScope();
-        const isZoomedSector = state.hmSector !== 'all';
+        const isOtherSectorsView = state.hmSector === '__OTHER_SECTORS__';
+        const isZoomedSector = state.hmSector !== 'all' && !isOtherSectorsView;
         const isFocusedCat = ['watchlist', 'fund_lev', 'fund_gold', 'fund_fixed'].includes(state.hmCat);
         const isFlat = isZoomedSector || isFocusedCat;
 
@@ -10742,11 +11269,13 @@
         const countPill = $('hmCountPill');
         const backBtn = $('hmBackAllBtn');
         const bcEl = $('hmBreadcrumb');
-        if (backBtn) backBtn.classList.toggle('show', isZoomedSector);
+        const showBack = isZoomedSector || isOtherSectorsView;
+        if (backBtn) backBtn.classList.toggle('show', showBack);
         if (bcEl) {
-          bcEl.classList.toggle('show', isZoomedSector);
-          bcEl.innerHTML = isZoomedSector
-            ? `<span class="hm-bc-sep">‹</span><span class="hm-bc-cur" title="${escapeHtml(state.hmSector)}">${escapeHtml(shortSectorName(state.hmSector))}</span>`
+          bcEl.classList.toggle('show', showBack);
+          const bcLabel = isOtherSectorsView ? 'سایر صنایع' : shortSectorName(state.hmSector);
+          bcEl.innerHTML = showBack
+            ? `<span class="hm-bc-sep">‹</span><span class="hm-bc-cur" title="${escapeHtml(bcLabel)}">${escapeHtml(bcLabel)}</span>`
             : '';
         }
 
@@ -10808,12 +11337,36 @@
         };
 
         if (isFlat) {
-          const cap = 1000;
-          const items = [...list].sort((a, b) => weightOf(b) - weightOf(a)).slice(0, cap).map(s => ({ sym: s, weight: weightOf(s) }));
+          const sortedSyms = [...list].sort((a, b) => weightOf(b) - weightOf(a));
+          const visualCap = 36;
+          const hasOverflow = sortedSyms.length > visualCap;
+          const visualSyms = hasOverflow ? sortedSyms.slice(0, visualCap) : sortedSyms;
+          const items = visualSyms.map(s => ({ sym: s, weight: weightOf(s) }));
           const rects = [];
           layoutTreemap(items, 0, 0, 100, 100, rects);
-          canvas.innerHTML = rects.map(r => buildTileHtml(r.item.sym, r.x, r.y, r.w, r.h, r.w, r.h)).join('');
-          if (countPill) countPill.innerHTML = `<bdi dir="ltr" style="unicode-bidi:isolate;">${fmtInt(rects.length)}</bdi>&nbsp;نماد`;
+          let outHtml = `<div style="position:relative;width:100%;height:${hasOverflow ? (state.hmShowAllSectorSyms ? '54%' : 'calc(100% - 42px)') : '100%'};min-height:180px;">` +
+            rects.map(r => buildTileHtml(r.item.sym, r.x, r.y, r.w, r.h, r.w, r.h)).join('') +
+            `</div>`;
+          if (hasOverflow) {
+            const btnTxt = state.hmShowAllSectorSyms
+              ? `بستن فهرست کامل (${fmtInt(sortedSyms.length)} نماد)`
+              : `+ نمایش همه نمادهای این گروه (${fmtInt(sortedSyms.length)} نماد)`;
+            outHtml += `<div class="hm-more-wrap">`;
+            outHtml += `<button type="button" class="hm-more-toggle" data-hm-toggle-more="1">${btnTxt}</button>`;
+            if (state.hmShowAllSectorSyms) {
+              outHtml += `<div class="hm-more-grid">` + sortedSyms.map(s => {
+                const p = Number(s.plp || 0);
+                const cls = p >= 0 ? 'pos' : 'neg';
+                return `<button type="button" class="hm-more-item" data-tm-symbol="${escapeHtml(s.l18)}">
+                  <span class="hm-more-sym">${escapeHtml(s.l18)}</span>
+                  <span class="hm-more-pct num ${cls}" dir="ltr" style="unicode-bidi:isolate;">${p >= 0 ? '+' : ''}${p.toFixed(2)}%</span>
+                </button>`;
+              }).join('') + `</div>`;
+            }
+            outHtml += `</div>`;
+          }
+          canvas.innerHTML = outHtml;
+          if (countPill) countPill.innerHTML = `<bdi dir="ltr" style="unicode-bidi:isolate;">${fmtInt(sortedSyms.length)}</bdi>&nbsp;نماد`;
           scheduleFitHeatmapLabels();
           return;
         }
@@ -10863,6 +11416,86 @@
               break;
             }
           }
+        }
+
+        // 'all' scope overview: render clean labeled Industry/Sector blocks first (no sea of 1,000 tiny dots).
+        // Tapping any sector block drills into that sector's individual symbols via data-hm-zoom-sector.
+        if (effScope === 'all' || isOtherSectorsView) {
+          const TOP_SEC_CAP = 18;
+          const totalSectorW = groups.reduce((acc, g) => acc + g.weight, 0) || 1;
+          let displayGroups = groups;
+          if (isOtherSectorsView) {
+            displayGroups = groups.slice(TOP_SEC_CAP);
+          } else if (groups.length > TOP_SEC_CAP + 1) {
+            const top = groups.slice(0, TOP_SEC_CAP);
+            const rest = groups.slice(TOP_SEC_CAP);
+            const otherSyms = [];
+            let otherW = 0;
+            for (const rg of rest) {
+              otherW += rg.weight;
+              for (const sym of rg.syms) otherSyms.push(sym);
+            }
+            displayGroups = [...top, {
+              name: '__OTHER_SECTORS__',
+              displayLabel: `سایر صنایع (${fmtInt(rest.length)})`,
+              weight: otherW,
+              syms: otherSyms,
+              isOtherBucket: true
+            }];
+          }
+          const secRects = [];
+          layoutTreemap(displayGroups, 0, 0, 100, 100, secRects);
+          const secHtml = secRects.map(r => {
+            const g = r.item;
+            const pxW = (r.w / 100) * canvasW;
+            const pxH = (r.h / 100) * canvasH;
+            const validForAvg = g.syms.filter(x => Number.isFinite(x.plp) && Math.abs(x.plp) <= 15);
+            let wSum = 0, wVal = 0, netReal = 0, netLegal = 0, imb = 0, buyQ = 0, sellQ = 0, peSum = 0, peCnt = 0;
+            for (const x of g.syms) {
+              netReal += Number(x.netRealFlowRial || 0);
+              netLegal += Number(x.netLegalFlowRial || 0);
+              imb += Number(x.orderImbalanceBestRial || 0);
+              buyQ += Number(x.buyQueueVal || 0);
+              sellQ += Number(x.sellQueueVal || 0);
+              if (x.pe !== null && Number.isFinite(x.pe) && x.pe > 0) { peSum += x.pe; peCnt++; }
+            }
+            for (const x of validForAvg) {
+              const w = (Number.isFinite(x.tval) && x.tval > 0) ? x.tval : 0;
+              if (w > 0) { wSum += w; wVal += x.plp * w; }
+            }
+            const avgPct = wSum > 0
+              ? (wVal / wSum)
+              : (validForAvg.length ? validForAvg.reduce((a, x) => a + x.plp, 0) / validForAvg.length : 0);
+            const syntheticSym = {
+              plp: Number.isFinite(avgPct) ? avgPct : 0,
+              netRealFlowRial: netReal,
+              netLegalFlowRial: netLegal,
+              orderImbalanceBestRial: imb,
+              isBuyQueue: buyQ > sellQ * 1.4,
+              isSellQueue: sellQ > buyQ * 1.4,
+              pe: peCnt ? (peSum / peCnt) : null
+            };
+            const bg = g.isOtherBucket ? 'rgba(71, 85, 105, 0.86)' : hmColorForSymbol(syntheticSym, state.hmColor);
+            const sharePct = (g.weight / totalSectorW) * 100;
+            const sName = g.displayLabel || shortSectorName(g.name);
+            const minDim = Math.max(12, Math.min(pxW, pxH));
+            const nameSize = Math.max(8.5, Math.min(16, Math.min((pxW - 10) / Math.max(3, sName.length * 0.64), pxH * 0.30, 8.5 + minDim * 0.055)));
+            const pctSize = Math.max(7.5, Math.min(13, nameSize * 0.85));
+            const metaSize = Math.max(6.8, Math.min(10.5, nameSize * 0.68));
+            const showName = pxW >= 34 && pxH >= 20;
+            const showPct = pxW >= 38 && pxH >= 34;
+            const showMeta = pxW >= 72 && pxH >= 50;
+            let inner = '';
+            if (showName) inner += `<span class="tm-sec-name" style="font-size:${nameSize.toFixed(1)}px;">${escapeHtml(sName)}</span>`;
+            if (showPct) inner += `<span class="tm-sec-pct num" dir="ltr" style="font-size:${pctSize.toFixed(1)}px;unicode-bidi:isolate;">${avgPct >= 0 ? '+' : ''}${avgPct.toFixed(2)}%</span>`;
+            if (showMeta) inner += `<span class="tm-sec-meta" style="font-size:${metaSize.toFixed(1)}px;">${fmtInt(g.syms.length)} نماد • ${sharePct.toFixed(1)}%</span>`;
+            const titleTxt = g.isOtherBucket ? 'مشاهده همه صنایع کوچک‌تر' : `${g.name} (${fmtInt(g.syms.length)} نماد)`;
+            return `<button type="button" class="tm-sector-tile" data-hm-zoom-sector="${escapeHtml(g.name)}" title="${escapeHtml(titleTxt)}"
+              style="left:${r.x.toFixed(2)}%; top:${r.y.toFixed(2)}%; width:${r.w.toFixed(2)}%; height:${r.h.toFixed(2)}%; background-color:${bg};">${inner}</button>`;
+          }).join('');
+          canvas.innerHTML = secHtml;
+          if (countPill) countPill.innerHTML = `<bdi dir="ltr" style="unicode-bidi:isolate;">${fmtInt(isOtherSectorsView ? displayGroups.length : groups.length)}</bdi>&nbsp;صنعت`;
+          return;
         }
 
         const groupRects = [];
@@ -10964,6 +11597,28 @@
         scheduleFitHeatmapLabels();
       }
 
+      function smoothScrollToTop(container = window, duration = 420) {
+        if (!container) return;
+        const isWin = container === window || container === document.documentElement || container === document.body;
+        const startY = isWin ? (window.scrollY || document.documentElement.scrollTop || 0) : (container.scrollTop || 0);
+        if (startY <= 1) {
+          if (isWin) window.scrollTo(0, 0);
+          else container.scrollTop = 0;
+          return;
+        }
+        const startTime = performance.now();
+        const step = now => {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const nextY = startY * (1 - eased);
+          if (isWin) window.scrollTo(0, nextY);
+          else container.scrollTop = nextY;
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
       // Tabs switching (instant + GPU sliding pill)
       function switchTab(tabId) {
         state.activeTab = tabId;
@@ -10984,7 +11639,7 @@
         });
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
-        window.scrollTo(0, 0);
+        smoothScrollToTop(window, 420);
       }
 
       function toggleWatchlist(symbolId) {
@@ -11910,16 +12565,41 @@
         scheduleFgLiveRefresh(opts.immediate ? 150 : FG_BASE_INTERVAL_MS);
       }
 
-      function closeAllSheets() {
+      function closeAllSheets(opts = {}) {
+        const force = !!(opts && opts.force);
+        const returningToHm = !force && activeSheetId === 'detailSheet' && state.hmReturnScope !== null;
         if (typeof closeGlobalGlassPopover === 'function') closeGlobalGlassPopover();
         if (!activeSheetId) return;
         const el = $(activeSheetId);
         el.classList.remove('open', 'dragging');
         el.style.transform = '';
+        stopFgLiveRefresh();
+        if (returningToHm) {
+          const retSector = state.hmReturnSector || 'all';
+          const retScope = state.hmReturnScope || 'top';
+          state.hmReturnSector = null;
+          state.hmReturnScope = null;
+          state.selectedSymbolId = null;
+          state.hmSector = retSector;
+          state.hmScope = retScope;
+          const hmEl = $('heatmapSheet');
+          if (hmEl) {
+            hmEl.classList.add('open');
+            activeSheetId = 'heatmapSheet';
+            $('sheetBackdrop').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            document.documentElement.style.overflow = 'hidden';
+            renderHeatmapSheet();
+            return;
+          }
+        }
+        state.hmReturnSector = null;
+        state.hmReturnScope = null;
+        state.hmShowAllSectorSyms = false;
+        if (state.hmSector && state.hmSector !== 'all') state.hmSector = 'all';
         $('sheetBackdrop').classList.remove('open');
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
-        stopFgLiveRefresh();
         activeSheetId = null;
         state.selectedSymbolId = null;
       }
@@ -13750,7 +14430,7 @@
           });
         }
         $('pulseCloseBtn').addEventListener('click', closeAllSheets);
-        $('heatmapCloseBtn').addEventListener('click', closeAllSheets);
+        $('heatmapCloseBtn').addEventListener('click', () => closeAllSheets({ force: true }));
         $('sheetBackdrop').addEventListener('click', closeAllSheets);
 
 
@@ -13920,8 +14600,15 @@
           renderHeatmapSheet();
         });
         $('treemapCanvas').addEventListener('click', e => {
+          const moreToggle = e.target.closest('[data-hm-toggle-more]');
+          if (moreToggle) {
+            state.hmShowAllSectorSyms = !state.hmShowAllSectorSyms;
+            renderHeatmapSheet();
+            return;
+          }
           const hdr = e.target.closest('[data-hm-zoom-sector]');
           if (hdr) {
+            state.hmShowAllSectorSyms = false;
             state.hmSector = hdr.dataset.hmZoomSector;
             renderHeatmapSheet();
             return;
@@ -13929,6 +14616,8 @@
           const tile = e.target.closest('[data-tm-symbol]');
           if (!tile) return;
           $('hmTooltip')?.classList.remove('show');
+          state.hmReturnSector = state.hmSector || 'all';
+          state.hmReturnScope = getEffectiveHmScope();
           openDetail(tile.dataset.tmSymbol);
         });
         $('hmDampToggle')?.addEventListener('change', e => {
@@ -13939,6 +14628,7 @@
           const btn = e.target.closest('[data-hm-scope]');
           if (!btn) return;
           state.hmScope = btn.dataset.hmScope;
+          if (state.hmScope === 'top') state.hmSector = 'all';
           renderHeatmapSheet();
         });
         $('hmBackAllBtn')?.addEventListener('click', () => {
@@ -14323,6 +15013,10 @@
         $('bottomNav').addEventListener('click', e => {
           const tab = e.target.closest('[data-tab]');
           if (!tab) return;
+          if (tab.dataset.tab === state.activeTab) {
+            smoothScrollToTop(window, 420);
+            return;
+          }
           switchTab(tab.dataset.tab);
         });
 
@@ -14427,11 +15121,9 @@
               const h = await res.json();
               if (h && h.ok) {
                 if (chip) { chip.textContent = h.service || 'متصل'; chip.style.color = 'var(--green)'; }
-                const snapInfo = h.snapshot
-                  ? `آپدیت: ${h.snapshot.tehranTime} • سن: ${h.snapshot.ageSec}ثانیه`
-                  : 'هنوز اسنپ‌شاتی ذخیره نشده (با اولین فراخوانی ساخته می‌شود)';
+                const ageFa = h.snapshot && isFinite(Number(h.snapshot.ageSec)) ? formatAgeFa(h.snapshot.ageSec) : 'بدون اسنپ‌شات';
                 const phaseFa = h.phase === 'preopen' ? 'پیش‌گشایش' : (h.phase === 'open' || h.marketOpen ? 'باز' : 'بسته');
-                const detail = `بازار: ${phaseFa} | دستگاه‌ها: ${h.subscriberCount ?? 0} | KV: ${h.hasKv ? '✓' : '✗'} | کلید: ${h.hasKey ? '✓' : '✗'} | رمز دعوت: ${h.authEnabled ? 'فعال' : 'غیرفعال'} | ${snapInfo}`;
+                const detail = `بازار ${phaseFa} • ${fmtInt(h.subscriberCount ?? 0)} دستگاه • KV ${h.hasKv ? '✓' : '✗'} • کلید ${h.hasKey ? '✓' : '✗'} • رمز دعوت: ${h.authEnabled ? 'فعال' : 'غیرفعال'} • آخرین آپدیت: ${ageFa}`;
                 renderTestDiagnostic(box, true, 'اتصال به Worker اشتراکی برقرار است', detail, healthUrl);
                 if (typeof applyPushServerDiagData === 'function') applyPushServerDiagData(h);
               } else {
@@ -14731,6 +15423,66 @@
         }
       }
 
+      function formatAgeFa(ageSecRaw) {
+        const sec = Math.max(0, Math.floor(Number(ageSecRaw) || 0));
+        if (sec < 60) return `${fmtInt(sec)} ثانیه پیش`;
+        const min = Math.floor(sec / 60);
+        if (min < 60) return `${fmtInt(min)} دقیقه پیش`;
+        const hr = Math.floor(min / 60);
+        if (hr < 48) return `${fmtInt(hr)} ساعت پیش`;
+        return `${fmtInt(Math.floor(hr / 24))} روز پیش`;
+      }
+
+      function renderSettingsQuotaCard(h) {
+        const badgeEl = $('settingsQuotaBadge');
+        const cntEl = $('settingsQuotaCounter');
+        const fillEl = $('settingsQuotaBarFill');
+        const chipsEl = $('settingsHealthChips');
+        const localCalls = (typeof getApiUsageToday === 'function') ? Number(getApiUsageToday().count || 0) : 0;
+        const serverCalls = h ? Number(h.brsApiCallsToday || 0) : Number(_serverBrsCallsToday || 0);
+        const calls = Math.max(isFinite(serverCalls) ? serverCalls : 0, isFinite(localCalls) ? localCalls : 0);
+        const limit = (typeof API_DAILY_LIMIT === 'number' && API_DAILY_LIMIT > 0) ? API_DAILY_LIMIT : 5000;
+        const safeStop = (typeof API_SAFE_STOP === 'number' && API_SAFE_STOP > 0) ? API_SAFE_STOP : 4500;
+        const circuitOpen = Boolean((h && h.brsCircuitOpen) || (typeof isClientBrsCircuitOpen === 'function' && isClientBrsCircuitOpen()));
+        const isStopped = calls >= safeStop || (state.filterEnrich && state.filterEnrich.status === 'stopped');
+
+        if (cntEl) {
+          cntEl.innerHTML = `<span>${calls}</span><span>/</span><span>${limit}</span>`;
+        }
+        const pct = Math.min(100, Math.max(0, (calls / limit) * 100));
+        if (fillEl) {
+          fillEl.style.width = `${pct.toFixed(1)}%`;
+          fillEl.className = 'settings-quota-bar-fill' + ((circuitOpen || isStopped) ? ' stop' : (calls >= 4000 ? ' warn' : ''));
+        }
+        if (badgeEl) {
+          if (circuitOpen) {
+            badgeEl.textContent = 'محدودیت نرخ (429)';
+            badgeEl.className = 'settings-quota-badge stop';
+          } else if (isStopped) {
+            badgeEl.textContent = 'توقف ایمن سهمیه (4500)';
+            badgeEl.className = 'settings-quota-badge stop';
+          } else if (calls >= 4000) {
+            badgeEl.textContent = 'نزدیک سقف روزانه';
+            badgeEl.className = 'settings-quota-badge warn';
+          } else {
+            badgeEl.textContent = 'سهمیه عادی';
+            badgeEl.className = 'settings-quota-badge';
+          }
+        }
+        if (chipsEl && h) {
+          const phaseFa = h.phase === 'preopen' ? 'پیش‌گشایش' : (h.phase === 'open' || h.marketOpen ? 'باز' : 'بسته');
+          const subCount = Number(h.subscriberCount || 0);
+          const ageTxt = h.snapshot && isFinite(Number(h.snapshot.ageSec)) ? formatAgeFa(h.snapshot.ageSec) : 'بدون اسنپ‌شات';
+          chipsEl.innerHTML = [
+            `<span class="settings-health-chip">کلید ${h.hasKey ? '✓' : '✗'}</span>`,
+            `<span class="settings-health-chip">KV ${h.hasKv ? '✓' : '✗'}</span>`,
+            `<span class="settings-health-chip">بازار ${phaseFa}</span>`,
+            `<span class="settings-health-chip">${fmtInt(subCount)} دستگاه</span>`,
+            `<span class="settings-health-chip">آپدیت: ${ageTxt}</span>`,
+          ].join('');
+        }
+      }
+
       function applyPushServerDiagData(h) {
         const el = $('pushServerDiag');
         if (!el || !h) return;
@@ -14739,9 +15491,9 @@
         const vapidOk = Boolean(h.hasVapidPublic && h.hasVapidPrivate);
         const callsToday = Number(h.brsApiCallsToday || 0);
         if (isFinite(callsToday) && callsToday >= 0) _serverBrsCallsToday = callsToday;
-        const quotaInfo = ` • <span style="white-space:nowrap;display:inline-flex;align-items:center;gap:4px;"><span>مصرف امروز:</span><span style="display:inline-flex;flex-direction:row;direction:ltr;align-items:center;gap:3px;font-variant-numeric:tabular-nums;"><span>${callsToday}</span><span>/</span><span>5000</span></span></span>`;
         const lastInfo = h.lastAlertDate ? ` • <span style="white-space:nowrap;">آخرین هشدار: <bdi dir="ltr" class="num" style="unicode-bidi:isolate;">${h.lastAlertDate.slice(11, 16)} (${h.lastAlertCount || 0})</bdi></span>` : '';
-        el.innerHTML = `تعداد دستگاه‌های ثبت‌شده: <strong class="num" style="color:${subCount > 0 ? 'var(--green)' : 'var(--text-muted)'};">${fmtInt(subCount)}</strong> • وضعیت سرور: ${vapidOk ? 'آماده' : 'ناقص'} • فاز بازار: ${phaseFa}${quotaInfo}${lastInfo}`;
+        el.innerHTML = `دستگاه‌های ثبت‌شده: <strong class="num" style="color:${subCount > 0 ? 'var(--green)' : 'var(--text-muted)'};">${fmtInt(subCount)}</strong> • وضعیت: ${vapidOk ? 'آماده' : 'ناقص'} • فاز بازار: ${phaseFa}${lastInfo}`;
+        renderSettingsQuotaCard(h);
       }
 
       async function refreshPushServerDiag() {
